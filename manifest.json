@@ -1,0 +1,32 @@
+{
+  "name": "دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب",
+  "short_name": "صيدلة حلب 3D",
+  "description": "التوأم الرقمي والمخطط الهندسي التفاعلي ثلاثي الأبعاد لكلية الصيدلة - جامعة حلب (Kelzi 3D Labs)",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070c16",
+  "theme_color": "#10b981",
+  "categories": [
+    "education",
+    "navigation",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
