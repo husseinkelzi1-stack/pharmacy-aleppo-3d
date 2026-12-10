@@ -6,6 +6,7 @@
   <title>دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب - المبنى الجديد (Kelzi 3D Labs)</title>
   <meta name="description" content="التوأم الرقمي والمخطط الهندسي ثلاثي الأبعاد لكلية الصيدلة في جامعة حلب - المبنى الجديد (الأقسام العلمية، المخابر، المدرجات، ومسارات الوصول). تطوير: حسين كلزي (Kelzi 3D Labs)." />
   <meta name="theme-color" content="#10b981" />
+  <meta name="color-scheme" content="light only" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -72,6 +73,7 @@
       padding-bottom: env(safe-area-inset-bottom);
     }
     body.day-mode {
+      color-scheme: light;
       background: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.09) 0%, transparent 44%),
                   radial-gradient(circle at 88% 12%, rgba(212, 168, 83, 0.12) 0%, transparent 42%),
                   linear-gradient(180deg, #f8f6f0 0%, #efebe1 100%);
@@ -306,7 +308,7 @@
     input[type="range"] { accent-color: #10b981; }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500 selection:text-white">
+<body class="day-mode antialiased selection:bg-emerald-500 selection:text-white">
 
   <!-- Top Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 px-2 sm:px-4 lg:px-6 py-2 sm:py-3">
@@ -346,7 +348,7 @@
 
         <!-- Day / Night Mode Button -->
         <button id="btn-theme-mode" onclick="toggleDayNightMode()" class="ios-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 flex items-center gap-1.5 shadow-sm" title="تبديل الوضع النهاري والليلي">
-          <span id="theme-mode-label" class="inline-flex items-center gap-1.5"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.22"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg></span> الوضع النهاري</span>
+          <span id="theme-mode-label" class="inline-flex items-center gap-1.5"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor" fill-opacity="0.2"/></svg></span> الوضع الليلي</span>
         </button>
       </div>
     </div>
@@ -2244,7 +2246,7 @@
       showLabels: true,
       archStoneStyle: true,
       archVisualMode: 'photo', // 'photo' (photorealistic Aleppo limestone), 'realPhoto' (user real photo 11366), 'color' (color-coded)
-      dayMode: false,
+      dayMode: true,
       verticalDragMode: 'both', // 'both' (vertical climb + tilt), 'elevatorOnly' (pure up/down climb), 'tiltOnly'
       walkSpeedMode: 'normal', // 'normal' (4-10s natural), 'slow' (18-24s realistic student walk), 'verySlow' (32s detailed)
       walkDurationSec: 7.0,
@@ -3014,117 +3016,413 @@
       });
     }
 
-    let studentLimbs = { leftLeg: null, rightLeg: null, leftArm: null, rightArm: null };
+    let studentLimbs = {
+      leftLeg: null, rightLeg: null,
+      leftKnee: null, rightKnee: null,
+      leftArm: null, rightArm: null,
+      leftElbow: null, rightElbow: null,
+      torso: null, head: null
+    };
 
     function createPharmacyStudentAvatar() {
       const group = new THREE.Group();
 
-      // Glowing emerald base ring under the student's feet
-      const footRingGeo = new THREE.RingGeometry(0.65, 1.05, 28);
-      const footRingMat = new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide });
-      const footRing = new THREE.Mesh(footRingGeo, footRingMat);
+      // Soft ground contact shadow + refined glowing emerald wayfinder halo
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = 128;
+      shadowCanvas.height = 128;
+      const sctx = shadowCanvas.getContext('2d');
+      const sgrad = sctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+      sgrad.addColorStop(0, 'rgba(15, 23, 42, 0.55)');
+      sgrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.22)');
+      sgrad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+      sctx.fillStyle = sgrad;
+      sctx.fillRect(0, 0, 128, 128);
+      const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+      const contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.45, 1.45),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+      );
+      contactShadow.rotation.x = -Math.PI / 2;
+      contactShadow.position.y = 0.03;
+      group.add(contactShadow);
+
+      const footRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.68, 0.88, 36),
+        new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+      );
       footRing.rotation.x = -Math.PI / 2;
-      footRing.position.y = 0.05;
+      footRing.position.y = 0.04;
       group.add(footRing);
 
-      // Materials
-      const coatMat = new THREE.MeshPhongMaterial({ color: 0xffffff, emissive: 0x1e293b, emissiveIntensity: 0.18, shininess: 60 });
-      const pantsMat = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 30 });
-      const skinMat = new THREE.MeshPhongMaterial({ color: 0xf1c27d, shininess: 25 });
-      const hairMat = new THREE.MeshPhongMaterial({ color: 0x0f172a, shininess: 40 });
-      const scrubMat = new THREE.MeshPhongMaterial({ color: 0x10b981, shininess: 40 });
-      const bookMat = new THREE.MeshPhongMaterial({ color: 0x0284c7, shininess: 50 });
+      // Realistic PBR-style materials
+      const coatMat = new THREE.MeshPhongMaterial({ color: 0xf8fafc, emissive: 0x0f172a, emissiveIntensity: 0.08, shininess: 22, specular: 0x334155 });
+      const coatShadeMat = new THREE.MeshPhongMaterial({ color: 0xe2e8f0, shininess: 18 });
+      const shirtMat = new THREE.MeshPhongMaterial({ color: 0x0d9488, shininess: 28 }); // Medical teal/emerald inner shirt
+      const pantsMat = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 16 }); // Tailored dark navy chinos
+      const shoeUpperMat = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 45 });
+      const shoeSoleMat = new THREE.MeshPhongMaterial({ color: 0xf1f5f9, shininess: 25 });
+      const skinMat = new THREE.MeshPhongMaterial({ color: 0xebb98a, shininess: 20, specular: 0x4a3220 });
+      const hairMat = new THREE.MeshPhongMaterial({ color: 0x1c1917, shininess: 55, specular: 0x3f3f46 });
+      const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+      const eyePupilMat = new THREE.MeshBasicMaterial({ color: 0x1e1b18 });
+      const lipMat = new THREE.MeshPhongMaterial({ color: 0xc97b63, shininess: 15 });
+      const beltMat = new THREE.MeshPhongMaterial({ color: 0x292524, shininess: 40 });
+      const goldMat = new THREE.MeshPhongMaterial({ color: 0xd4a853, shininess: 90, specular: 0xfef08a });
+      const backpackMat = new THREE.MeshPhongMaterial({ color: 0x334155, shininess: 25 });
+      const backpackAccentMat = new THREE.MeshPhongMaterial({ color: 0x059669, shininess: 35 });
+      const bookCoverMat = new THREE.MeshPhongMaterial({ color: 0x065f46, shininess: 42 });
+      const bookPagesMat = new THREE.MeshPhongMaterial({ color: 0xfefce8, shininess: 12 });
+      const idCardMat = new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 50 });
 
-      // Left & Right Legs (with hip pivot for walking stride)
-      const leftLegPivot = new THREE.Group();
-      leftLegPivot.position.set(-0.22, 0.95, 0);
-      const legGeo = new THREE.CylinderGeometry(0.14, 0.12, 0.9, 12);
-      const leftLegMesh = new THREE.Mesh(legGeo, pantsMat);
-      leftLegMesh.position.y = -0.45;
-      leftLegPivot.add(leftLegMesh);
-      group.add(leftLegPivot);
+      // Helper: build an articulated leg with thigh, knee joint, calf, and realistic sneaker
+      function buildArticulatedLeg(sideX) {
+        const hipPivot = new THREE.Group();
+        hipPivot.position.set(sideX, 1.06, 0);
 
-      const rightLegPivot = new THREE.Group();
-      rightLegPivot.position.set(0.22, 0.95, 0);
-      const rightLegMesh = new THREE.Mesh(legGeo, pantsMat);
-      rightLegMesh.position.y = -0.45;
-      rightLegPivot.add(rightLegMesh);
-      group.add(rightLegPivot);
+        // Hip joint cap
+        const hipCap = new THREE.Mesh(new THREE.SphereGeometry(0.135, 14, 12), pantsMat);
+        hipPivot.add(hipCap);
 
-      // White Lab Coat Torso & Flared Lower Skirt (المريول الطبي الأبيض)
-      const coatUpperGeo = new THREE.CylinderGeometry(0.42, 0.48, 1.15, 16);
-      const coatUpper = new THREE.Mesh(coatUpperGeo, coatMat);
-      coatUpper.position.y = 1.45;
-      group.add(coatUpper);
+        // Upper thigh
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.112, 0.48, 16), pantsMat);
+        thigh.position.y = -0.24;
+        hipPivot.add(thigh);
 
-      const coatSkirtGeo = new THREE.CylinderGeometry(0.47, 0.56, 0.65, 16);
-      const coatSkirt = new THREE.Mesh(coatSkirtGeo, coatMat);
-      coatSkirt.position.y = 0.85;
-      group.add(coatSkirt);
+        // Knee pivot
+        const kneePivot = new THREE.Group();
+        kneePivot.position.set(0, -0.48, 0);
+        const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), pantsMat);
+        kneePivot.add(kneeCap);
 
-      // Emerald Medical Scrubs V-Neck & Pocket Badge on the White Lab Coat
-      const vNeckGeo = new THREE.BoxGeometry(0.32, 0.38, 0.88);
-      const vNeck = new THREE.Mesh(vNeckGeo, scrubMat);
-      vNeck.position.set(0, 1.78, 0);
-      group.add(vNeck);
+        // Lower leg (calf)
+        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.108, 0.088, 0.46, 16), pantsMat);
+        calf.position.y = -0.23;
+        kneePivot.add(calf);
 
-      const badgeGeo = new THREE.BoxGeometry(0.22, 0.14, 0.92);
-      const badge = new THREE.Mesh(badgeGeo, scrubMat);
-      badge.position.set(0.22, 1.65, 0);
-      group.add(badge);
+        // Ankle / sock cuff
+        const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.06, 12), shoeSoleMat);
+        sock.position.y = -0.47;
+        kneePivot.add(sock);
 
-      // Head & Hair
-      const headGeo = new THREE.SphereGeometry(0.36, 18, 18);
-      const head = new THREE.Mesh(headGeo, skinMat);
-      head.position.y = 2.38;
-      group.add(head);
+        // Realistic Sneaker (+Z is forward!)
+        const shoeGroup = new THREE.Group();
+        shoeGroup.position.set(0, -0.53, 0.05);
 
-      const hairGeo = new THREE.SphereGeometry(0.375, 18, 18, 0, Math.PI * 2, 0, Math.PI * 0.58);
-      const hair = new THREE.Mesh(hairGeo, hairMat);
-      hair.position.y = 2.41;
-      hair.rotation.x = -0.18;
-      group.add(hair);
+        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.36), shoeSoleMat);
+        sole.position.set(0, -0.025, 0.02);
+        shoeGroup.add(sole);
 
-      // Left & Right White Lab Coat Sleeves/Arms (with shoulder pivot)
-      const armGeo = new THREE.CylinderGeometry(0.13, 0.11, 0.88, 12);
-      const handGeo = new THREE.SphereGeometry(0.11, 10, 10);
+        const upperRear = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.10, 0.22), shoeUpperMat);
+        upperRear.position.set(0, 0.04, -0.04);
+        shoeGroup.add(upperRear);
 
-      const leftArmPivot = new THREE.Group();
-      leftArmPivot.position.set(-0.54, 1.92, 0);
-      const leftArmMesh = new THREE.Mesh(armGeo, coatMat);
-      leftArmMesh.position.y = -0.38;
-      leftArmPivot.add(leftArmMesh);
-      const leftHand = new THREE.Mesh(handGeo, skinMat);
-      leftHand.position.y = -0.84;
-      leftArmPivot.add(leftHand);
-      group.add(leftArmPivot);
+        const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 10), shoeUpperMat);
+        toeCap.scale.set(0.96, 0.56, 1.35);
+        toeCap.position.set(0, 0.025, 0.11);
+        shoeGroup.add(toeCap);
 
-      const rightArmPivot = new THREE.Group();
-      rightArmPivot.position.set(0.54, 1.92, 0);
-      const rightArmMesh = new THREE.Mesh(armGeo, coatMat);
-      rightArmMesh.position.y = -0.38;
-      rightArmPivot.add(rightArmMesh);
-      const rightHand = new THREE.Mesh(handGeo, skinMat);
-      rightHand.position.y = -0.84;
-      rightArmPivot.add(rightHand);
-      // Pharmacy Notebook / Reference held in right hand
-      const book = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.34, 0.28), bookMat);
-      book.position.set(0.08, -0.82, 0.12);
-      rightArmPivot.add(book);
-      group.add(rightArmPivot);
+        kneePivot.add(shoeGroup);
+        hipPivot.add(kneePivot);
+        return { hipPivot, kneePivot };
+      }
+
+      const leftLegObj = buildArticulatedLeg(0.17);
+      const rightLegObj = buildArticulatedLeg(-0.17);
+      group.add(leftLegObj.hipPivot);
+      group.add(rightLegObj.hipPivot);
+
+      // Torso group (allows subtle natural walking sway)
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 1.06, 0);
+      group.add(torsoGroup);
+
+      // Pelvis / Waist + Belt
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.29, 0.24, 18), pantsMat);
+      pelvis.scale.set(1.08, 1.0, 0.72);
+      pelvis.position.y = 0.04;
+      torsoGroup.add(pelvis);
+
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.295, 0.295, 0.06, 18), beltMat);
+      belt.scale.set(1.08, 1.0, 0.74);
+      belt.position.y = 0.14;
+      torsoGroup.add(belt);
+
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.065, 0.04), goldMat);
+      buckle.position.set(0, 0.14, 0.22);
+      torsoGroup.add(buckle);
+
+      // Inner Teal/Emerald Scrub Shirt (visible down the open front of the lab coat)
+      const innerTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.27, 0.82, 20), shirtMat);
+      innerTorso.scale.set(1.06, 1.0, 0.68);
+      innerTorso.position.y = 0.56;
+      torsoGroup.add(innerTorso);
+
+      // Tailored White Medical Lab Coat (Open Front Panels + Sculpted Back + Skirt + Lapels)
+      const coatBack = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.35, 0.31, 0.86, 20, 1, false, Math.PI * 0.28, Math.PI * 1.44),
+        coatMat
+      );
+      coatBack.scale.set(1.08, 1.0, 0.72);
+      coatBack.position.y = 0.57;
+      torsoGroup.add(coatBack);
+
+      // Left & Right front coat flaps (creating realistic open V-front showing inner shirt)
+      [-1, 1].forEach(side => {
+        const frontFlap = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.84, 0.07), coatMat);
+        frontFlap.position.set(side * 0.20, 0.56, 0.21);
+        frontFlap.rotation.y = side * 0.24;
+        torsoGroup.add(frontFlap);
+
+        // Coat Skirt Panels (extending down to mid-thigh)
+        const skirtSide = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.44, 0.06), coatMat);
+        skirtSide.position.set(side * 0.20, -0.04, 0.20);
+        skirtSide.rotation.y = side * 0.24;
+        skirtSide.rotation.x = -0.05;
+        torsoGroup.add(skirtSide);
+
+        // Folded V-Lapel Collar (ياقة المريول)
+        const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.36, 0.05), coatShadeMat);
+        lapel.position.set(side * 0.14, 0.82, 0.24);
+        lapel.rotation.z = side * -0.26;
+        lapel.rotation.y = side * 0.18;
+        torsoGroup.add(lapel);
+
+        // Lower Front Lab Coat Patch Pocket
+        const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.03), coatShadeMat);
+        pocket.position.set(side * 0.22, 0.10, 0.24);
+        pocket.rotation.y = side * 0.24;
+        torsoGroup.add(pocket);
+      });
+
+      // Back coat lower skirt (extends smoothly over hips)
+      const coatSkirtBack = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.36, 0.46, 20, 1, false, Math.PI * 0.32, Math.PI * 1.36),
+        coatMat
+      );
+      coatSkirtBack.scale.set(1.1, 1.0, 0.74);
+      coatSkirtBack.position.y = -0.04;
+      torsoGroup.add(coatSkirtBack);
+
+      // Coat Collar Wrap around back of neck
+      const collarWrap = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 10, 20, Math.PI * 1.2), coatMat);
+      collarWrap.rotation.x = Math.PI / 2;
+      collarWrap.rotation.z = Math.PI * 0.9;
+      collarWrap.position.set(0, 0.99, -0.01);
+      torsoGroup.add(collarWrap);
+
+      // Chest Pocket + Pen + University Pharmacy Badge on Left Chest (+X)
+      const chestPocket = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.12, 0.03), coatShadeMat);
+      chestPocket.position.set(0.20, 0.68, 0.24);
+      chestPocket.rotation.y = 0.22;
+      torsoGroup.add(chestPocket);
+
+      const pocketPen = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 8), goldMat);
+      pocketPen.position.set(0.17, 0.74, 0.255);
+      pocketPen.rotation.z = 0.12;
+      torsoGroup.add(pocketPen);
+
+      // University ID Lanyard + Card on Chest
+      const lanyardL = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.38, 8), backpackAccentMat);
+      lanyardL.position.set(0.06, 0.80, 0.23);
+      lanyardL.rotation.z = -0.25;
+      torsoGroup.add(lanyardL);
+      const lanyardR = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.38, 8), backpackAccentMat);
+      lanyardR.position.set(-0.06, 0.80, 0.23);
+      lanyardR.rotation.z = 0.25;
+      torsoGroup.add(lanyardR);
+      const idCard = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, 0.018), idCardMat);
+      idCard.position.set(0, 0.56, 0.245);
+      torsoGroup.add(idCard);
+      const idStripe = new THREE.Mesh(new THREE.BoxGeometry(0.112, 0.035, 0.02), backpackAccentMat);
+      idStripe.position.set(0, 0.61, 0.246);
+      torsoGroup.add(idStripe);
+
+      // Realistic University Backpack on Back (-Z) with Straps over Shoulders
+      const packGroup = new THREE.Group();
+      packGroup.position.set(0, 0.56, -0.34);
+      const packMain = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.56, 0.22), backpackMat);
+      packGroup.add(packMain);
+      const packTop = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.46, 12), backpackMat);
+      packTop.rotation.z = Math.PI / 2;
+      packTop.position.y = 0.28;
+      packGroup.add(packTop);
+      const packPocket = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 0.08), backpackMat);
+      packPocket.position.set(0, -0.10, -0.13);
+      packGroup.add(packPocket);
+      const packZip = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.025, 0.09), backpackAccentMat);
+      packZip.position.set(0, 0.02, -0.13);
+      packGroup.add(packZip);
+      torsoGroup.add(packGroup);
+
+      // Backpack shoulder straps curving over shoulders
+      [-1, 1].forEach(side => {
+        const strap = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.032, 8, 16, Math.PI * 0.95), backpackMat);
+        strap.position.set(side * 0.24, 0.78, -0.04);
+        strap.rotation.y = Math.PI / 2;
+        strap.rotation.z = -0.1;
+        torsoGroup.add(strap);
+      });
+
+      // Rounded Shoulders Cap
+      const shoulderBar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.78, 16), coatMat);
+      shoulderBar.rotation.z = Math.PI / 2;
+      shoulderBar.scale.set(1.0, 1.0, 0.86);
+      shoulderBar.position.set(0, 0.92, 0);
+      torsoGroup.add(shoulderBar);
+
+      // Articulated Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand)
+      function buildArticulatedArm(sideSign, holdBook) {
+        const shoulderPivot = new THREE.Group();
+        shoulderPivot.position.set(sideSign * 0.44, 0.90, 0);
+
+        const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(0.125, 14, 12), coatMat);
+        shoulderPivot.add(shoulderCap);
+
+        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.098, 0.40, 14), coatMat);
+        upperArm.position.y = -0.20;
+        shoulderPivot.add(upperArm);
+
+        const elbowPivot = new THREE.Group();
+        elbowPivot.position.set(0, -0.40, 0);
+        const elbowCap = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), coatMat);
+        elbowPivot.add(elbowCap);
+
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.082, 0.36, 14), coatMat);
+        forearm.position.y = -0.18;
+        elbowPivot.add(forearm);
+
+        // Coat cuff + wrist + sculpted hand
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.045, 14), coatShadeMat);
+        cuff.position.y = -0.35;
+        elbowPivot.add(cuff);
+
+        const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.058, 0.06, 10), skinMat);
+        wrist.position.y = -0.39;
+        elbowPivot.add(wrist);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), skinMat);
+        hand.scale.set(0.78, 1.15, 0.95);
+        hand.position.y = -0.45;
+        elbowPivot.add(hand);
+
+        if (holdBook) {
+          // Realistic Pharmaceutical Reference Textbook held in right hand
+          const bookGroup = new THREE.Group();
+          bookGroup.position.set(-0.06, -0.44, 0.14);
+          bookGroup.rotation.set(0.35, 0.15, 0.12);
+          const bookCover = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.34, 0.25), bookCoverMat);
+          bookGroup.add(bookCover);
+          const bookPages = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.31, 0.23), bookPagesMat);
+          bookPages.position.set(0.012, 0, 0.012);
+          bookGroup.add(bookPages);
+          const bookStripe = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.05, 0.254), goldMat);
+          bookStripe.position.y = 0.08;
+          bookGroup.add(bookStripe);
+          elbowPivot.add(bookGroup);
+        }
+
+        shoulderPivot.add(elbowPivot);
+        return { shoulderPivot, elbowPivot };
+      }
+
+      const leftArmObj = buildArticulatedArm(1, false);
+      const rightArmObj = buildArticulatedArm(-1, true);
+      torsoGroup.add(leftArmObj.shoulderPivot);
+      torsoGroup.add(rightArmObj.shoulderPivot);
+
+      // Realistic Head Group (Neck + Sculpted Oval Face + Ears + Eyes + Brows + Nose + Layered Hair)
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.03, 0.01);
+      torsoGroup.add(headGroup);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.13, 0.20, 14), skinMat);
+      neck.position.y = 0.06;
+      headGroup.add(neck);
+
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.285, 22, 20), skinMat);
+      headMesh.scale.set(0.90, 1.06, 0.95);
+      headMesh.position.y = 0.36;
+      headGroup.add(headMesh);
+
+      // Ears
+      [-1, 1].forEach(side => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), skinMat);
+        ear.scale.set(0.45, 1.15, 0.78);
+        ear.position.set(side * 0.25, 0.35, -0.01);
+        headGroup.add(ear);
+      });
+
+      // Subtle Nose
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.09, 10), skinMat);
+      nose.rotation.x = Math.PI / 2.2;
+      nose.position.set(0, 0.34, 0.275);
+      headGroup.add(nose);
+
+      // Expressive Eyes & Eyebrows (+Z front)
+      [-1, 1].forEach(side => {
+        const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 10), eyeWhiteMat);
+        sclera.scale.set(1.1, 0.82, 0.55);
+        sclera.position.set(side * 0.095, 0.39, 0.248);
+        headGroup.add(sclera);
+
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.021, 10, 10), eyePupilMat);
+        pupil.scale.set(1.0, 1.0, 0.6);
+        pupil.position.set(side * 0.095, 0.39, 0.264);
+        headGroup.add(pupil);
+
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.018, 0.02), hairMat);
+        brow.position.set(side * 0.095, 0.445, 0.252);
+        brow.rotation.z = side * -0.08;
+        headGroup.add(brow);
+      });
+
+      // Gentle Smile
+      const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.011, 8, 14, Math.PI * 0.8), lipMat);
+      mouth.rotation.z = Math.PI * 1.1;
+      mouth.position.set(0, 0.275, 0.245);
+      headGroup.add(mouth);
+
+      // Modern Layered Styled Hair (Crown + Back Taper + Textured Front Volume + Side Temples)
+      const hairCrown = new THREE.Mesh(
+        new THREE.SphereGeometry(0.302, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.62),
+        hairMat
+      );
+      hairCrown.scale.set(0.93, 1.05, 0.99);
+      hairCrown.position.set(0, 0.39, -0.015);
+      hairCrown.rotation.x = -0.22;
+      headGroup.add(hairCrown);
+
+      const hairFrontWave = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 12), hairMat);
+      hairFrontWave.scale.set(1.45, 0.52, 0.78);
+      hairFrontWave.position.set(0.02, 0.60, 0.12);
+      hairFrontWave.rotation.x = 0.2;
+      hairFrontWave.rotation.z = -0.1;
+      headGroup.add(hairFrontWave);
+
+      const hairBack = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.19, 0.24, 16, 1, false, Math.PI * 0.55, Math.PI * 0.9), hairMat);
+      hairBack.scale.set(0.95, 1.0, 0.95);
+      hairBack.position.set(0, 0.31, -0.03);
+      headGroup.add(hairBack);
 
       // Floating "طالب صيدلة" mini-label above student
       const stuSprite = createArabicLabelSprite('🥼 طالب صيدلة', '#10b981', true);
       stuSprite.scale.set(3.8, 0.95, 1);
-      stuSprite.position.set(0, 3.25, 0);
+      stuSprite.position.set(0, 3.15, 0);
       group.add(stuSprite);
 
-      studentLimbs.leftLeg = leftLegPivot;
-      studentLimbs.rightLeg = rightLegPivot;
-      studentLimbs.leftArm = leftArmPivot;
-      studentLimbs.rightArm = rightArmPivot;
+      studentLimbs.leftLeg = leftLegObj.hipPivot;
+      studentLimbs.rightLeg = rightLegObj.hipPivot;
+      studentLimbs.leftKnee = leftLegObj.kneePivot;
+      studentLimbs.rightKnee = rightLegObj.kneePivot;
+      studentLimbs.leftArm = leftArmObj.shoulderPivot;
+      studentLimbs.rightArm = rightArmObj.shoulderPivot;
+      studentLimbs.leftElbow = leftArmObj.elbowPivot;
+      studentLimbs.rightElbow = rightArmObj.elbowPivot;
+      studentLimbs.torso = torsoGroup;
+      studentLimbs.head = headGroup;
 
-      group.scale.set(1.15, 1.15, 1.15);
+      group.scale.set(1.12, 1.12, 1.12);
       return group;
     }
 
@@ -3955,6 +4253,7 @@
 
       selectRoom(appState.selectedRoomId, false);
       updateAutoRotateButtonUI();
+      update3DThemeLighting();
       animate3D();
     }
 
@@ -4433,11 +4732,19 @@
         walkerOrb.lookAt(nextPt.x, walkerOrb.position.y, nextPt.z);
       }
 
-      const swing = Math.sin(strideAngle) * 0.55;
+      const swing = Math.sin(strideAngle) * 0.52;
       if (studentLimbs.leftLeg) studentLimbs.leftLeg.rotation.x = swing;
       if (studentLimbs.rightLeg) studentLimbs.rightLeg.rotation.x = -swing;
-      if (studentLimbs.leftArm) studentLimbs.leftArm.rotation.x = -swing * 0.8;
-      if (studentLimbs.rightArm) studentLimbs.rightArm.rotation.x = swing * 0.8;
+      // Natural knee bend during leg lift phase
+      if (studentLimbs.leftKnee) studentLimbs.leftKnee.rotation.x = Math.max(0, -Math.sin(strideAngle - 0.5)) * 0.62;
+      if (studentLimbs.rightKnee) studentLimbs.rightKnee.rotation.x = Math.max(0, Math.sin(strideAngle - 0.5)) * 0.62;
+      // Natural arm swing & elbow flexion (right arm holds textbook steady with gentle motion)
+      if (studentLimbs.leftArm) studentLimbs.leftArm.rotation.x = -swing * 0.72;
+      if (studentLimbs.leftElbow) studentLimbs.leftElbow.rotation.x = -0.18 - Math.max(0, -swing) * 0.45;
+      if (studentLimbs.rightArm) studentLimbs.rightArm.rotation.x = swing * 0.32 - 0.14;
+      if (studentLimbs.rightElbow) studentLimbs.rightElbow.rotation.x = -0.48 - Math.max(0, swing) * 0.15;
+      // Subtle counter-rotation of torso for natural human stride
+      if (studentLimbs.torso) studentLimbs.torso.rotation.y = -Math.sin(strideAngle) * 0.065;
 
       const moveDx = nextPt.x - pt.x;
       const moveDz = nextPt.z - pt.z;
@@ -4485,8 +4792,13 @@
       if (hud) hud.classList.add('hidden');
       if (studentLimbs.leftLeg) studentLimbs.leftLeg.rotation.x = 0;
       if (studentLimbs.rightLeg) studentLimbs.rightLeg.rotation.x = 0;
+      if (studentLimbs.leftKnee) studentLimbs.leftKnee.rotation.x = 0;
+      if (studentLimbs.rightKnee) studentLimbs.rightKnee.rotation.x = 0;
       if (studentLimbs.leftArm) studentLimbs.leftArm.rotation.x = 0;
       if (studentLimbs.rightArm) studentLimbs.rightArm.rotation.x = 0;
+      if (studentLimbs.leftElbow) studentLimbs.leftElbow.rotation.x = 0;
+      if (studentLimbs.rightElbow) studentLimbs.rightElbow.rotation.x = 0;
+      if (studentLimbs.torso) studentLimbs.torso.rotation.y = 0;
       // Restore full opacity & visibility for all floors
       floorGroups.forEach((fg, idx) => {
         if (!fg) return;

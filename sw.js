@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kelzi-pharmacy-3d-v16';
+const CACHE_NAME = 'kelzi-pharmacy-3d-v19';
 const CORE_ASSETS = [
   '/',
   '/index.html',
