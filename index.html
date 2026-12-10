@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=20" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=20" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=20" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=20" />
+  <link rel="manifest" href="/manifest.json?v=22" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=22" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=22" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=22" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=22" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=20" />
+  <meta property="og:image" content="/icon-512.png?v=22" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -306,6 +306,36 @@
     body.day-mode .badge-entrance { background: rgba(180, 83, 9, 0.12); color: #78350f; border-color: rgba(180, 83, 9, 0.32); }
 
     input[type="range"] { accent-color: #10b981; }
+    /* 3D Model Loading Overlay */
+    #canvas3d-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    body.day-mode #canvas3d-loader {
+      background: rgba(248, 246, 240, 0.92);
+    }
+    #canvas3d-loader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes kSpinRing {
+      to { transform: rotate(360deg); }
+    }
+    .loader-ring-spin {
+      animation: kSpinRing 1.15s linear infinite;
+    }
+
   </style>
 </head>
 <body class="day-mode antialiased selection:bg-emerald-500 selection:text-white">
@@ -315,17 +345,13 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500/30 to-teal-600/30 border border-emerald-400/40 flex flex-col items-center justify-center shadow-lg shadow-emerald-950/50">
-          <span class="text-[11px] font-black tracking-wider text-emerald-300 leading-none">KELZI</span>
-          <span class="text-[9px] font-bold text-amber-300 mt-0.5 leading-none">3D LABS</span>
-        </div>
+        <img src="/icon-192.png?v=22" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">المخطط البنائي المعتمد 3D</span>
-            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-amber-300 border border-amber-400/40">بصمة وتطوير: حسين كلزي • Kelzi</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">كلية الصيدلة • جامعة حلب</span>
           </div>
-          <p class="text-xs text-slate-300 hidden sm:block">التوأم الرقمي المعماري للأقسام العلمية والمخابر التدريسية والبحثية والمدرجات — إعداد وتطوير: حسين كلزي (Kelzi)</p>
+          <p class="text-xs text-slate-300 hidden sm:block">الدليل والمخطط التفاعلي ثلاثي الأبعاد للأقسام العلمية والمخابر التدريسية والبحثية والمدرجات</p>
         </div>
       </div>
 
@@ -527,7 +553,7 @@
           </div>
         </div>
         <div id="favorites-strip" class="hidden flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10">
-          <span class="text-[11px] font-bold text-amber-300 ml-1">⭐ قاعاتي المفضلة:</span>
+          <span class="text-[11px] font-bold text-amber-300 ml-1"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" fill="currentColor" fill-opacity="0.25"/></svg></span> قاعاتي المفضلة:</span>
           <div id="favorites-pills" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
 
@@ -558,8 +584,8 @@
         <!-- Collapsible Panel 2: Weekly Schedule & LocalStorage -->
         <div id="weekly-schedule-panel" class="hidden pt-3 border-t border-white/10 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-teal-300">📅 أضف محاضراتك ومخابرك الأسبوعية (تُحفظ تلقائياً على جهازك)</span>
-            <button onclick="loadSampleScheduleForYear()" class="ios-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200">✨ تعبئة جدول تجريبي لسنتي</button>
+            <span class="text-xs font-extrabold text-teal-300"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span> أضف محاضراتك ومخابرك الأسبوعية (تُحفظ تلقائياً على جهازك)</span>
+            <button onclick="loadSampleScheduleForYear()" class="ios-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.22"/></svg></span> تعبئة جدول تجريبي لسنتي</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2">
             <select id="sched-day" class="bg-slate-900/90 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
@@ -586,6 +612,26 @@
         <!-- Left/Center: 3D Canvas Container (8 columns on desktop) -->
         <div class="lg:col-span-8 space-y-3">
           <div id="canvas3d-container">
+            <!-- 3D Model Loading Overlay with Percentage Indicator -->
+            <div id="canvas3d-loader" role="status" aria-live="polite">
+              <div class="relative w-20 h-20 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
+                <img src="/icon-192.png?v=22" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+              </div>
+              <div class="text-center space-y-1">
+                <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
+                <div id="loader-3d-stage" class="text-[11px] font-semibold text-slate-300">تهيئة المجسم ثلاثي الأبعاد</div>
+              </div>
+              <div class="w-56 sm:w-64 space-y-1.5">
+                <div class="h-2.5 w-full rounded-full bg-slate-800/40 overflow-hidden border border-emerald-500/25">
+                  <div id="loader-3d-bar" class="h-full rounded-full bg-gradient-to-l from-emerald-500 via-teal-400 to-amber-400 transition-all duration-200" style="width: 8%"></div>
+                </div>
+                <div class="flex items-center justify-between text-[11px] font-extrabold">
+                  <span class="text-slate-400">كلية الصيدلة • جامعة حلب</span>
+                  <span id="loader-3d-pct" class="text-emerald-300 tabular-nums">8%</span>
+                </div>
+              </div>
+            </div>
             <!-- Floating Top-Right Overlay: Status Badge + Direct Walkthrough Button inside 3D Canvas -->
             <div class="absolute top-3 right-3 z-20 flex flex-col items-end gap-2 pointer-events-none">
               <div class="flex flex-wrap items-center justify-end gap-1.5">
@@ -691,10 +737,10 @@
                 <!-- Display Mode Toggles -->
                 <div class="space-y-1.5">
                   <button id="btn-arch-style" onclick="toggleArchStyle()" class="w-full ios-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[11px] font-bold text-right">
-                    <span>🏛️ واجهات الحجر: مفعلة</span>
+                    <span><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9M9 21V9M15 21V9M19 21V9M2 9l10-6 10 6Z" fill="currentColor" fill-opacity="0.15"/></svg></span> واجهات الحجر: مفعلة</span>
                   </button>
                   <button id="btn-drag-mode" onclick="toggleVerticalDragMode()" class="w-full ios-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold text-right">
-                    🖐️ السحب العمودي: صعود وهبوط + زاوية
+                    <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v8l-1.4-1.4a2 2 0 0 0-2.8 2.8l4.2 4.2A6 6 0 0 0 10.2 21H14a6 6 0 0 0 6-6v-4a2 2 0 0 0-2-2Z" fill="currentColor" fill-opacity="0.15"/></svg></span> السحب العمودي: صعود وهبوط + زاوية
                   </button>
                   <div class="grid grid-cols-2 gap-1.5">
                     <button id="btn-auto-rotate" onclick="toggleAutoRotate()" class="ios-btn px-2 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold">
@@ -705,7 +751,7 @@
                     </button>
                   </div>
                   <button id="btn-perf-mode" onclick="togglePerformanceMode()" class="w-full ios-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-emerald-500/20 text-slate-200 border border-white/15 text-[11px] font-bold text-right">
-                    ⚡ وضع توفير البطارية والأداء: متوقف
+                    <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" fill-opacity="0.2"/></svg></span> وضع توفير البطارية والأداء: متوقف
                   </button>
                   <button onclick="clearRouteAndSelection()" class="w-full ios-btn px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200">
                     إعادة ضبط
@@ -725,7 +771,7 @@
             <!-- Live Walkthrough Interactive Timeline & Zoom HUD -->
             <div id="walkthrough-hud" class="hidden absolute bottom-3 left-3 z-20 ios-pill rounded-2xl p-3.5 sm:p-4 border border-emerald-400/55 shadow-2xl w-[min(24rem,calc(100%-1.5rem))] space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span id="walk-hud-step" class="text-xs sm:text-sm font-extrabold text-emerald-300 truncate">🚶 جاري المشي نحو الوجهة...</span>
+                <span id="walk-hud-step" class="text-xs sm:text-sm font-extrabold text-emerald-300 truncate"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> جاري المشي نحو الوجهة...</span>
                 <span id="walk-hud-pct" class="text-xs sm:text-sm font-mono font-black px-2 py-0.5 rounded-lg bg-emerald-500/20 text-white shrink-0">0%</span>
               </div>
               <div class="space-y-1">
@@ -742,14 +788,14 @@
                   class="w-full h-2.5 rounded-full cursor-pointer accent-emerald-400"
                 />
                 <div class="flex items-center justify-between text-[10px] text-slate-400 font-semibold">
-                  <span>🚩 البداية (اسحب للترجيع أو التقديم)</span>
-                  <span>🎯 الوجهة</span>
+                  <span><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4.5 2 4.5H5" fill="currentColor" fill-opacity="0.2"/></svg></span> البداية (اسحب للترجيع أو التقديم)</span>
+                  <span><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span> الوجهة</span>
                 </div>
               </div>
               <div class="flex items-center justify-between gap-2">
                 <button id="btn-walk-pause" onclick="toggleWalkPause()" class="ios-btn flex-1 py-2 px-3 rounded-xl bg-amber-500/25 hover:bg-amber-500 hover:text-slate-950 text-amber-200 border border-amber-400/40 text-xs sm:text-sm font-extrabold"><span class="k-icon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg></span> إيقاف مؤقت</button>
-                <button onclick="zoomCamera(-6)" class="ios-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-400/40 text-xs sm:text-sm font-black" title="تقريب الكاميرا (Zoom In)">🔍+</button>
-                <button onclick="zoomCamera(7)" class="ios-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-400/40 text-xs sm:text-sm font-black" title="إبعاد الكاميرا (Zoom Out)">🔍−</button>
+                <button onclick="zoomCamera(-6)" class="ios-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-400/40 text-xs sm:text-sm font-black" title="تقريب الكاميرا (Zoom In)">+</button>
+                <button onclick="zoomCamera(7)" class="ios-btn py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-400/40 text-xs sm:text-sm font-black" title="إبعاد الكاميرا (Zoom Out)">−</button>
                 <button onclick="stopWalkthroughAnimation()" class="ios-btn py-2 px-3.5 rounded-xl bg-red-500/25 hover:bg-red-500 hover:text-white text-red-200 border border-red-400/40 text-xs sm:text-sm font-extrabold"><span class="k-icon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg></span> إنهاء</button>
               </div>
             </div>
@@ -766,7 +812,7 @@
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-white/10">
               <div class="flex items-start gap-3">
                 <div id="sel-room-icon" class="w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-300 font-black text-lg shrink-0">
-                  🧪
+                  <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3" fill="currentColor" fill-opacity="0.16"/><path d="M8.5 14h7"/></svg></span>
                 </div>
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
@@ -797,7 +843,7 @@
                   <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span><span>محاكاة المشي 3D</span>
                 </button>
                 <button id="btn-walk-speed" onclick="toggleWalkSpeedMode()" class="ios-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500 hover:text-slate-950 text-amber-300 border border-amber-400/40 flex items-center gap-1.5" title="تبطيء سرعة مشي الطالب">
-                  <span id="walk-speed-label">⏱️ السرعة: مشي هادئ (12–22 ث) • اضغط للتبطيء</span>
+                  <span id="walk-speed-label"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8" fill="currentColor" fill-opacity="0.14"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg></span> السرعة: مشي هادئ (12–22 ث) • اضغط للتبطيء</span>
                 </button>
               </div>
             </div>
@@ -805,7 +851,7 @@
             <!-- Point-to-Point Origin Selector Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-white/10 text-xs">
               <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
-                <label for="route-origin-select" class="text-[11px] font-bold text-emerald-300 whitespace-nowrap">🚩 نقطة الانطلاق (من):</label>
+                <label for="route-origin-select" class="text-[11px] font-bold text-emerald-300 whitespace-nowrap"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4.5 2 4.5H5" fill="currentColor" fill-opacity="0.2"/></svg></span> نقطة الانطلاق (من):</label>
                 <select id="route-origin-select" onchange="setOriginRoom(this.value, false)" class="flex-1 max-w-xs bg-slate-900/90 border border-white/15 focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
                   <option value="f0_entrance">مدخل الكلية (أنت هنا) - الأرضي</option>
                 </select>
@@ -828,7 +874,7 @@
                 </div>
               </div>
               <div class="liquid-glass-subtle rounded-xl p-3 border border-emerald-500/20">
-                <div id="sel-room-directions-title" class="text-[11px] font-bold text-emerald-300 mb-1">🚶 كيف تصل إليه من مدخل الكلية (أنت هنا)؟</div>
+                <div id="sel-room-directions-title" class="text-[11px] font-bold text-emerald-300 mb-1"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> كيف تصل إليه من مدخل الكلية (أنت هنا)؟</div>
                 <div id="sel-room-directions" class="text-slate-200 leading-relaxed">
                   ادخل من مدخل الكلية الرئيسي (أسفل يسار المخطط - بهو الأرضي)، ثم انعطف يميناً (شرقاً) في ممر قسم الصيدلانيات؛ يقع المخبر على يسارك في الجهة المطلة على حديقة النباتات الطبية بعد مخبر أبحاث الصيدلة الصناعية ومخبر تكنولوجيا الصيدلة.
                 </div>
@@ -881,7 +927,7 @@
             </p>
           </div>
           <div class="liquid-glass-subtle rounded-xl p-3.5 text-xs shrink-0 space-y-1">
-            <div class="font-bold text-emerald-300">📞 المقسم الرسمي للأقسام العلمية:</div>
+            <div class="font-bold text-emerald-300"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z" fill="currentColor" fill-opacity="0.16"/></svg></span> المقسم الرسمي للأقسام العلمية:</div>
             <div class="text-slate-200">رؤساء الأقسام العلمية الستة: <span class="font-mono font-bold text-white">3724</span></div>
             <div class="text-slate-200">رئيس الدائرة الإدارية: <span class="font-mono font-bold text-white">3735</span></div>
             <div class="text-slate-200">شعبة الدراسات العليا: <span class="font-mono font-bold text-white">3925</span></div>
@@ -896,7 +942,7 @@
 
       <!-- Postgraduate Master's Programs Section -->
       <div class="liquid-glass rounded-2xl p-5 sm:p-6">
-        <h3 class="text-lg font-extrabold text-white mb-2">🎓 برامج الدراسات العليا (الماجستير والدكتوراه) وجناح مخابر الأبحاث</h3>
+        <h3 class="text-lg font-extrabold text-white mb-2"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-5 10 5-10 5-10-5Z" fill="currentColor" fill-opacity="0.18"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 10v6"/></svg></span> برامج الدراسات العليا (الماجستير والدكتوراه) وجناح مخابر الأبحاث</h3>
         <p class="text-xs sm:text-sm text-slate-300 mb-4">
           تمنح كلية الصيدلة بجامعة حلب درجة الماجستير والدكتوراه في الاختصاصات الصيدلانية السبعة المعتمدة، ويضم المبنى الجديد جناحاً كاملاً لـ <strong>مخابر الأبحاث في الطابق الثاني</strong> (مخبر أبحاث التحليلية، مخبر أبحاث العقاقير، مخبر أبحاث الحيوية، مخبر أبحاث الاصطناع، ومخبري أبحاث الرقابة، ومخبر أبحاث الجزيئية والمكروبيولوجيا):
         </p>
@@ -930,7 +976,7 @@
             <div class="text-slate-400 text-xs mt-1">قسم الكيمياء الحيوية والأحياء الدقيقة</div>
           </div>
           <div class="liquid-glass-subtle rounded-xl p-3.5 border-r-4 border-cyan-400 cursor-pointer" onclick="jumpToRoomIn3D('f2_res_control_north')">
-            <div class="font-bold text-white">🔬 جناح مخابر الأبحاث (الطابق الثاني)</div>
+            <div class="font-bold text-white"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" fill="currentColor" fill-opacity="0.16"/></svg></span> جناح مخابر الأبحاث (الطابق الثاني)</div>
             <div class="text-emerald-300 text-xs mt-1">انقر لاستعراض مخابر الأبحاث الثمانية 3D ←</div>
           </div>
         </div>
@@ -1060,14 +1106,14 @@
             <div class="rounded-2xl overflow-hidden border border-emerald-500/30 shadow-xl">
               <img loading="lazy" decoding="async" src="data:image/webp;base64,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" alt="الواجهة الخارجية الحجرية الحقيقية لمدخل كلية الصيدلة بجامعة حلب" class="w-full h-56 object-cover" />
               <div class="p-2.5 bg-slate-900/90 text-xs text-emerald-300 font-bold text-center">
-                🏛️ الواجهة الخارجية الحقيقية للمبنى الحجري بأعمدة المدخل والشبابيك المخرّمة
+                <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9M9 21V9M15 21V9M19 21V9M2 9l10-6 10 6Z" fill="currentColor" fill-opacity="0.15"/></svg></span> الواجهة الخارجية الحقيقية للمبنى الحجري بأعمدة المدخل والشبابيك المخرّمة
               </div>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-7 space-y-3">
-          <h3 class="text-lg sm:text-xl font-black text-white">🏛️ نبذة عن كلية الصيدلة بجامعة حلب والمبنى الجديد</h3>
+          <h3 class="text-lg sm:text-xl font-black text-white"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9M9 21V9M15 21V9M19 21V9M2 9l10-6 10 6Z" fill="currentColor" fill-opacity="0.15"/></svg></span> نبذة عن كلية الصيدلة بجامعة حلب والمبنى الجديد</h3>
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
             بدأت كلية الصيدلة في جامعة حلب التدريس عام <strong>1992</strong>، وبتاريخ <strong>7 أيار (مايو) 2025</strong> افتتحت جامعة حلب <strong>مبنى كلية الصيدلة الجديد</strong> بالتزامن مع تخريج الدفعة التاسعة والعشرين من طلاب الكلية، بحضور محافظ حلب المهندس عزام الغريب، ورئيس جامعة حلب الأستاذ الدكتور ماهر كرمان، وعميد كلية الصيدلة الدكتور وسيم عبد الواحد.
           </p>
@@ -1076,7 +1122,7 @@
           </p>
 
           <div class="pt-2">
-            <h4 class="text-xs font-extrabold text-emerald-300 mb-1.5">🔗 المصادر الرسمية والروابط الموثقة:</h4>
+            <h4 class="text-xs font-extrabold text-emerald-300 mb-1.5"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span> المصادر الرسمية والروابط الموثقة:</h4>
             <div class="flex flex-wrap gap-2 text-xs">
               <a href="https://www.alepuniv.edu.sy/faculty/faculty-of-pharmacy" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 font-bold transition">
                 بوابة كلية الصيدلة - جامعة حلب
@@ -2283,14 +2329,14 @@
       const lbl = document.getElementById('walk-speed-label');
       const shortLbl = document.getElementById('walk-speed-short');
       if (appState.walkSpeedMode === 'normal') {
-        if (lbl) lbl.textContent = '⏱️ السرعة: مشي هادئ (12–22 ث) • اضغط للتبطيء';
-        if (shortLbl) shortLbl.textContent = '⏱️ هادئ';
+        if (lbl) lbl.textContent = 'السرعة: مشي هادئ (12–22 ث) • اضغط للتبطيء';
+        if (shortLbl) shortLbl.textContent = 'هادئ';
       } else if (appState.walkSpeedMode === 'slow') {
-        if (lbl) lbl.textContent = '🐢 السرعة: بطيئة جداً • اضغط للتفحص';
-        if (shortLbl) shortLbl.textContent = '🐢 بطيء';
+        if (lbl) lbl.textContent = 'السرعة: بطيئة جداً • اضغط للتفحص';
+        if (shortLbl) shortLbl.textContent = 'بطيء';
       } else {
-        if (lbl) lbl.textContent = '🔍 السرعة: تفحص دقيق • اضغط للهادئة';
-        if (shortLbl) shortLbl.textContent = '🔍 تفحص';
+        if (lbl) lbl.textContent = 'السرعة: تفحص دقيق • اضغط للهادئة';
+        if (shortLbl) shortLbl.textContent = 'تفحص';
       }
     }
 
@@ -2338,9 +2384,9 @@
     function toggleVerticalDragMode() {
       const modes = ['both', 'elevatorOnly', 'tiltOnly'];
       const labels = {
-        both: '🖐️ السحب العمودي: صعود وهبوط + زاوية',
-        elevatorOnly: '🛗 السحب العمودي: صعود وهبوط صافي بين الطوابق',
-        tiltOnly: '🔄 السحب العمودي: إمالة زاوية الكاميرا فقط'
+        both: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v8l-1.4-1.4a2 2 0 0 0-2.8 2.8l4.2 4.2A6 6 0 0 0 10.2 21H14a6 6 0 0 0 6-6v-4a2 2 0 0 0-2-2Z" fill="currentColor" fill-opacity="0.15"/></svg></span> السحب العمودي: صعود وهبوط + زاوية',
+        elevatorOnly: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/></svg></span> السحب العمودي: صعود وهبوط صافي بين الطوابق',
+        tiltOnly: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></span> السحب العمودي: إمالة زاوية الكاميرا فقط'
       };
       const idx = (modes.indexOf(appState.verticalDragMode) + 1) % modes.length;
       appState.verticalDragMode = modes[idx];
@@ -2470,9 +2516,9 @@
             <div class="flex items-start gap-2.5 min-w-0">
               <span class="text-base mt-0.5 shrink-0">${meta.icon}</span>
               <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-white truncate">${appState.favorites.includes(room.id) ? '⭐ ' : ''}${room.name}</div>
+                <div class="text-xs sm:text-sm font-bold text-white truncate">${appState.favorites.includes(room.id) ? '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" fill="currentColor" fill-opacity="0.25"/></svg></span> ' : ''}${room.name}</div>
                 <div class="text-[11px] text-slate-400 truncate mt-0.5">${room.dept}</div>
-                ${matchedCourse ? `<div class="text-[10px] text-emerald-300 font-bold truncate mt-0.5">📘 مقرر: ${matchedCourse}</div>` : ''}
+                ${matchedCourse ? `<div class="text-[10px] text-emerald-300 font-bold truncate mt-0.5"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" fill="currentColor" fill-opacity="0.16"/><path d="M4 19.5V21h16"/></svg></span> مقرر: ${matchedCourse}</div>` : ''}
               </div>
             </div>
             <div class="flex flex-col items-end gap-1 shrink-0">
@@ -2588,8 +2634,8 @@
 
       if (dirTitleEl) {
         dirTitleEl.textContent = isDefaultEntrance
-          ? '🚶 كيف تصل إليه من مدخل الكلية (أنت هنا)؟'
-          : `🚶 كيف تصل إليه من: ${originRoom.name}؟`;
+          ? '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> كيف تصل إليه من مدخل الكلية (أنت هنا)؟'
+          : `<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> كيف تصل إليه من: ${originRoom.name}؟`;
       }
       if (dirBodyEl) {
         if (originRoom && originRoom.id === room.id) {
@@ -2603,13 +2649,13 @@
       if (drawBtnEl) {
         drawBtnEl.innerHTML = isDefaultEntrance
           ? '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" fill="currentColor" fill-opacity="0.45"/></svg></span><span>رسم مسار الوصول 3D من المدخل</span>'
-          : `<span>🧭 رسم المسار 3D من: ${originRoom.name}</span>`;
+          : `<span><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" fill="currentColor" fill-opacity="0.3"/></svg></span> رسم المسار 3D من: ${originRoom.name}</span>`;
       }
 
       const favLbl = document.getElementById('fav-btn-label');
       if (favLbl) {
         const isFav = appState.favorites.includes(room.id);
-        favLbl.textContent = isFav ? '★ في المفضلة' : '☆ حفظ بالمفضلة';
+        favLbl.textContent = isFav ? 'في المفضلة' : 'حفظ بالمفضلة';
       }
     }
 
@@ -2628,21 +2674,21 @@
             <p class="text-xs text-slate-200 leading-relaxed">${dept.description}</p>
 
             <div class="pt-2">
-              <div class="text-xs font-bold text-orange-300 mb-1.5">🧪 المخابر التابعة للقسم (انقر للانتقال 3D):</div>
+              <div class="text-xs font-bold text-orange-300 mb-1.5"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.2 18.2A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-2.8L14 9.5V3" fill="currentColor" fill-opacity="0.16"/><path d="M8.5 14h7"/></svg></span> المخابر التابعة للقسم (انقر للانتقال 3D):</div>
               <div class="flex flex-wrap gap-1.5">
                 ${dept.labs.map(lab => `
                   <button
                     onclick="jumpToRoomIn3D('${lab.id}')"
                     class="ios-btn text-[11px] font-bold px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500 hover:text-slate-950 text-orange-200 border border-orange-500/40 transition"
                   >
-                    📍 ${lab.name} (${lab.floorName})
+                    <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="10" r="2.5"/></svg></span> ${lab.name} (${lab.floorName})
                   </button>
                 `).join('')}
               </div>
             </div>
 
             <div class="pt-2">
-              <div class="text-xs font-bold text-sky-300 mb-1">📘 أبرز المقررات التدريسية:</div>
+              <div class="text-xs font-bold text-sky-300 mb-1"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" fill="currentColor" fill-opacity="0.16"/><path d="M4 19.5V21h16"/></svg></span> أبرز المقررات التدريسية:</div>
               <div class="flex flex-wrap gap-1">
                 ${dept.courses.map(c => `
                   <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900/80 text-slate-300 border border-white/10">${c}</span>
@@ -2712,7 +2758,7 @@
                               : 'bg-blue-500/15 text-blue-200 border border-blue-500/30 hover:bg-blue-500 hover:text-slate-950'
                           }"
                         >
-                          📍 ${c.labName}
+                          <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="10" r="2.5"/></svg></span> ${c.labName}
                         </button>
                       </td>
                     </tr>
@@ -3406,7 +3452,7 @@
       headGroup.add(hairBack);
 
       // Floating "طالب صيدلة" mini-label above student
-      const stuSprite = createArabicLabelSprite('🥼 طالب صيدلة', '#10b981', true);
+      const stuSprite = createArabicLabelSprite('طالب صيدلة', '#10b981', true);
       stuSprite.scale.set(3.8, 0.95, 1);
       stuSprite.position.set(0, 3.15, 0);
       group.add(stuSprite);
@@ -3460,14 +3506,56 @@
       plaza.position.set(-1.5, -0.35, -1.0);
       extGroup.add(plaza);
 
-      // South-East & West Landscaped Gardens
-      const seGarden = new THREE.Mesh(new THREE.BoxGeometry(20, 0.3, 12), greenLawnMat);
-      seGarden.position.set(14.0, 0.05, 22.0);
-      extGroup.add(seGarden);
+      // Procedural Realistic Textured Campus Grass & Aleppo Limestone Paving
+      const grassCanvas = document.createElement('canvas');
+      grassCanvas.width = 256; grassCanvas.height = 256;
+      const gctx = grassCanvas.getContext('2d');
+      gctx.fillStyle = '#3b7447';
+      gctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 1800; i++) {
+        const gx = (i * 73) % 256, gy = (i * 137) % 256;
+        gctx.fillStyle = i % 3 === 0 ? '#2d5c38' : (i % 3 === 1 ? '#4b8a58' : '#356a41');
+        gctx.fillRect(gx, gy, 3, 5);
+      }
+      const realGrassTex = new THREE.CanvasTexture(grassCanvas);
+      realGrassTex.wrapS = realGrassTex.wrapT = THREE.RepeatWrapping;
+      realGrassTex.repeat.set(4, 3);
+      const realLawnMat = new THREE.MeshPhongMaterial({ map: realGrassTex, shininess: 8, specular: 0x1e3a28 });
+      const stoneCurbMat = new THREE.MeshPhongMaterial({ color: 0xe6dfd1, shininess: 20 });
 
-      const westGarden = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.3, 28), greenLawnMat);
-      westGarden.position.set(-29.5, 0.05, 8.0);
-      extGroup.add(westGarden);
+      // Realistic Stone-Curbed South-East & West Campus Lawns
+      const seCurb = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.24, 12.6), stoneCurbMat);
+      seCurb.position.set(14.0, 0.02, 22.0);
+      const seGarden = new THREE.Mesh(new THREE.BoxGeometry(19.8, 0.30, 11.8), realLawnMat);
+      seGarden.position.set(14.0, 0.06, 22.0);
+      extGroup.add(seCurb, seGarden);
+
+      const westCurb = new THREE.Mesh(new THREE.BoxGeometry(8.1, 0.24, 28.6), stoneCurbMat);
+      westCurb.position.set(-29.5, 0.02, 8.0);
+      const westGarden = new THREE.Mesh(new THREE.BoxGeometry(7.3, 0.30, 27.8), realLawnMat);
+      westGarden.position.set(-29.5, 0.06, 8.0);
+      extGroup.add(westCurb, westGarden);
+
+      // Realistic Aleppo Limestone Entrance Steps & Warm Campus Lamp Posts at Main Portico
+      const stepStoneExt = new THREE.MeshPhongMaterial({ color: 0xded6c8, shininess: 22 });
+      for (let st = 0; st < 3; st++) {
+        const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(6.8 - st * 0.3, 0.22, 0.75), stepStoneExt);
+        stepMesh.position.set(-11.5, 0.11 + st * 0.18, 19.6 - st * 0.55);
+        extGroup.add(stepMesh);
+      }
+      const lampPoleMat = new THREE.MeshPhongMaterial({ color: 0x334155, shininess: 65 });
+      const lampGlowMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+      [[-15.6, 19.6], [-7.4, 19.6], [-15.6, 23.0], [-7.4, 23.0]].forEach(([lx, lz]) => {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.35, 10), stoneCurbMat);
+        base.position.set(lx, 0.18, lz);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 3.2, 10), lampPoleMat);
+        pole.position.set(lx, 1.85, lz);
+        const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), lampGlowMat);
+        lantern.position.set(lx, 3.55, lz);
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.2, 10), lampPoleMat);
+        cap.position.set(lx, 3.76, lz);
+        extGroup.add(base, pole, lantern, cap);
+      });
 
       // 2. Central Open Medicinal Plants Courtyard visible from above
       const courtPlane = new THREE.Mesh(
@@ -3478,15 +3566,24 @@
       courtPlane.position.set(4.5, 0.06, 1.2);
       extGroup.add(courtPlane);
 
-      // 3D Courtyard Trees
-      const trunkMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
-      const crownMat = new THREE.MeshPhongMaterial({ color: 0x16a34a, shininess: 25 });
-      [[1.0, -2.0], [8.0, -2.0], [1.0, 4.2], [8.0, 4.2], [4.5, 1.1], [-16.0, 22.0], [-7.0, 22.0]].forEach(([tx, tz], idx) => {
-        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 1.4, 8), trunkMat);
-        tr.position.set(tx, 0.7, tz);
-        const cr = new THREE.Mesh(new THREE.SphereGeometry(idx === 4 ? 1.35 : 0.95, 12, 12), crownMat);
-        cr.position.set(tx, 1.85, tz);
-        extGroup.add(tr); extGroup.add(cr);
+      // Realistic Multi-Cluster Mediterranean Olive & Cypress Trees (with stone planters)
+      const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c3a21 });
+      const crownMat1 = new THREE.MeshPhongMaterial({ color: 0x2d6a4f, shininess: 14 });
+      const crownMat2 = new THREE.MeshPhongMaterial({ color: 0x3f825e, shininess: 16 });
+      const crownMat3 = new THREE.MeshPhongMaterial({ color: 0x1e4d37, shininess: 12 });
+      [[1.0, -2.0], [8.0, -2.0], [1.0, 4.2], [8.0, 4.2], [-16.8, 22.0], [-6.2, 22.0], [8.0, 22.0], [19.0, 22.0]].forEach(([tx, tz], idx) => {
+        const planter = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.72, 0.32, 12), stoneCurbMat);
+        planter.position.set(tx, 0.18, tz);
+        const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.25, 1.85, 10), trunkMat);
+        tr.position.set(tx, 1.05, tz);
+        const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 1), crownMat1);
+        c1.scale.set(1.05, 0.85, 1.05);
+        c1.position.set(tx, 2.25, tz);
+        const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.76, 1), crownMat2);
+        c2.position.set(tx + 0.48, 2.55, tz + 0.32);
+        const c3 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.72, 1), crownMat3);
+        c3.position.set(tx - 0.44, 2.42, tz - 0.28);
+        extGroup.add(planter, tr, c1, c2, c3);
       });
 
       // 3. Iconic Main Entrance Portico Block (South-West, x = -11.5, z = 14.5) matching 29579.jpg & 29580.jpg
@@ -3565,7 +3662,7 @@
       makeWindowBox(7.2, 14.2, 8.0, 18.0, -17.0, 1, 1, false);
 
       // Floating Architectural Emblem Sign above Entrance
-      const extLabel = createArabicLabelSprite('🏛️ كلية الصيدلة — جامعة حلب (قرّب للداخل)', '#10b981', true);
+      const extLabel = createArabicLabelSprite('كلية الصيدلة — جامعة حلب (قرّب للداخل)', '#10b981', true);
       extLabel.scale.set(11.5, 2.8, 1);
       extLabel.position.set(-11.5, 17.6, 15.0);
       extGroup.add(extLabel);
@@ -3598,6 +3695,22 @@
         camTargetSpherical.radius = 56;
         camTargetSpherical.theta = 0.28;
         camTargetSpherical.phi = 0.88;
+      }
+    }
+
+    function set3DLoaderProgress(pct, stageText) {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      const bar = document.getElementById('loader-3d-bar');
+      const pctEl = document.getElementById('loader-3d-pct');
+      const stEl = document.getElementById('loader-3d-stage');
+      if (bar) bar.style.width = p + '%';
+      if (pctEl) pctEl.textContent = p + '%';
+      if (stEl && stageText) stEl.textContent = stageText;
+      if (p >= 100) {
+        const overlay = document.getElementById('canvas3d-loader');
+        if (overlay) {
+          setTimeout(() => overlay.classList.add('loaded'), 260);
+        }
       }
     }
 
@@ -3636,6 +3749,7 @@
       scene.add(dirLight2);
 
       const photoTex = getLoadedPhotoTextures();
+      set3DLoaderProgress(28, 'تجهيز الخامات الحجرية وحديقة النباتات...');
       const gardenTexture = photoTex.garden || createMedicinalGardenTexture();
 
       // Build each of the 3 floors (0: Ground, 1: First, 2: Second)
@@ -3682,7 +3796,7 @@
           const grassMat = new THREE.MeshLambertMaterial({ color: 0x2e7d47 });
           const darkGrassMat = new THREE.MeshLambertMaterial({ color: 0x1f6236 });
           const curbMat = new THREE.MeshPhongMaterial({ color: 0xebe4d8, shininess: 25 });
-          const waterMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 110, transparent: true, opacity: 0.86 });
+          const waterMat = new THREE.MeshPhongMaterial({ color: 0x0ea5e9, emissive: 0x0369a1, emissiveIntensity: 0.16, shininess: 130, specular: 0xe0f2fe, transparent: true, opacity: 0.88 });
           const woodMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
           const barkMat = new THREE.MeshLambertMaterial({ color: 0x5c3a21 });
           const herbColors = [0x8b5cf6, 0xfacc15, 0xf472b6, 0x34d399, 0x60a5fa];
@@ -4120,6 +4234,7 @@
       scene.add(exteriorBuildingGroup);
 
       // Create 3D Pharmacy Student Avatar wearing White Lab Coat (طالب صيدلة لابس مريول أبيض)
+      set3DLoaderProgress(78, 'تجهيز مجسّم طالب الصيدلة والمسارات...');
       walkerOrb = createPharmacyStudentAvatar();
       walkerOrb.visible = false;
       scene.add(walkerOrb);
@@ -4254,6 +4369,7 @@
       selectRoom(appState.selectedRoomId, false);
       updateAutoRotateButtonUI();
       update3DThemeLighting();
+      set3DLoaderProgress(100, 'اكتمل تحميل المجسم ثلاثي الأبعاد');
       animate3D();
     }
 
@@ -4281,9 +4397,9 @@
     function toggleArchStyle() {
       const modes = ['photo', 'realPhoto', 'color'];
       const labels = {
-        photo: '🏛️ واجهات الحجر: واقعي فوتوغرافي',
-        realPhoto: '📸 إكساء بصورة الكلية الحقيقية',
-        color: '🎨 طراز لوني هندسي'
+        photo: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9M9 21V9M15 21V9M19 21V9M2 9l10-6 10 6Z" fill="currentColor" fill-opacity="0.15"/></svg></span> واجهات الحجر: واقعي فوتوغرافي',
+        realPhoto: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l2-2h4l2 2h4v12H4z" fill="currentColor" fill-opacity="0.15"/><circle cx="12" cy="13" r="3.5"/></svg></span> إكساء بصورة الكلية الحقيقية',
+        color: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/></svg></span> طراز لوني هندسي'
       };
       const idx = (modes.indexOf(appState.archVisualMode) + 1) % modes.length;
       appState.archVisualMode = modes[idx];
@@ -4419,6 +4535,7 @@
     // True 4-Corridor Ring Graph Wayfinder (guarantees student ONLY walks on real corridors & stairs, never through rooms or empty air)
     function getRoomDoorCorridorAnchor(r) {
       const rx = r.x, rz = r.z;
+      if (r.id === 'f0_entrance') return { corridor: 'W', x: -11.5, z: 16.2, doorX: -11.5, doorZ: 19.0 };
       if (rz < -15) return { corridor: 'RES', x: Math.max(1.5, Math.min(17.8, rx)), z: -20.0, doorX: rx, doorZ: rz + (r.d || 4) / 2 + 0.3 };
       if (rx >= 19.0) return { corridor: 'E', x: 17.8, z: Math.max(-12.5, Math.min(14.5, rz)), doorX: rx - (r.w || 3.4) / 2 - 0.3, doorZ: rz };
       if (r.id === 'f0_auditorium_2' || r.id === 'f1_auditorium_4') return { corridor: 'N', x: -11.5, z: -8.8, doorX: -11.5, doorZ: rz + (r.d || 6.2) / 2 + 0.3 };
@@ -4638,7 +4755,7 @@
         const distMeters = Math.round(currentRouteCurve.getLength() * 1.45);
         const walkSec = Math.max(8, Math.round(distMeters / 1.25));
         const floorDiff = Math.abs(targetRoom.floor - originRoom.floor);
-        statsBadge.textContent = `📏 المسافة التقريبية: ~${distMeters} م • ⏱️ ~${walkSec} ث مشي` + (floorDiff > 0 ? ` • 🪜 ${floorDiff} طابق` : ' • نفس الطابق');
+        statsBadge.textContent = `المسافة التقريبية: ~${distMeters} م • ~${walkSec} ث مشي` + (floorDiff > 0 ? ` • ${floorDiff} طابق` : ' • نفس الطابق');
         statsBadge.classList.remove('hidden');
       }
     }
@@ -4716,11 +4833,11 @@
         const targetR = ROOMS_DATA.find(r => r.id === appState.selectedRoomId);
         const originR = ROOMS_DATA.find(r => r.id === appState.originRoomId);
         if (clampedT < 0.25) {
-          hudStep.textContent = '🚩 انطلاق من ' + (originR ? originR.name : 'المدخل');
+          hudStep.textContent = 'انطلاق من ' + (originR ? originR.name : 'المدخل');
         } else if (clampedT < 0.72 && originR && targetR && originR.floor !== targetR.floor) {
-          hudStep.textContent = (targetR.floor > originR.floor ? '🪜 صعود الدرج إلى ' : '🪜 نزول الدرج إلى ') + getFloorLabel(targetR.floor);
+          hudStep.textContent = (targetR.floor > originR.floor ? 'صعود الدرج إلى ' : 'نزول الدرج إلى ') + getFloorLabel(targetR.floor);
         } else {
-          hudStep.textContent = '🎯 الاقتراب من ' + (targetR ? targetR.name : 'الوجهة');
+          hudStep.textContent = 'الاقتراب من ' + (targetR ? targetR.name : 'الوجهة');
         }
       }
 
@@ -4781,7 +4898,7 @@
       appState.walkPaused = !appState.walkPaused;
       lastWalkTimestamp = performance.now();
       const pauseBtn = document.getElementById('btn-walk-pause');
-      if (pauseBtn) pauseBtn.innerHTML = appState.walkPaused ? '▶️ متابعة' : '<span class="k-icon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg></span> إيقاف مؤقت';
+      if (pauseBtn) pauseBtn.innerHTML = appState.walkPaused ? '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg></span> متابعة' : '<span class="k-icon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg></span> إيقاف مؤقت';
     }
 
     function stopWalkthroughAnimation() {
@@ -5022,16 +5139,16 @@
         appState.autoRotate = false;
         updateAutoRotateButtonUI();
         if (btn) {
-          btn.textContent = '⚡ وضع توفير البطارية والأداء: مفعل';
+          btn.textContent = 'وضع توفير البطارية والأداء: مفعل';
           btn.className = 'w-full ios-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 text-[11px] font-bold text-right';
         }
-        showToast('⚡ تم تفعيل وضع توفير الأداء للأجهزة الضعيفة');
+        showToast('تم تفعيل وضع توفير الأداء للأجهزة الضعيفة');
       } else {
         if (btn) {
-          btn.textContent = '⚡ وضع توفير البطارية والأداء: متوقف';
+          btn.textContent = 'وضع توفير البطارية والأداء: متوقف';
           btn.className = 'w-full ios-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-emerald-500/20 text-slate-200 border border-white/15 text-[11px] font-bold text-right';
         }
-        showToast('✨ تمت العودة إلى جودة العرض الكاملة');
+        showToast('تمت العودة إلى جودة العرض الكاملة');
       }
     }
 
@@ -5219,7 +5336,7 @@
         if (walkProgress >= 1) {
           stopWalkthroughAnimation();
           const targetR = ROOMS_DATA.find(r => r.id === appState.selectedRoomId);
-          showToast('🎯 وصلت إلى: ' + (targetR ? targetR.name : 'وجهتك'));
+          showToast('وصلت إلى: ' + (targetR ? targetR.name : 'وجهتك'));
         } else if (!appState.walkPaused) {
           applyWalkerPoseAtProgress(walkProgress, false);
         }
@@ -5256,11 +5373,11 @@
           const badge = document.getElementById('active-floor-badge');
           const extLbl = document.getElementById('exterior-view-label');
           if (isExteriorModeActive) {
-            if (badge) badge.textContent = '🏛️ المجسم الحجري الكامل للكلية (قرّب للداخل)';
-            if (extLbl) extLbl.textContent = '🔍 دخول للطوابق الداخلية';
+            if (badge) badge.textContent = 'المجسم الحجري الكامل للكلية (قرّب للداخل)';
+            if (extLbl) extLbl.textContent = 'دخول للطوابق الداخلية';
           } else {
             if (badge) badge.textContent = appState.activeFloor === 'all' ? 'عرض المبنى الكامل (3 طوابق)' : getFloorLabel(appState.activeFloor);
-            if (extLbl) extLbl.textContent = '🏛️ المجسم الحجري الكامل';
+            if (extLbl) extLbl.textContent = 'المجسم الحجري الكامل';
           }
         }
       }
@@ -5301,9 +5418,8 @@
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.favorites)) appState.favorites = parsed.favorites;
         if (parsed.studentYear) appState.studentYear = String(parsed.studentYear);
-        if (parsed.originRoomId && ROOMS_DATA.some(r => r.id === parsed.originRoomId)) {
-          appState.originRoomId = parsed.originRoomId;
-        }
+        // Always default to main college entrance (مدخل الكلية) on app launch
+        appState.originRoomId = 'f0_entrance';
       } catch (e) {}
     }
 
@@ -5352,7 +5468,7 @@
       updateLabelVisibility();
       syncUrlHash();
       draw3DRouteToSelected();
-      if (notify) showToast('🚩 تم تعيين نقطة الانطلاق: ' + room.name);
+      if (notify) showToast('تم تعيين نقطة الانطلاق: ' + room.name);
     }
 
     function swapOriginAndDestination() {
@@ -5397,7 +5513,7 @@
       updateMyYearButtonUI();
       renderRoomDirectory();
       if (appState.filterMyYearOnly) {
-        showToast('🧪 عرض مخابر وقاعات السنة ' + appState.studentYear);
+        showToast('عرض مخابر وقاعات السنة ' + appState.studentYear);
       }
     }
 
@@ -5406,7 +5522,7 @@
       if (!btn) return;
       if (appState.filterMyYearOnly && appState.studentYear !== 'all') {
         btn.className = 'ios-btn px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 border border-orange-300 text-[11px] font-extrabold whitespace-nowrap shadow-md';
-        btn.textContent = '🧪 مخابر السنة ' + appState.studentYear + ' ✓';
+        btn.textContent = 'مخابر السنة ' + appState.studentYear + ' ';
       } else {
         btn.className = 'ios-btn px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500 hover:text-slate-950 text-orange-200 border border-orange-500/40 text-[11px] font-bold whitespace-nowrap';
         btn.innerHTML = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3"/><path d="M7.5 14.5h9" fill="currentColor" fill-opacity="0.25"/></svg></span> مخابر سنتي';
@@ -5421,7 +5537,7 @@
         showToast('تمت إزالة "' + (room ? room.name : '') + '" من المفضلة');
       } else {
         appState.favorites.push(roomId);
-        showToast('⭐ تم حفظ "' + (room ? room.name : '') + '" في المفضلة');
+        showToast('تم حفظ "' + (room ? room.name : '') + '" في المفضلة');
       }
       saveStudentPrefs();
       renderFavoritesStrip();
@@ -5442,7 +5558,7 @@
       strip.classList.remove('hidden');
       pills.innerHTML = favRooms.map(r => `
         <button onclick="quickJumpStudent('${r.id}')" class="ios-btn px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500 hover:text-slate-950 text-amber-200 border border-amber-400/40 text-[11px] font-bold whitespace-nowrap">
-          ⭐ ${r.name}
+          <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2" fill="currentColor" fill-opacity="0.25"/></svg></span> ${r.name}
         </button>
       `).join('');
     }
@@ -5454,7 +5570,7 @@
 
     function updateFullscreenButtonUI() {
       const lbl = document.getElementById('fullscreen-btn-label');
-      if (lbl) lbl.textContent = is3DFullscreen ? '✕ خروج ملء الشاشة' : '⛶ ملء الشاشة';
+      if (lbl) lbl.textContent = is3DFullscreen ? 'خروج ملء الشاشة' : 'ملء الشاشة';
     }
 
     function enter3DFullscreen() {
@@ -5566,7 +5682,7 @@
       } else if (currCourses.some(c => normalizeArabicText(c).includes(qNorm))) {
         totalScore += 105;
         const cHit = currCourses.find(c => normalizeArabicText(c).includes(qNorm));
-        matchedHint = '📘 مقرر: ' + cHit;
+        matchedHint = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" fill="currentColor" fill-opacity="0.16"/><path d="M4 19.5V21h16"/></svg></span> مقرر: ' + cHit;
       } else if (deptNorm.includes(qNorm) || coursesNorm.includes(qNorm) || errandNorm.includes(qNorm) || wingNorm.includes(qNorm)) {
         totalScore += 85;
       }
@@ -5600,8 +5716,8 @@
           const weighted = sim * hw.weight;
           if (weighted > bestTokScore) {
             bestTokScore = weighted;
-            if (hw.src === 'course' && hw.label) bestTokHint = '📘 مقرر: ' + hw.label;
-            else if (distOrApprox(hwCore, qtCore)) bestTokHint = '✨ اقتراح قريب';
+            if (hw.src === 'course' && hw.label) bestTokHint = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" fill="currentColor" fill-opacity="0.16"/><path d="M4 19.5V21h16"/></svg></span> مقرر: ' + hw.label;
+            else if (distOrApprox(hwCore, qtCore)) bestTokHint = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.22"/></svg></span> اقتراح قريب';
           }
         }
         if (bestTokScore > 0) {
@@ -5677,7 +5793,7 @@
       if (appState.activeTab !== '3d') switchMainTab('3d');
       if (appState.activeFloor !== 'all') setFloorView('all');
       selectRoom(room.id, true, true);
-      showToast('🎯 تم تحديد الوجهة: ' + room.name);
+      showToast('تم تحديد الوجهة: ' + room.name);
     }
 
     function executeTopFuzzySearch() {
@@ -5809,7 +5925,7 @@
       const shareUrl = `${baseUrl}#from=${encodeURIComponent(appState.originRoomId)}&to=${encodeURIComponent(appState.selectedRoomId)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareUrl).then(() => {
-          showToast('🔗 تم نسخ رابط المسار للمشاركة على واتساب/تيليغرام');
+          showToast('تم نسخ رابط المسار للمشاركة على واتساب/تيليغرام');
         }).catch(() => {
           window.prompt('انسخ رابط المسار للمشاركة:', shareUrl);
         });
@@ -5837,7 +5953,7 @@
     const ERRAND_WORKFLOWS = [
       {
         id: 'reg',
-        title: '📝 تثبيت التسجيل السنوي',
+        title: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="currentColor" fill-opacity="0.14"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span> تثبيت التسجيل السنوي',
         steps: [
           { roomId: 'f0_copy_center', label: '1. تصوير الأوراق والهوية', note: 'مركز التصوير - الأرضي' },
           { roomId: 'f0_fee_collector', label: '2. تسديد الرسوم الجامعية', note: 'معتمد الرسوم - الأرضي' },
@@ -5847,7 +5963,7 @@
       },
       {
         id: 'transcript',
-        title: '📄 كشف علامات / مصدقة',
+        title: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="currentColor" fill-opacity="0.14"/><path d="M14 3v6h6"/></svg></span> كشف علامات / مصدقة',
         steps: [
           { roomId: 'f0_fee_collector', label: '1. دفع الطوابع والرسوم', note: 'معتمد الرسوم - الأرضي' },
           { roomId: 'f2_exams_office', label: '2. تقديم الطلب والمطابقة', note: 'شعبة الامتحانات - الثاني' },
@@ -5857,7 +5973,7 @@
       },
       {
         id: 'appeal',
-        title: '⚖️ اعتراض على علامة',
+        title: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7 4 14h6L7 7ZM17 7l-3 7h6l-3-7Z" fill="currentColor" fill-opacity="0.15"/></svg></span> اعتراض على علامة',
         steps: [
           { roomId: 'f0_copy_center', label: '1. استمارة طلب الاعتراض', note: 'مركز التصوير - الأرضي' },
           { roomId: 'f2_exams_office', label: '2. تسجيل الطلب بالامتحانات', note: 'شعبة الامتحانات - الثاني' },
@@ -5866,7 +5982,7 @@
       },
       {
         id: 'clearance',
-        title: '🎓 براءة ذمة / تخرج',
+        title: '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 10 10-5 10 5-10 5-10-5Z" fill="currentColor" fill-opacity="0.18"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 10v6"/></svg></span> براءة ذمة / تخرج',
         steps: [
           { roomId: 'f1_library', label: '1. براءة ذمة المكتبة', note: 'مكتبة الكلية - الأول' },
           { roomId: 'f0_fee_collector', label: '2. تسوية الذمم المالية', note: 'معتمد الرسوم - الأرضي' },
@@ -5922,7 +6038,7 @@
       if (appState.activeTab !== '3d') switchMainTab('3d');
       setFloorView('all');
       selectRoom(step.roomId, true, true);
-      showToast(`🧭 المسار: ${step.label}`);
+      showToast(`المسار: ${step.label}`);
     }
 
     function renderErrandsStepper() {
@@ -5951,7 +6067,7 @@
               <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleErrandStepDone('${activeWf.id}', ${idx})" class="w-4 h-4 accent-emerald-500 cursor-pointer shrink-0 mt-0.5" title="تحديد كمنجز" />
             </div>
             <button onclick="jumpToErrandStep('${activeWf.id}', ${idx})" class="ios-btn w-full py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500 hover:text-white text-indigo-200 text-[11px] font-bold">
-              🧭 مسار 3D للخطوة
+              <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" fill="currentColor" fill-opacity="0.3"/></svg></span> مسار 3D للخطوة
             </button>
           </div>
         `;
@@ -6006,7 +6122,7 @@
       saveWeeklySchedule();
       renderWeeklySchedule();
       document.getElementById('sched-subject').value = '';
-      showToast('📅 تمت إضافة "' + subject + '" إلى جدولك');
+      showToast('تمت إضافة "' + subject + '" إلى جدولك');
     }
 
     function deleteScheduleEntry(entryId) {
@@ -6035,7 +6151,7 @@
       }));
       saveWeeklySchedule();
       renderWeeklySchedule();
-      showToast('✨ تم تعبئة جدول تجريبي للسنة ' + yr);
+      showToast('تم تعبئة جدول تجريبي للسنة ' + yr);
     }
 
     function renderWeeklySchedule() {
@@ -6056,7 +6172,7 @@
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="quickJumpStudent('${item.roomId}')" class="ios-btn px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 text-[10px] font-bold">3D</button>
-              <button onclick="deleteScheduleEntry(${item.id})" class="ios-btn px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 hover:text-white text-red-300 text-[10px] font-bold" title="حذف">✕</button>
+              <button onclick="deleteScheduleEntry(${item.id})" class="ios-btn px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 hover:text-white text-red-300 text-[10px] font-bold" title="حذف"></button>
             </div>
           </div>
         `;
@@ -6077,14 +6193,14 @@
 
       const todays = weeklySchedule.filter(s => s.day === jsDay);
       let match = todays.find(s => nowMins >= toMins(s.start) && nowMins <= toMins(s.end));
-      let statusPrefix = '📍 محاضرتك الآن';
+      let statusPrefix = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="10" r="2.5"/></svg></span> محاضرتك الآن';
       if (!match) {
         match = todays.find(s => toMins(s.start) > nowMins && (toMins(s.start) - nowMins) <= 45);
-        statusPrefix = '⏰ محاضرتك القادمة';
+        statusPrefix = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8" fill="currentColor" fill-opacity="0.14"/><path d="M12 9v4l2.5 1.5M5 3 2 6M22 6l-3-3"/></svg></span> محاضرتك القادمة';
       }
       if (!match) {
         match = todays[0] || weeklySchedule[0];
-        statusPrefix = '📅 أقرب محاضرة بجدولك';
+        statusPrefix = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span> أقرب محاضرة بجدولك';
       }
       if (match) {
         const room = ROOMS_DATA.find(r => r.id === match.roomId);

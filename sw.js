@@ -1,11 +1,11 @@
-const CACHE_NAME = 'kelzi-pharmacy-3d-v20';
+const CACHE_NAME = 'kelzi-pharmacy-3d-v22';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json?v=20',
-  '/favicon.ico?v=20',
-  '/icon-192.png?v=20',
-  '/icon-512.png?v=20'
+  '/manifest.json?v=22',
+  '/favicon.ico?v=22',
+  '/icon-192.png?v=22',
+  '/icon-512.png?v=22'
 ];
 
 self.addEventListener('install', (event) => {
