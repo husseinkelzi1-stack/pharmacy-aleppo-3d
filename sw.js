@@ -1,17 +1,26 @@
-const CACHE_NAME = 'kelzi-pharmacy-3d-v37';
+const CACHE_NAME = 'kelzi-pharmacy-3d-v38';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/f0-photos.js?v=37',
-  '/manifest.json?v=37',
-  '/favicon.ico?v=37',
-  '/icon-192.png?v=37',
-  '/icon-512.png?v=37'
+  '/f0-photos.js?v=38',
+  '/manifest.json?v=38',
+  '/favicon.ico?v=38',
+  '/icon-192.png?v=38',
+  '/icon-512.png?v=38'
+];
+const OPTIONAL_CDN_ASSETS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) =>
+        cache.addAll(CORE_ASSETS).then(() =>
+          Promise.allSettled(OPTIONAL_CDN_ASSETS.map((u) => cache.add(u)))
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -44,7 +53,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
+          if (response && (response.status === 200 || response.type === 'opaque')) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }

@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=37" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=37" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=37" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=37" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=37" />
+  <link rel="manifest" href="/manifest.json?v=38" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=38" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=38" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=38" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=38" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=37" />
+  <meta property="og:image" content="https://pharmacy-aleppo-3d.husseinkelzi1.workers.dev/icon-512.png?v=38" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,6 +247,7 @@
       border: 1px solid rgba(148, 163, 184, 0.16);
       box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
       touch-action: none;
+      overscroll-behavior: contain;
       transition: background 0.4s var(--ease-ios);
     }
     body.day-mode #canvas3d-container {
@@ -520,7 +521,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=37" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=38" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -769,7 +770,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=37" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=38" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -785,6 +786,14 @@
                 </div>
               </div>
             </div>
+            <!-- WebGL Unsupported / Init Failure Fallback Overlay -->
+            <div id="webgl-unsupported-overlay" class="hidden absolute inset-0 z-40 bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 text-2xl">🏛️</div>
+              <div class="text-base font-extrabold text-white">المتصفح لا يدعم العرض ثلاثي الأبعاد (WebGL)</div>
+              <p class="text-xs text-slate-300 max-w-sm leading-relaxed">تعذّر تشغيل محرك الرسوميات 3D على هذا الجهاز أو المتصفح. جرّب فتح الرابط عبر Google Chrome أو تفعيل تسريع العتاد — ويمكنك الاستمرار باستخدام دليل القاعات والأقسام والخطة الدراسية أدناه بشكل طبيعي.</p>
+              <button type="button" onclick="window.location.reload()" class="ios-btn touch-target-44 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg">إعادة المحاولة</button>
+            </div>
+
             <!-- WebGL Context Lost Recovery Overlay -->
             <div id="webgl-lost-overlay" class="hidden absolute inset-0 z-40 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center gap-3">
               <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-2xl">⚠️</div>
@@ -4078,11 +4087,22 @@
       const initialTier = getEffectiveQualityTier();
       const isLowTierInit = (initialTier === 'low');
       const isMedTierInit = (initialTier === 'medium');
-      renderer = new THREE.WebGLRenderer({
-        antialias: initialTier === 'high',
-        alpha: true,
-        powerPreference: isLowTierInit ? 'low-power' : 'high-performance'
-      });
+      try {
+        const testCanvas = document.createElement('canvas');
+        const hasWebGL = !!(window.WebGLRenderingContext && (testCanvas.getContext('webgl2') || testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl')));
+        if (!hasWebGL) throw new Error('WebGL unavailable');
+        renderer = new THREE.WebGLRenderer({
+          antialias: initialTier === 'high',
+          alpha: true,
+          powerPreference: isLowTierInit ? 'low-power' : 'high-performance'
+        });
+      } catch (webglErr) {
+        console.error('WebGL initialization failed:', webglErr);
+        const unsupp = document.getElementById('webgl-unsupported-overlay');
+        if (unsupp) unsupp.classList.remove('hidden');
+        set3DLoaderProgress(100, 'تعذّر تشغيل WebGL');
+        return;
+      }
       renderer.setSize(width, height);
       const maxDprInit = isLowTierInit ? 1.25 : (isMedTierInit ? 1.5 : 2.0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDprInit));
@@ -4140,6 +4160,10 @@
           envScene.add(skyDome, warmBounce);
           window.__cachedEnvTexture = pmrem.fromScene(envScene, 0.04).texture;
           scene.environment = isLowTierInit ? null : window.__cachedEnvTexture;
+          skyDome.geometry.dispose();
+          skyDome.material.dispose();
+          warmBounce.geometry.dispose();
+          warmBounce.material.dispose();
           pmrem.dispose();
         }
       } catch (envErr) {
@@ -7235,8 +7259,21 @@
     // Release GPU resources cleanly on page unload
     window.addEventListener('beforeunload', () => {
       try {
-        if (renderer) renderer.dispose();
+        if (scene) {
+          scene.traverse((obj) => {
+            if (obj.geometry && typeof obj.geometry.dispose === 'function') obj.geometry.dispose();
+            if (obj.material) {
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              mats.forEach((m) => {
+                if (!m) return;
+                if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
+                if (typeof m.dispose === 'function') m.dispose();
+              });
+            }
+          });
+        }
         if (window.__cachedEnvTexture) window.__cachedEnvTexture.dispose();
+        if (renderer) renderer.dispose();
       } catch (e) {}
     });
 
@@ -7514,7 +7551,7 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=37" defer></script>
+  <script src="/f0-photos.js?v=38" defer></script>
 
   <!-- Offline / Online Connectivity Banner -->
   <div id="offline-status-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[9998] px-4 py-2 rounded-full border shadow-2xl text-white text-xs font-extrabold flex items-center gap-2 max-w-[92vw] text-center">
@@ -7566,7 +7603,7 @@
       <div class="settings-tile rounded-2xl p-3.5 bg-slate-800/60 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-xs font-extrabold">
           <span>دليل كلية الصيدلة 3D — جامعة حلب</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v37</span>
+          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v38</span>
         </div>
         <div class="settings-sub text-[11px] text-slate-400">تطوير وتصميم: حسين كلزي (Kelzi 3D Labs)</div>
         <div id="settings-network-status" class="text-[11px] font-bold text-sky-400 pt-0.5">متصل بالإنترنت • جاهز للعمل دون إنترنت</div>
