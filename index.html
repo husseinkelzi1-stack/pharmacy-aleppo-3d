@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=34" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=34" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=34" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=34" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=34" />
+  <link rel="manifest" href="/manifest.json?v=35" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=35" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=35" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=35" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=35" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=34" />
+  <meta property="og:image" content="/icon-512.png?v=35" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +410,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=34" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=35" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -682,7 +682,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=34" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=35" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -734,7 +734,7 @@
             <div class="absolute top-3 right-3 z-20 flex flex-col items-end gap-2 pointer-events-none">
               <div class="flex flex-wrap items-center justify-end gap-1.5">
                 <span id="active-floor-badge" class="ios-pill px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold text-emerald-300 shadow-lg max-w-[46vw] sm:max-w-[38vw] xl:max-w-none truncate">
-                  عرض المبنى الكامل (3 طوابق)
+                  المجسم الحجري (قرّب للداخل)
                 </span>
               </div>
               <div class="flex items-center gap-1.5 pointer-events-auto">
@@ -827,7 +827,7 @@
           </div>
 
           <!-- Selected Room Action & Wayfinding Card (Below 3D Canvas) -->
-          <div id="selected-room-card" class="liquid-glass rounded-2xl p-4 sm:p-5 border border-emerald-500/35">
+          <div id="selected-room-card" class="hidden liquid-glass rounded-2xl p-4 sm:p-5 border border-emerald-500/35">
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-white/10">
               <div class="flex items-start gap-3">
                 <div id="sel-room-icon" class="w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-300 font-black text-lg shrink-0">
@@ -2313,7 +2313,7 @@
       activeFloor: 'all', // 'all', 0, 1, 2
       activeCategory: 'all',
       searchQuery: '',
-      selectedRoomId: 'f0_pharmaceutics_lab',
+      selectedRoomId: null,
       originRoomId: 'f0_entrance',
       studentYear: 'all',
       filterMyYearOnly: false,
@@ -4922,7 +4922,26 @@
         camTargetSpherical.radius = 96;
       }
 
-      selectRoom(appState.selectedRoomId, false);
+      if (appState.selectedRoomId) {
+        selectRoom(appState.selectedRoomId, false);
+      } else {
+        // Default Entry View: Full Exterior Aleppo Stone Building (zero room pre-selected)
+        exteriorBlend = 1.0;
+        lastExteriorAppliedBlend = -1;
+        isExteriorModeActive = true;
+        if (exteriorBuildingGroup) {
+          exteriorBuildingGroup.visible = true;
+          exteriorBuildingGroup.position.y = 0;
+          applyExteriorBlendOpacity(1.0);
+        }
+        floorGroups.forEach(fg => { if (fg) fg.visible = false; });
+        if (routeGroup) routeGroup.visible = false;
+        if (selectionBeaconGroup) selectionBeaconGroup.visible = false;
+        const pill = document.getElementById('active-selection-pill');
+        if (pill) pill.classList.add('hidden');
+        const badge = document.getElementById('active-floor-badge');
+        if (badge) badge.textContent = 'المجسم الحجري (قرّب للداخل)';
+      }
       updateAutoRotateButtonUI();
       update3DThemeLighting();
       set3DLoaderProgress(100, 'اكتمل تحميل المجسم ثلاثي الأبعاد');
@@ -5324,6 +5343,10 @@
 
     // Start Animated 3D Walkthrough along the drawn route
     function startWalkthroughAnimation() {
+      if (!appState.selectedRoomId) {
+        showToast('اختر قاعة أو مخبراً أولاً لبدء محاكاة المشي');
+        return;
+      }
       draw3DRouteToSelected();
       if (!currentRouteCurve) {
         showToast('اختر وجهة مختلفة عن نقطة الانطلاق لبدء المشي');
@@ -5806,6 +5829,7 @@
     function clearActiveRoomSelection() {
       stopWalkthroughAnimation();
       // Hide selection pill & ring
+      appState.selectedRoomId = null;
       const pill = document.getElementById('active-selection-pill');
       if (pill) pill.classList.add('hidden');
       if (selectionBeaconGroup) selectionBeaconGroup.visible = false;
@@ -7156,7 +7180,7 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=34" defer></script>
+  <script src="/f0-photos.js?v=35" defer></script>
 
   <!-- Offline / Online Connectivity Banner -->
   <div id="offline-status-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[9998] px-4 py-2 rounded-full border shadow-2xl text-white text-xs font-extrabold flex items-center gap-2 max-w-[92vw] text-center">
@@ -7208,7 +7232,7 @@
       <div class="settings-tile rounded-2xl p-3.5 bg-slate-800/60 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-xs font-extrabold">
           <span>دليل كلية الصيدلة 3D — جامعة حلب</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v34</span>
+          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v35</span>
         </div>
         <div class="settings-sub text-[11px] text-slate-400">تطوير وتصميم: حسين كلزي (Kelzi 3D Labs)</div>
         <div id="settings-network-status" class="text-[11px] font-bold text-sky-400 pt-0.5">متصل بالإنترنت • جاهز للعمل دون إنترنت</div>
