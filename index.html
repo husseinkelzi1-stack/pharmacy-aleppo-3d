@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=26" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=26" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=26" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=26" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=26" />
+  <link rel="manifest" href="/manifest.json?v=27" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=27" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=27" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=27" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=27" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=26" />
+  <meta property="og:image" content="/icon-512.png?v=27" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,7 +345,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=26" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=27" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -616,7 +616,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=26" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=27" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -726,11 +726,11 @@
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="text-[10px] text-slate-300 whitespace-nowrap">الارتفاع:</span>
-                    <input id="vertical-pan-slider" type="range" min="-6" max="38" step="0.5" value="11" oninput="setVerticalHeight(this.value)" class="flex-1 cursor-pointer" />
+                    <input id="vertical-pan-slider" type="range" min="-2" max="24" step="0.5" value="5.5" oninput="setVerticalHeight(this.value)" class="flex-1 cursor-pointer" />
                   </div>
                   <div class="flex items-center gap-2">
                     <label for="explode-slider" class="text-[10px] text-slate-300 whitespace-nowrap">تباعد الطوابق:</label>
-                    <input id="explode-slider" type="range" min="9" max="24" step="0.5" value="14" oninput="updateFloorSpacing(this.value)" class="flex-1 cursor-pointer" />
+                    <input id="explode-slider" type="range" min="4.6" max="16" step="0.2" value="4.8" oninput="updateFloorSpacing(this.value)" class="flex-1 cursor-pointer" />
                   </div>
                 </div>
 
@@ -2305,7 +2305,7 @@
       filterMyYearOnly: false,
       favorites: [],
       walkPaused: false,
-      floorSpacing: 14.0,
+      floorSpacing: 4.8,
       autoRotate: false,
       showLabels: true,
       archStoneStyle: true,
@@ -2839,7 +2839,7 @@
     let floorGroups = [null, null, null];
     let floorSlabs = [];
     let stairGroups = [];
-    const BASE_STAIR_RISE = 14.0;
+    const BASE_STAIR_RISE = 4.8;
     let roomMeshesMap = {}; // id -> THREE.Mesh
     let labelSprites = [];
     let routeGroup = null;
@@ -4387,7 +4387,7 @@
           }
 
           // HOLLOW ARCHITECTURAL CUTAWAY ROOM
-          const wallH = Math.min(2.65, room.h * 0.80);
+          const wallH = Math.min(3.45, Math.max(3.15, room.h * 0.94));
           const wt = 0.16; // real architectural wall thickness
           const hw = room.w / 2;
           const hd = room.d / 2;
@@ -6796,6 +6796,6 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=26" defer></script>
+  <script src="/f0-photos.js?v=27" defer></script>
 </body>
 </html>
