@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=36" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=36" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=36" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=36" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=36" />
+  <link rel="manifest" href="/manifest.json?v=37" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=37" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=37" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=37" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=37" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=36" />
+  <meta property="og:image" content="/icon-512.png?v=37" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -401,6 +401,116 @@
         min-height: 300px !important;
       }
     }
+
+    /* === v37 Custom Liquid Glass Select & Time Pickers (No Ugly Native OS Popups) === */
+    .kelzi-picker-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 38px;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #f8fafc;
+      transition: all 0.2s var(--ease-ios);
+      cursor: pointer;
+      text-align: right;
+    }
+    .kelzi-picker-trigger:hover, .kelzi-picker-trigger:focus-visible {
+      border-color: rgba(16, 185, 129, 0.75);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+      outline: none;
+    }
+    body.day-mode .kelzi-picker-trigger {
+      background: #ffffff;
+      border: 1px solid rgba(120, 113, 108, 0.26);
+      color: #1c1917;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.06);
+    }
+    body.day-mode .kelzi-picker-trigger:hover {
+      border-color: #10b981;
+      background: #faf8f3;
+    }
+    .kelzi-picker-card {
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #f8fafc;
+      animation: kelziModalPop 0.22s var(--ease-ios);
+    }
+    body.day-mode .kelzi-picker-card {
+      background: rgba(255, 253, 248, 0.99);
+      border: 1px solid rgba(120, 113, 108, 0.24);
+      color: #1c1917;
+    }
+    body.day-mode .kelzi-picker-search {
+      background: #f5f2eb !important;
+      border-color: rgba(120, 113, 108, 0.26) !important;
+      color: #1c1917 !important;
+    }
+    .kelzi-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-align: right;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      transition: all 0.16s ease;
+    }
+    .kelzi-opt-btn:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    body.day-mode .kelzi-opt-btn {
+      background: #f5f2eb;
+      border-color: rgba(120, 113, 108, 0.16);
+      color: #1c1917;
+    }
+    body.day-mode .kelzi-opt-btn:hover {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+    .kelzi-opt-btn.is-selected {
+      background: #10b981 !important;
+      color: #022c22 !important;
+      border-color: #34d399 !important;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .kelzi-time-chip {
+      min-height: 40px;
+      border-radius: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0;
+      transition: all 0.16s ease;
+    }
+    body.day-mode .kelzi-time-chip {
+      background: #f5f2eb;
+      border-color: rgba(120, 113, 108, 0.2);
+      color: #1c1917;
+    }
+    .kelzi-time-chip.is-selected {
+      background: #10b981 !important;
+      color: #022c22 !important;
+      border-color: #34d399 !important;
+    }
+    @keyframes kelziModalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
   </style>
 </head>
 <body class="day-mode antialiased selection:bg-emerald-500 selection:text-white">
@@ -410,7 +520,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=36" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=37" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -557,7 +667,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <label for="student-year-select" class="text-[11px] font-bold text-slate-300 whitespace-nowrap"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10 12 5 2 10l10 5 10-5z" fill="currentColor" fill-opacity="0.2"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span> سنتي:</label>
-            <select id="student-year-select" onchange="setStudentStudyYear(this.value)" class="bg-slate-900/90 border border-white/15 focus:border-emerald-400 rounded-lg px-2 py-1 text-[11px] font-bold text-white outline-none">
+            <select id="student-year-select" onchange="setStudentStudyYear(this.value); syncKelziSelectTrigger('student-year-select');" class="hidden" aria-hidden="true">
               <option value="all">كل السنوات</option>
               <option value="1">السنة الأولى</option>
               <option value="2">السنة الثانية</option>
@@ -565,6 +675,10 @@
               <option value="4">السنة الرابعة</option>
               <option value="5">السنة الخامسة</option>
             </select>
+            <button type="button" id="trigger-student-year-select" onclick="openKelziSelectModal('student-year-select', 'اختر السنة الدراسية')" class="kelzi-picker-trigger text-[11px] px-2.5 py-1.5 min-w-[104px]">
+              <span id="label-student-year-select" class="truncate">كل السنوات</span>
+              <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
             <button id="btn-filter-my-year" onclick="toggleMyYearFilter()" class="ios-btn px-2.5 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500 hover:text-slate-950 text-orange-200 border border-orange-500/40 text-[11px] font-bold whitespace-nowrap">
               <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3"/><path d="M7.5 14.5h9" fill="currentColor" fill-opacity="0.25"/></svg></span> مخابر سنتي
             </button>
@@ -606,19 +720,40 @@
             <button onclick="loadSampleScheduleForYear()" class="ios-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-200"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" fill="currentColor" fill-opacity="0.22"/></svg></span> تعبئة جدول تجريبي لسنتي</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2">
-            <select id="sched-day" class="bg-slate-900/90 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+            <select id="sched-day" onchange="syncKelziSelectTrigger('sched-day')" class="hidden" aria-hidden="true">
               <option value="0">الأحد</option>
               <option value="1">الإثنين</option>
               <option value="2">الثلاثاء</option>
               <option value="3">الأربعاء</option>
               <option value="4">الخميس</option>
             </select>
-            <input id="sched-start" type="time" value="09:00" class="bg-slate-900/90 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" title="وقت البداية" />
-            <input id="sched-end" type="time" value="11:00" class="bg-slate-900/90 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" title="وقت النهاية" />
-            <input id="sched-subject" type="text" list="curriculum-subjects-datalist" placeholder="اسم المادة أو المخبر..." class="bg-slate-900/90 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+            <button type="button" id="trigger-sched-day" onclick="openKelziSelectModal('sched-day', 'اختر يوم المحاضرة')" class="kelzi-picker-trigger w-full">
+              <span id="label-sched-day" class="truncate">الأحد</span>
+              <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <input id="sched-start" type="hidden" value="09:00" />
+            <button type="button" id="trigger-time-sched-start" onclick="openKelziTimeModal('sched-start', 'وقت بداية المحاضرة')" class="kelzi-picker-trigger w-full" title="وقت البداية">
+              <span class="inline-flex items-center gap-1.5 truncate"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="label-time-sched-start">09:00 ص</span></span>
+              <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <input id="sched-end" type="hidden" value="11:00" />
+            <button type="button" id="trigger-time-sched-end" onclick="openKelziTimeModal('sched-end', 'وقت نهاية المحاضرة')" class="kelzi-picker-trigger w-full" title="وقت النهاية">
+              <span class="inline-flex items-center gap-1.5 truncate"><svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="label-time-sched-end">11:00 ص</span></span>
+              <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <input id="sched-subject" type="text" list="curriculum-subjects-datalist" placeholder="اسم المادة أو المخبر..." class="kelzi-picker-trigger w-full font-semibold cursor-text" />
             <datalist id="curriculum-subjects-datalist"></datalist>
-            <select id="sched-room" class="bg-slate-900/90 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"></select>
-            <button onclick="addScheduleEntry()" class="ios-btn px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">+ إضافة للجدول</button>
+
+            <select id="sched-room" onchange="syncKelziSelectTrigger('sched-room')" class="hidden" aria-hidden="true"></select>
+            <button type="button" id="trigger-sched-room" onclick="openKelziSelectModal('sched-room', 'اختر القاعة أو المخبر')" class="kelzi-picker-trigger w-full">
+              <span id="label-sched-room" class="truncate">اختر القاعة...</span>
+              <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <button onclick="addScheduleEntry()" class="ios-btn touch-target-44 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">+ إضافة للجدول</button>
           </div>
           <div id="weekly-schedule-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
         </div>
@@ -634,7 +769,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=36" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=37" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -818,9 +953,13 @@
             <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-white/10 text-xs">
               <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
                 <label for="route-origin-select" class="text-[11px] font-bold text-emerald-300 whitespace-nowrap"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4.5 2 4.5H5" fill="currentColor" fill-opacity="0.2"/></svg></span> نقطة الانطلاق (من):</label>
-                <select id="route-origin-select" onchange="setOriginRoom(this.value, false)" class="flex-1 max-w-xs bg-slate-900/90 border border-white/15 focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                <select id="route-origin-select" onchange="setOriginRoom(this.value, false); syncKelziSelectTrigger('route-origin-select');" class="hidden" aria-hidden="true">
                   <option value="f0_entrance">مدخل الكلية (أنت هنا) - الأرضي</option>
                 </select>
+                <button type="button" id="trigger-route-origin-select" onclick="openKelziSelectModal('route-origin-select', 'اختر نقطة الانطلاق (أين أنت الآن؟)')" class="kelzi-picker-trigger flex-1 max-w-xs">
+                  <span id="label-route-origin-select" class="truncate">مدخل الكلية (أنت هنا) - الأرضي</span>
+                  <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
                 <button onclick="swapOriginAndDestination()" class="ios-btn px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-bold" title="تبديل نقطة الانطلاق والوجهة">⇄ تبديل</button>
               </div>
               <div id="route-stats-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hidden"></div>
@@ -7101,6 +7240,200 @@
       } catch (e) {}
     });
 
+
+    // =========================================================================
+    // v37 CUSTOM LIQUID GLASS SELECT & TIME PICKERS ENGINE
+    // =========================================================================
+    let activeKelziSelectId = null;
+    let activeKelziSelectOptions = [];
+
+    function syncKelziSelectTrigger(selectId) {
+      const sel = document.getElementById(selectId);
+      const lbl = document.getElementById('label-' + selectId);
+      if (!sel || !lbl) return;
+      const opt = sel.options[sel.selectedIndex] || sel.options[0];
+      if (opt) lbl.textContent = opt.textContent;
+    }
+
+    function syncAllKelziPickers() {
+      ['student-year-select', 'sched-day', 'sched-room', 'route-origin-select'].forEach(syncKelziSelectTrigger);
+      ['sched-start', 'sched-end'].forEach(syncKelziTimeTrigger);
+    }
+
+    function openKelziSelectModal(selectId, title) {
+      const sel = document.getElementById(selectId);
+      const modal = document.getElementById('kelzi-select-modal');
+      const titleEl = document.getElementById('kelzi-select-title');
+      const searchWrap = document.getElementById('kelzi-select-search-wrap');
+      const searchInput = document.getElementById('kelzi-select-search');
+      if (!sel || !modal) return;
+      activeKelziSelectId = selectId;
+      if (titleEl) titleEl.textContent = title || 'اختر';
+      activeKelziSelectOptions = Array.from(sel.options).map(o => ({ value: o.value, text: o.textContent }));
+      if (searchWrap && searchInput) {
+        searchInput.value = '';
+        if (activeKelziSelectOptions.length > 8) searchWrap.classList.remove('hidden');
+        else searchWrap.classList.add('hidden');
+      }
+      renderKelziSelectList(activeKelziSelectOptions, sel.value);
+      modal.classList.remove('hidden');
+    }
+
+    function filterKelziSelectOptions(query) {
+      const sel = document.getElementById(activeKelziSelectId);
+      const q = (query || '').trim().toLowerCase();
+      const filtered = q
+        ? activeKelziSelectOptions.filter(o => o.text.toLowerCase().includes(q))
+        : activeKelziSelectOptions;
+      renderKelziSelectList(filtered, sel ? sel.value : '');
+    }
+
+    function renderKelziSelectList(opts, currentVal) {
+      const list = document.getElementById('kelzi-select-list');
+      if (!list) return;
+      if (!opts.length) {
+        list.innerHTML = '<div class="text-center py-6 text-xs opacity-60 font-bold">لا توجد نتائج مطابقة</div>';
+        return;
+      }
+      list.innerHTML = opts.map(o => {
+        const isSel = String(o.value) === String(currentVal);
+        const safeVal = String(o.value).replace(/'/g, "\'");
+        return `<button type="button" onclick="chooseKelziSelectOption('${safeVal}')" class="kelzi-opt-btn ${isSel ? 'is-selected' : ''}">
+          <span class="truncate">${o.text}</span>
+          ${isSel ? '<span class="font-black text-sm shrink-0">✓</span>' : ''}
+        </button>`;
+      }).join('');
+    }
+
+    function chooseKelziSelectOption(val) {
+      const sel = document.getElementById(activeKelziSelectId);
+      if (sel) {
+        sel.value = val;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        syncKelziSelectTrigger(activeKelziSelectId);
+      }
+      closeKelziSelectModal();
+    }
+
+    function closeKelziSelectModal() {
+      const modal = document.getElementById('kelzi-select-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // --- Custom Glass Time Picker ---
+    let activeKelziTimeId = null;
+    let kelziTimeState = { h12: 9, min: 0, period: 'AM' };
+    const UNI_TIME_PRESETS = [
+      { label: '08:00 ص', h24: 8, min: 0 },
+      { label: '09:00 ص', h24: 9, min: 0 },
+      { label: '10:00 ص', h24: 10, min: 0 },
+      { label: '11:00 ص', h24: 11, min: 0 },
+      { label: '12:00 م', h24: 12, min: 0 },
+      { label: '01:00 م', h24: 13, min: 0 },
+      { label: '02:00 م', h24: 14, min: 0 },
+      { label: '03:00 م', h24: 15, min: 0 }
+    ];
+
+    function format24ToArabic12(val24) {
+      const parts = (val24 || '09:00').split(':');
+      const h24 = parseInt(parts[0], 10) || 0;
+      const m = parseInt(parts[1], 10) || 0;
+      const period = h24 >= 12 ? 'م' : 'ص';
+      const h12 = (h24 % 12) || 12;
+      return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`;
+    }
+
+    function syncKelziTimeTrigger(inputId) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById('label-time-' + inputId);
+      if (inp && lbl) lbl.textContent = format24ToArabic12(inp.value);
+    }
+
+    function openKelziTimeModal(inputId, title) {
+      const inp = document.getElementById(inputId);
+      const modal = document.getElementById('kelzi-time-modal');
+      const titleEl = document.getElementById('kelzi-time-title');
+      if (!inp || !modal) return;
+      activeKelziTimeId = inputId;
+      if (titleEl) titleEl.textContent = title || 'تحديد الوقت';
+      const parts = (inp.value || '09:00').split(':');
+      const h24 = parseInt(parts[0], 10) || 9;
+      const min = parseInt(parts[1], 10) || 0;
+      kelziTimeState = {
+        h12: (h24 % 12) || 12,
+        min: min,
+        period: h24 >= 12 ? 'PM' : 'AM'
+      };
+      renderKelziTimeModal();
+      modal.classList.remove('hidden');
+    }
+
+    function renderKelziTimeModal() {
+      const hStr = String(kelziTimeState.h12).padStart(2, '0');
+      const mStr = String(kelziTimeState.min).padStart(2, '0');
+      const prev = document.getElementById('kelzi-time-preview');
+      const ampmPrev = document.getElementById('kelzi-time-ampm-preview');
+      const hVal = document.getElementById('kelzi-time-h-val');
+      const mVal = document.getElementById('kelzi-time-m-val');
+      if (prev) prev.textContent = `${hStr}:${mStr}`;
+      if (ampmPrev) ampmPrev.textContent = kelziTimeState.period === 'PM' ? 'م' : 'ص';
+      if (hVal) hVal.textContent = hStr;
+      if (mVal) mVal.textContent = mStr;
+      const amBtn = document.getElementById('kelzi-ampm-am');
+      const pmBtn = document.getElementById('kelzi-ampm-pm');
+      if (amBtn) amBtn.classList.toggle('is-selected', kelziTimeState.period === 'AM');
+      if (pmBtn) pmBtn.classList.toggle('is-selected', kelziTimeState.period === 'PM');
+
+      const curH24 = (kelziTimeState.h12 % 12) + (kelziTimeState.period === 'PM' ? 12 : 0);
+      const presetsWrap = document.getElementById('kelzi-time-presets');
+      if (presetsWrap) {
+        presetsWrap.innerHTML = UNI_TIME_PRESETS.map(p => {
+          const isSel = (p.h24 === curH24 && p.min === kelziTimeState.min);
+          return `<button type="button" onclick="pickKelziTimePreset(${p.h24}, ${p.min})" class="kelzi-time-chip px-1.5 py-2 ${isSel ? 'is-selected' : ''}">${p.label}</button>`;
+        }).join('');
+      }
+    }
+
+    function pickKelziTimePreset(h24, min) {
+      kelziTimeState = { h12: (h24 % 12) || 12, min, period: h24 >= 12 ? 'PM' : 'AM' };
+      renderKelziTimeModal();
+    }
+
+    function stepKelziTime(unit, delta) {
+      if (unit === 'hour') {
+        let h = kelziTimeState.h12 + delta;
+        if (h > 12) h = 1;
+        if (h < 1) h = 12;
+        kelziTimeState.h12 = h;
+      } else {
+        let m = kelziTimeState.min + delta;
+        if (m >= 60) m = 0;
+        if (m < 0) m = 45;
+        kelziTimeState.min = m;
+      }
+      renderKelziTimeModal();
+    }
+
+    function setKelziTimePeriod(period) {
+      kelziTimeState.period = period;
+      renderKelziTimeModal();
+    }
+
+    function confirmKelziTimeModal() {
+      const inp = document.getElementById(activeKelziTimeId);
+      if (inp) {
+        const h24 = (kelziTimeState.h12 % 12) + (kelziTimeState.period === 'PM' ? 12 : 0);
+        inp.value = `${String(h24).padStart(2, '0')}:${String(kelziTimeState.min).padStart(2, '0')}`;
+        syncKelziTimeTrigger(activeKelziTimeId);
+      }
+      closeKelziTimeModal();
+    }
+
+    function closeKelziTimeModal() {
+      const modal = document.getElementById('kelzi-time-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     // Initialize immediately on DOMContentLoaded (never blocked by slow fonts or images!)
     function bootstrapPharmacyApp() {
       if (isAppInitialized) return;
@@ -7125,6 +7458,7 @@
         renderDepartmentsGrid();
         selectCurriculumYear(appState.studentYear !== 'all' ? parseInt(appState.studentYear, 10) : 2);
         renderRoomDirectory();
+        syncAllKelziPickers();
       } catch (uiErr) {
         console.error('UI init error:', uiErr);
       }
@@ -7180,7 +7514,7 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=36" defer></script>
+  <script src="/f0-photos.js?v=37" defer></script>
 
   <!-- Offline / Online Connectivity Banner -->
   <div id="offline-status-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[9998] px-4 py-2 rounded-full border shadow-2xl text-white text-xs font-extrabold flex items-center gap-2 max-w-[92vw] text-center">
@@ -7232,11 +7566,79 @@
       <div class="settings-tile rounded-2xl p-3.5 bg-slate-800/60 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-xs font-extrabold">
           <span>دليل كلية الصيدلة 3D — جامعة حلب</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v36</span>
+          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v37</span>
         </div>
         <div class="settings-sub text-[11px] text-slate-400">تطوير وتصميم: حسين كلزي (Kelzi 3D Labs)</div>
         <div id="settings-network-status" class="text-[11px] font-bold text-sky-400 pt-0.5">متصل بالإنترنت • جاهز للعمل دون إنترنت</div>
       </div>
+    </div>
+  </div>
+
+  <!-- Custom Liquid Glass Select Picker Modal (Replaces Native OS Dropdowns) -->
+  <div id="kelzi-select-modal" onclick="closeKelziSelectModal()" class="fixed inset-0 z-[9998] hidden bg-slate-950/70 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div onclick="event.stopPropagation()" class="kelzi-picker-card w-full max-w-md rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+        <h3 id="kelzi-select-title" class="text-sm sm:text-base font-black truncate">اختر</h3>
+        <button type="button" onclick="closeKelziSelectModal()" class="ios-btn touch-target-44 w-10 h-10 rounded-2xl bg-white/10 hover:bg-red-500/80 hover:text-white flex items-center justify-center text-sm font-black shrink-0" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="kelzi-select-search-wrap" class="hidden">
+        <input id="kelzi-select-search" type="text" oninput="filterKelziSelectOptions(this.value)" placeholder="ابحث بالاسم بسرعة..." class="kelzi-picker-search w-full rounded-xl px-3.5 py-2.5 text-xs font-bold bg-slate-900/90 border border-white/15 focus:border-emerald-400 outline-none" />
+      </div>
+      <div id="kelzi-select-list" class="overflow-y-auto space-y-1.5 pr-0.5 flex-1 max-h-[55vh]"></div>
+    </div>
+  </div>
+
+  <!-- Custom Liquid Glass University Time Picker Modal (Replaces Grey Android Clock Dial) -->
+  <div id="kelzi-time-modal" onclick="closeKelziTimeModal()" class="fixed inset-0 z-[9998] hidden bg-slate-950/70 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div onclick="event.stopPropagation()" class="kelzi-picker-card w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+        <div>
+          <h3 id="kelzi-time-title" class="text-sm sm:text-base font-black">تحديد الوقت</h3>
+          <p class="text-[11px] text-emerald-500 font-bold">اختر موعد المحاضرة بضغطة واحدة</p>
+        </div>
+        <button type="button" onclick="closeKelziTimeModal()" class="ios-btn touch-target-44 w-10 h-10 rounded-2xl bg-white/10 hover:bg-red-500/80 hover:text-white flex items-center justify-center text-sm font-black shrink-0" aria-label="إغلاق">✕</button>
+      </div>
+
+      <!-- Live Digital Preview -->
+      <div class="flex items-center justify-center gap-3 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+        <span id="kelzi-time-preview" class="text-3xl font-black tracking-wider text-emerald-500 tabular-nums" dir="ltr">09:00</span>
+        <span id="kelzi-time-ampm-preview" class="px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">ص</span>
+      </div>
+
+      <!-- Quick University Lecture Slots -->
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-extrabold opacity-75">أوقات المحاضرات الشائعة</div>
+        <div id="kelzi-time-presets" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <!-- Fine-Grained Hour / Minute / AM-PM Controls -->
+      <div class="grid grid-cols-3 gap-2.5 pt-1">
+        <div class="space-y-1.5 text-center">
+          <div class="text-[11px] font-bold opacity-70">الساعة</div>
+          <div class="flex items-center justify-between gap-1">
+            <button type="button" onclick="stepKelziTime('hour', -1)" class="kelzi-time-chip w-9 h-10 font-black">−</button>
+            <span id="kelzi-time-h-val" class="text-sm font-black tabular-nums">09</span>
+            <button type="button" onclick="stepKelziTime('hour', 1)" class="kelzi-time-chip w-9 h-10 font-black">+</button>
+          </div>
+        </div>
+        <div class="space-y-1.5 text-center">
+          <div class="text-[11px] font-bold opacity-70">الدقائق</div>
+          <div class="flex items-center justify-between gap-1">
+            <button type="button" onclick="stepKelziTime('min', -15)" class="kelzi-time-chip w-9 h-10 font-black">−</button>
+            <span id="kelzi-time-m-val" class="text-sm font-black tabular-nums">00</span>
+            <button type="button" onclick="stepKelziTime('min', 15)" class="kelzi-time-chip w-9 h-10 font-black">+</button>
+          </div>
+        </div>
+        <div class="space-y-1.5 text-center">
+          <div class="text-[11px] font-bold opacity-70">الفترة</div>
+          <div class="grid grid-cols-2 gap-1">
+            <button id="kelzi-ampm-am" type="button" onclick="setKelziTimePeriod('AM')" class="kelzi-time-chip h-10">ص</button>
+            <button id="kelzi-ampm-pm" type="button" onclick="setKelziTimePeriod('PM')" class="kelzi-time-chip h-10">م</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="confirmKelziTimeModal()" class="ios-btn touch-target-44 w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-lg shadow-emerald-500/25">تأكيد الوقت</button>
     </div>
   </div>
 </body>
