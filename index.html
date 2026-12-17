@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=25" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=25" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=25" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=25" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=25" />
+  <link rel="manifest" href="/manifest.json?v=26" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=26" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=26" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=26" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=26" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=25" />
+  <meta property="og:image" content="/icon-512.png?v=26" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,7 +345,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=25" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=26" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -616,7 +616,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=25" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=26" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -2869,44 +2869,95 @@
     let pointerStart = { x: 0, y: 0 };
     let pointerMoved = false;
 
-    // Create high-DPI Arabic text sprite for 3D rooms
+    // Create sleek, compact architectural Arabic label sprite (frosted ivory pill + tiny category dot)
     function createArabicLabelSprite(text, borderColor, alwaysOnTop = false) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       canvas.width = 512;
-      canvas.height = 128;
+      canvas.height = 112;
 
-      ctx.fillStyle = 'rgba(9, 14, 28, 0.9)';
-      ctx.strokeStyle = borderColor || '#10b981';
-      ctx.lineWidth = 6;
-      const r = 28;
+      const padX = 28, padY = 16, w = 456, h = 80, r = 36;
+      // Soft drop shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = 'rgba(255, 253, 248, 0.92)';
       ctx.beginPath();
-      ctx.moveTo(20 + r, 20);
-      ctx.lineTo(492 - r, 20);
-      ctx.quadraticCurveTo(492, 20, 492, 20 + r);
-      ctx.lineTo(492, 108 - r);
-      ctx.quadraticCurveTo(492, 108, 492 - r, 108);
-      ctx.lineTo(20 + r, 108);
-      ctx.quadraticCurveTo(20, 108, 20, 108 - r);
-      ctx.lineTo(20, 20 + r);
-      ctx.quadraticCurveTo(20, 20, 20 + r, 20);
+      ctx.moveTo(padX + r, padY);
+      ctx.lineTo(padX + w - r, padY);
+      ctx.quadraticCurveTo(padX + w, padY, padX + w, padY + r);
+      ctx.lineTo(padX + w, padY + h - r);
+      ctx.quadraticCurveTo(padX + w, padY + h, padX + w - r, padY + h);
+      ctx.lineTo(padX + r, padY + h);
+      ctx.quadraticCurveTo(padX, padY + h, padX, padY + h - r);
+      ctx.lineTo(padX, padY + r);
+      ctx.quadraticCurveTo(padX, padY, padX + r, padY);
       ctx.closePath();
       ctx.fill();
+      ctx.restore();
+
+      // Thin refined border
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+      ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.font = 'bold 28px Cairo, Tajawal, sans-serif';
-      ctx.fillStyle = '#ffffff';
+      // Refined category indicator dot on the right (RTL start)
+      ctx.beginPath();
+      ctx.arc(padX + w - 34, padY + h / 2, 10, 0, Math.PI * 2);
+      ctx.fillStyle = borderColor || '#10b981';
+      ctx.fill();
+
+      ctx.font = '800 26px Cairo, Tajawal, sans-serif';
+      ctx.fillStyle = '#0f172a';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const shortText = text.length > 27 ? text.slice(0, 26) + '…' : text;
-      ctx.fillText(shortText, 256, 65);
+      const shortText = text.length > 24 ? text.slice(0, 23) + '…' : text;
+      ctx.fillText(shortText, padX + w / 2 - 14, padY + h / 2 + 1);
 
       const texture = new THREE.CanvasTexture(canvas);
       texture.needsUpdate = true;
       const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: !alwaysOnTop, depthWrite: false });
       const sprite = new THREE.Sprite(spriteMat);
-      sprite.scale.set(5.6, 1.4, 1);
+      sprite.scale.set(4.1, 0.92, 1);
       return sprite;
+    }
+
+    // Procedural Soft Corner Ambient Occlusion Texture for Hollow Cutaway Room Floors
+    let cachedRoomAOFloorTex = null;
+    function getRoomAOFloorTexture() {
+      if (cachedRoomAOFloorTex) return cachedRoomAOFloorTex;
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      // Warm polished ceramic tile base
+      ctx.fillStyle = '#ede7da';
+      ctx.fillRect(0, 0, 256, 256);
+      // Subtle tile grid lines
+      ctx.strokeStyle = 'rgba(140, 128, 110, 0.16)';
+      ctx.lineWidth = 1.5;
+      for (let i = 32; i < 256; i += 32) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+      }
+      // Baked Ambient Occlusion edge shading along all 4 walls
+      const aoSize = 44;
+      const gTop = ctx.createLinearGradient(0, 0, 0, aoSize);
+      gTop.addColorStop(0, 'rgba(30, 25, 20, 0.28)'); gTop.addColorStop(1, 'rgba(30, 25, 20, 0)');
+      ctx.fillStyle = gTop; ctx.fillRect(0, 0, 256, aoSize);
+      const gBot = ctx.createLinearGradient(0, 256, 0, 256 - aoSize);
+      gBot.addColorStop(0, 'rgba(30, 25, 20, 0.28)'); gBot.addColorStop(1, 'rgba(30, 25, 20, 0)');
+      ctx.fillStyle = gBot; ctx.fillRect(0, 256 - aoSize, 256, aoSize);
+      const gLeft = ctx.createLinearGradient(0, 0, aoSize, 0);
+      gLeft.addColorStop(0, 'rgba(30, 25, 20, 0.28)'); gLeft.addColorStop(1, 'rgba(30, 25, 20, 0)');
+      ctx.fillStyle = gLeft; ctx.fillRect(0, 0, aoSize, 256);
+      const gRight = ctx.createLinearGradient(256, 0, 256 - aoSize, 0);
+      gRight.addColorStop(0, 'rgba(30, 25, 20, 0.28)'); gRight.addColorStop(1, 'rgba(30, 25, 20, 0)');
+      ctx.fillStyle = gRight; ctx.fillRect(256 - aoSize, 0, aoSize, 256);
+
+      cachedRoomAOFloorTex = new THREE.CanvasTexture(c);
+      cachedRoomAOFloorTex.anisotropy = 4;
+      return cachedRoomAOFloorTex;
     }
 
     // Photorealistic Aleppo Faculty of Pharmacy Image Assets (inlined as Data URIs)
@@ -3826,28 +3877,69 @@
 
       const isMobileViewport = window.innerWidth < 768;
       renderer = new THREE.WebGLRenderer({
-        antialias: !isMobileViewport,
+        antialias: true,
         alpha: true,
         powerPreference: 'high-performance'
       });
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.5 : 2));
-      renderer.shadowMap.enabled = false;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      if (THREE.ACESFilmicToneMapping) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+      }
       container.appendChild(renderer.domElement);
+
+      // Procedural Architectural Studio/Sky Environment Map for PBR Reflections (zero network overhead)
+      try {
+        if (THREE.PMREMGenerator) {
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          const envScene = new THREE.Scene();
+          envScene.background = new THREE.Color(0xeef2f6);
+          const skyDome = new THREE.Mesh(
+            new THREE.SphereGeometry(20, 16, 12),
+            new THREE.MeshBasicMaterial({ color: 0xf6f3eb, side: THREE.BackSide })
+          );
+          const warmBounce = new THREE.Mesh(
+            new THREE.PlaneGeometry(30, 30),
+            new THREE.MeshBasicMaterial({ color: 0xdccbb2, side: THREE.DoubleSide })
+          );
+          warmBounce.rotation.x = -Math.PI / 2;
+          warmBounce.position.y = -6;
+          envScene.add(skyDome, warmBounce);
+          scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+          pmrem.dispose();
+        }
+      } catch (envErr) {
+        console.warn('PMREM env skipped:', envErr);
+      }
 
       raycaster = new THREE.Raycaster();
       mouse = new THREE.Vector2();
 
-      // Lighting
-      ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+      // Architectural PBR Lighting: Hemisphere Sky/Stone Bounce + Soft-Shadow Sun + Warm Interior Fill
+      ambientLight = new THREE.HemisphereLight(0xf8fafc, 0xcabca6, 0.78);
       scene.add(ambientLight);
 
-      dirLight1 = new THREE.DirectionalLight(0xffffff, 0.88);
-      dirLight1.position.set(40, 75, 45);
+      dirLight1 = new THREE.DirectionalLight(0xfff7ea, 1.08);
+      dirLight1.position.set(38, 68, 42);
+      dirLight1.castShadow = true;
+      const smSize = isMobileViewport ? 1024 : 2048;
+      dirLight1.shadow.mapSize.width = smSize;
+      dirLight1.shadow.mapSize.height = smSize;
+      dirLight1.shadow.camera.near = 10;
+      dirLight1.shadow.camera.far = 180;
+      dirLight1.shadow.camera.left = -36;
+      dirLight1.shadow.camera.right = 36;
+      dirLight1.shadow.camera.top = 34;
+      dirLight1.shadow.camera.bottom = -34;
+      dirLight1.shadow.bias = -0.0006;
+      dirLight1.shadow.radius = 2.8;
       scene.add(dirLight1);
 
-      dirLight2 = new THREE.DirectionalLight(0x38bdf8, 0.35);
-      dirLight2.position.set(-45, 45, -35);
+      dirLight2 = new THREE.DirectionalLight(0xffe7c7, 0.36);
+      dirLight2.position.set(-42, 38, -32);
       scene.add(dirLight2);
 
       const photoTex = getLoadedPhotoTextures();
@@ -3859,15 +3951,18 @@
         const fg = new THREE.Group();
         fg.position.y = f * appState.floorSpacing;
 
-        // 1. Base Architectural Floor Slab tailored to each floor's footprint
+        // 1. Base Architectural Floor Slab (clean warm limestone concrete receiving soft shadows)
         const slabGeo = new THREE.BoxGeometry(54, 0.45, 40);
-        const slabMat = new THREE.MeshPhongMaterial({
-          color: 0x0f172a,
+        const slabMat = new THREE.MeshStandardMaterial({
+          color: 0xe3dcd0,
+          roughness: 0.86,
+          metalness: 0.04,
           transparent: true,
-          opacity: 0.68
+          opacity: 0.95
         });
         const slabMesh = new THREE.Mesh(slabGeo, slabMat);
         slabMesh.position.set(-0.2, -0.25, 0.5);
+        slabMesh.receiveShadow = true;
         fg.add(slabMesh);
         floorSlabs.push(slabMat);
 
@@ -4005,34 +4100,24 @@
         }
 
         // 3. Corridor Ring around Central Courtyard + Western Foyer
-        // Ground Floor uses REAL photographed glossy broken-marble Terrazzo tiles (49343.jpg)
-        const corrMatBase = new THREE.MeshLambertMaterial({ color: 0x334155 });
-        const makeCorrMat = (repX, repY) => {
-          if (f === 0) {
-            return new THREE.MeshPhongMaterial({
-              map: getRealF0Texture('/textures/f0_terrazzo.webp?v=24', repX, repY),
-              color: 0xffffff,
-              shininess: 72,
-              specular: 0x444444
-            });
-          }
-          return corrMatBase;
-        };
-        // North Corridor (قسم التحليلية / الصيدلية / العقاقير)
+        // ALL 3 Floors use realistic PBR glossy broken-marble Terrazzo tiles (49343.jpg) with soft shadow reception
+        const makeCorrMat = (repX, repY) => new THREE.MeshStandardMaterial({
+          map: getRealF0Texture('/textures/f0_terrazzo.webp?v=24', repX, repY),
+          color: 0xffffff,
+          roughness: 0.28,
+          metalness: 0.06
+        });
         const cNorth = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 2.8), makeCorrMat(13, 1.6));
-        cNorth.position.set(4.5, 0.07, -8.8);
+        cNorth.position.set(4.5, 0.07, -8.8); cNorth.receiveShadow = true;
         fg.add(cNorth);
-        // South Corridor (قسم الصيدلانيات / الحيوية / الفارماكولوجي)
         const cSouth = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 2.8), makeCorrMat(13, 1.6));
-        cSouth.position.set(4.5, 0.07, 12.2);
+        cSouth.position.set(4.5, 0.07, 12.2); cSouth.receiveShadow = true;
         fg.add(cSouth);
-        // West Foyer & Gallery (بهو الأرضي / بهو الطابق 1)
         const cWest = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.14, 26), makeCorrMat(2.8, 13));
-        cWest.position.set(-11.5, 0.07, 3.0);
+        cWest.position.set(-11.5, 0.07, 3.0); cWest.receiveShadow = true;
         fg.add(cWest);
-        // East Administrative Corridor
         const cEast = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 26), makeCorrMat(1.6, 13));
-        cEast.position.set(17.8, 0.07, 1.5);
+        cEast.position.set(17.8, 0.07, 1.5); cEast.receiveShadow = true;
         fg.add(cEast);
 
         // Ground Floor Foyer Authentic Architectural Details (Real Faculty Emblem Stand + Entrance Banner + Marble Column Plinths)
@@ -4076,24 +4161,13 @@
           });
         }
 
-        // 4. Exact Blueprint 3D Staircases:
-        //    - Ground Floor uses REAL photographed veined brown/tan marble steps (49302.jpg / 49320.jpg) & dark iron railings
-        const f0MarbleTex = f === 0 ? getRealF0Texture('/textures/f0_marble_stair.webp?v=24', 2, 2) : null;
-        const stepStoneMat = f === 0
-          ? new THREE.MeshPhongMaterial({ map: f0MarbleTex, color: 0xf5efe6, shininess: 55 })
-          : new THREE.MeshPhongMaterial({ color: 0xe6dfd3, shininess: 35 });
-        const stepTreadMat = f === 0
-          ? new THREE.MeshPhongMaterial({ map: f0MarbleTex, color: 0xd8c8b6, shininess: 75 })
-          : new THREE.MeshPhongMaterial({ color: 0x334155, shininess: 55 });
-        const stepEdgeMat = f === 0
-          ? new THREE.MeshPhongMaterial({ color: 0x4b3b30, shininess: 60 })
-          : new THREE.MeshBasicMaterial({ color: 0xfacc15 });
-        const railMat = f === 0
-          ? new THREE.MeshPhongMaterial({ color: 0x2a211c, shininess: 85 })
-          : new THREE.MeshPhongMaterial({ color: 0xcbd5e1, shininess: 100 });
-        const curvedWallMat = f === 0
-          ? new THREE.MeshPhongMaterial({ map: getRealF0Texture('/textures/f0_wall_wainscot.webp?v=24', 2, 1), shininess: 28, side: THREE.DoubleSide })
-          : new THREE.MeshPhongMaterial({ color: 0xd9d2c5, shininess: 28, side: THREE.DoubleSide });
+        // 4. Exact Blueprint 3D Staircases (ALL Floors use PBR veined brown marble & dark wrought-iron railings)
+        const marbleStairTex = getRealF0Texture('/textures/f0_marble_stair.webp?v=24', 2, 2);
+        const stepStoneMat = new THREE.MeshStandardMaterial({ map: marbleStairTex, color: 0xf5efe6, roughness: 0.42, metalness: 0.05 });
+        const stepTreadMat = new THREE.MeshStandardMaterial({ map: marbleStairTex, color: 0xdecbb7, roughness: 0.28, metalness: 0.08 });
+        const stepEdgeMat = new THREE.MeshStandardMaterial({ color: 0x4b3b30, roughness: 0.45, metalness: 0.25 });
+        const railMat = new THREE.MeshStandardMaterial({ color: 0x261e19, roughness: 0.36, metalness: 0.65 });
+        const curvedWallMat = new THREE.MeshStandardMaterial({ map: getRealF0Texture('/textures/f0_wall_wainscot.webp?v=24', 2, 1), roughness: 0.72, side: THREE.DoubleSide });
 
         function addStraightFlight(parent, startX, startZ, endX, endZ, yStart, yEnd, width, stepsCount = 10) {
           const dx = endX - startX;
@@ -4251,125 +4325,327 @@
           stairGroups.push(seStair);
         }
 
-        // 5. Add All Rooms for Floor f
+        // 5. Add All Hollow Architectural Cutaway Rooms + InstancedMesh Interior Furniture for Floor f
         const floorRooms = ROOMS_DATA.filter(r => r.floor === f);
+
+        // Shared PBR Architectural Materials per floor (ultra-lightweight draw calls)
+        const wallCapMat = new THREE.MeshStandardMaterial({ color: 0xd4cbb8, roughness: 0.82, metalness: 0.02 });
+        const innerPlasterMat = new THREE.MeshStandardMaterial({ color: 0xf5f0e6, roughness: 0.88, metalness: 0.01 });
+        const labGlassMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.12, metalness: 0.18, transparent: true, opacity: 0.36 });
+        const roomAOFloorMat = new THREE.MeshStandardMaterial({ map: getRoomAOFloorTexture(), roughness: 0.36, metalness: 0.04 });
+        const doorFrameWoodMat = new THREE.MeshStandardMaterial({ color: 0x6b4f35, roughness: 0.62 });
+        const doorFrameAlumMat = new THREE.MeshStandardMaterial({ color: 0x7b7670, roughness: 0.45, metalness: 0.35 });
+
+        // Collect InstancedMesh furniture transforms across all rooms on this floor
+        const instLabBenchTop = [];
+        const instLabBenchBase = [];
+        const instLabFlask = [];
+        const instAudSeat = [];
+        const instDeskWood = [];
+        const instChairDark = [];
+        const instPlanterPot = [];
+        const instPlanterLeaf = [];
+
+        const dummyObj = new THREE.Object3D();
+        function pushInst(arr, px, py, pz, sx, sy, sz, ry = 0) {
+          dummyObj.position.set(px, py, pz);
+          dummyObj.rotation.set(0, ry, 0);
+          dummyObj.scale.set(sx, sy, sz);
+          dummyObj.updateMatrix();
+          arr.push(dummyObj.matrix.clone());
+        }
+
         floorRooms.forEach(room => {
-          let rGeo;
-          if (room.isOctagon) {
-            // Octagonal prism for المسرح الكبير!
-            rGeo = new THREE.CylinderGeometry(room.w * 0.52, room.w * 0.54, room.h, 8);
-          } else {
-            rGeo = new THREE.BoxGeometry(room.w, room.h, room.d);
+          // Special non-cutaway volumes: Garden, Foyer, Octagon Grand Auditorium
+          if (room.isGarden || room.isFoyer || room.isOctagon) {
+            let rGeo = room.isOctagon
+              ? new THREE.CylinderGeometry(room.w * 0.52, room.w * 0.54, room.h, 8)
+              : new THREE.BoxGeometry(room.w, room.h, room.d);
+            const rMat = createPhotorealRoomMaterials(room, appState.archVisualMode);
+            const rMesh = new THREE.Mesh(rGeo, rMat);
+            rMesh.position.set(room.x, room.h / 2, room.z);
+            if (room.isOctagon) {
+              rMesh.rotation.y = Math.PI / 8;
+              rMesh.castShadow = true;
+              rMesh.receiveShadow = true;
+            }
+            rMesh.userData = {
+              roomId: room.id,
+              baseHeight: room.h,
+              baseColor: room.color,
+              isGarden: !!room.isGarden,
+              isFoyer: !!room.isFoyer
+            };
+            const labelSprite = createArabicLabelSprite(room.name, room.color);
+            labelSprite.position.set(0, room.h / 2 + 1.3, 0);
+            labelSprite.userData = { floor: f, roomId: room.id, category: room.category, isLandmark: true };
+            rMesh.add(labelSprite);
+            labelSprites.push(labelSprite);
+            fg.add(rMesh);
+            roomMeshesMap[room.id] = rMesh;
+            return;
           }
 
-          const rMat = createPhotorealRoomMaterials(room, appState.archVisualMode);
+          // HOLLOW ARCHITECTURAL CUTAWAY ROOM
+          const wallH = Math.min(2.65, room.h * 0.80);
+          const wt = 0.16; // real architectural wall thickness
+          const hw = room.w / 2;
+          const hd = room.d / 2;
+          const baseY = -room.h / 2;
 
-          const rMesh = new THREE.Mesh(rGeo, rMat);
+          // Invisible raycast hit-box keeps click/hover/selectionWireBox 100% intact
+          const hitGeo = new THREE.BoxGeometry(room.w, room.h, room.d);
+          const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+          const rMesh = new THREE.Mesh(hitGeo, hitMat);
           rMesh.position.set(room.x, room.h / 2, room.z);
-          if (room.isOctagon) {
-            rMesh.rotation.y = Math.PI / 8;
-          }
           rMesh.userData = {
             roomId: room.id,
             baseHeight: room.h,
             baseColor: room.color,
-            isGarden: !!room.isGarden,
-            isFoyer: !!room.isFoyer
+            isGarden: false,
+            isFoyer: false,
+            isCutaway: true
           };
 
-          // Realistic Architectural Roof Slab, Colored Cornice Rim, Base Plinth & Corridor-Facing Glass Door
-          if (!room.isGarden && !room.isFoyer && !room.isOctagon) {
-            const roofSlabMat = new THREE.MeshPhongMaterial({ color: 0xebe5d9, shininess: 22 });
-            const corniceMat = new THREE.MeshPhongMaterial({ color: room.color, shininess: 45 });
-            const plinthMat = new THREE.MeshPhongMaterial({ color: 0x94a3b8, shininess: 20 });
-            const doorFrameMat = new THREE.MeshPhongMaterial({ color: 0x1e293b, shininess: 60 });
-            const doorGlassMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 100, transparent: true, opacity: 0.72 });
+          // 1. Interior AO Ceramic Floor Slab
+          const floorSlab = new THREE.Mesh(new THREE.BoxGeometry(room.w - 0.04, 0.12, room.d - 0.04), roomAOFloorMat);
+          floorSlab.position.set(0, baseY + 0.06, 0);
+          floorSlab.receiveShadow = true;
+          rMesh.add(floorSlab);
 
-            // Subtle stone parapet cornice + clean architectural roof slab
-            const trimMesh = new THREE.Mesh(new THREE.BoxGeometry(room.w * 1.015, 0.2, room.d * 1.015), corniceMat);
-            trimMesh.position.set(0, room.h / 2 + 0.08, 0);
-            const innerRoof = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.5, room.w - 0.55), 0.12, Math.max(0.5, room.d - 0.55)), roofSlabMat);
-            innerRoof.position.set(0, room.h / 2 + 0.16, 0);
-            // Foundation plinth
-            const plinth = new THREE.Mesh(new THREE.BoxGeometry(room.w * 1.02, 0.22, room.d * 1.02), plinthMat);
-            plinth.position.set(0, -room.h / 2 + 0.11, 0);
-            rMesh.add(trimMesh, innerRoof, plinth);
+          // 2. Determine which side faces the corridor ('N', 'S', 'E', 'W')
+          let doorSide = 'S';
+          if (room.z < -15) doorSide = 'S';
+          else if (room.x >= 19) doorSide = 'W';
+          else if (room.x <= -14) doorSide = 'E';
+          else if (room.z < -9) doorSide = 'S';
+          else if (room.z < -3) doorSide = 'N';
+          else if (room.z > 13.2) doorSide = 'N';
+          else doorSide = 'S';
 
-            // Real Photographed 3D Doors on Ground Floor (Lab double doors, Wood Auditorium doors, Grey Office doors, East Entrance)
-            const isF0Real = (f === 0);
-            const isF0Aud = isF0Real && (room.id === 'f0_exhibition' || room.id === 'f0_auditorium_1' || room.id === 'f0_auditorium_2');
-            const isF0Lab = isF0Real && (room.category === 'lab' || room.category === 'research');
-            const isF0East = isF0Real && room.id === 'f0_east_entrance';
+          // Soft, refined 8cm category accent strip along the doorway threshold (replaces neon blocks!)
+          const accentStripMat = new THREE.MeshStandardMaterial({
+            color: room.color,
+            roughness: 0.45,
+            transparent: true,
+            opacity: 0.72
+          });
+          const stripGeo = (doorSide === 'N' || doorSide === 'S')
+            ? new THREE.BoxGeometry(Math.max(0.8, room.w - 0.4), 0.03, 0.16)
+            : new THREE.BoxGeometry(0.16, 0.03, Math.max(0.8, room.d - 0.4));
+          const stripMesh = new THREE.Mesh(stripGeo, accentStripMat);
+          stripMesh.position.set(
+            doorSide === 'E' ? hw - 0.24 : (doorSide === 'W' ? -hw + 0.24 : 0),
+            baseY + 0.135,
+            doorSide === 'S' ? hd - 0.24 : (doorSide === 'N' ? -hd + 0.24 : 0)
+          );
+          rMesh.add(stripMesh);
 
-            const doorW = isF0East
-              ? Math.min(2.1, Math.min(room.w, room.d) * 0.62)
-              : (isF0Lab || isF0Aud)
-                ? Math.min(1.75, Math.min(room.w, room.d) * 0.52)
-                : Math.min(1.22, Math.min(room.w, room.d) * 0.44);
-            const doorH = isF0Real ? Math.min(2.12, room.h * 0.68) : Math.min(1.95, room.h * 0.62);
-            const doorGroup = new THREE.Group();
+          // 3. Outer & Inner PBR Wall Material
+          const isCharcoalFoyer = F0_FOYER_CHARCOAL_ROOMS.has(room.id);
+          const wallTexPath = isCharcoalFoyer ? '/textures/f0_foyer_wall.webp?v=24' : '/textures/f0_wall_wainscot.webp?v=24';
+          const wallMatX = new THREE.MeshStandardMaterial({
+            map: getRealF0Texture(wallTexPath, Math.max(1, Math.round(room.w / 3.6)), 1),
+            roughness: 0.72,
+            metalness: 0.03
+          });
+          const wallMatZ = new THREE.MeshStandardMaterial({
+            map: getRealF0Texture(wallTexPath, Math.max(1, Math.round(room.d / 3.6)), 1),
+            roughness: 0.72,
+            metalness: 0.03
+          });
 
-            if (isF0Real) {
-              const doorTexPath = isF0East
-                ? '/textures/f0_door_east_entrance.webp?v=24'
-                : isF0Aud
-                  ? '/textures/f0_door_auditorium.webp?v=24'
-                  : isF0Lab
-                    ? '/textures/f0_door_lab.webp?v=24'
-                    : '/textures/f0_door_office.webp?v=24';
-              const realDoorMat = new THREE.MeshPhongMaterial({
-                map: getRealF0Texture(doorTexPath, 1, 1),
-                shininess: 48
-              });
-              const realFrameMat = new THREE.MeshPhongMaterial({ color: isF0Aud ? 0x6b4f35 : 0x7c7874, shininess: 35 });
-              const dFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.16, doorH + 0.1, 0.14), realFrameMat);
-              const dLeaf = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.18), realDoorMat);
-              doorGroup.add(dFrame, dLeaf);
-            } else {
-              const dFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.18, doorH + 0.12, 0.14), doorFrameMat);
-              const dGlass = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.18), doorGlassMat);
-              doorGroup.add(dFrame, dGlass);
-            }
+          const isAud = (room.category === 'auditorium' || room.id === 'f0_exhibition');
+          const isLab = (room.category === 'lab' || room.category === 'research');
+          const isEastEnt = (room.id === 'f0_east_entrance');
 
-            const doorY = -room.h / 2 + doorH / 2 + 0.14;
-            if (room.z < -15) {
-              doorGroup.position.set(0, doorY, room.d / 2 + 0.02); // faces South toward Research Corridor
-            } else if (room.x >= 19) {
-              doorGroup.position.set(-room.w / 2 - 0.02, doorY, 0); // faces West toward East Corridor
-              doorGroup.rotation.y = Math.PI / 2;
-            } else if (room.x <= -14) {
-              doorGroup.position.set(room.w / 2 + 0.02, doorY, 0); // faces East toward West Foyer
-              doorGroup.rotation.y = Math.PI / 2;
-            } else if (room.z < -9) {
-              doorGroup.position.set(0, doorY, room.d / 2 + 0.02); // North labs face South to North Corridor
-            } else if (room.z < -3) {
-              doorGroup.position.set(0, doorY, -room.d / 2 - 0.02); // North inner offices face North to North Corridor
-            } else if (room.z > 13.2) {
-              doorGroup.position.set(0, doorY, -room.d / 2 - 0.02); // South offices face North to South Corridor
-            } else {
-              doorGroup.position.set(0, doorY, room.d / 2 + 0.02); // South labs face South to South Corridor
-            }
-            rMesh.add(doorGroup);
+          const doorW = isEastEnt
+            ? Math.min(2.1, Math.min(room.w, room.d) * 0.62)
+            : (isLab || isAud)
+              ? Math.min(1.65, Math.min(room.w, room.d) * 0.48)
+              : Math.min(1.12, Math.min(room.w, room.d) * 0.40);
+          const doorH = Math.min(2.15, wallH - 0.22);
+
+          // Helper to build a solid wall with clean architectural cutaway cap
+          function addSolidWall(wLen, wDepth, px, pz, mat) {
+            const wMesh = new THREE.Mesh(new THREE.BoxGeometry(wLen, wallH, wDepth), [mat, mat, wallCapMat, innerPlasterMat, mat, mat]);
+            wMesh.position.set(px, baseY + wallH / 2 + 0.06, pz);
+            wMesh.castShadow = true;
+            wMesh.receiveShadow = true;
+            rMesh.add(wMesh);
           }
 
-          // Subtle Architectural Edge Outline
-          const edges = new THREE.EdgesGeometry(rGeo);
-          const edgeLines = new THREE.LineSegments(
-            edges,
-            new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 })
-          );
-          rMesh.add(edgeLines);
+          // Helper to build corridor-facing wall WITH real doorway opening + photographed door + glass lab window
+          function addCorridorWall(spanLen, isAlongX, fixedCoord) {
+            const sideSeg = Math.max(0.18, (spanLen - doorW) / 2);
+            const mat = isAlongX ? wallMatX : wallMatZ;
+            const offset = doorW / 2 + sideSeg / 2;
 
-          // Floating 3D Arabic Label Sprite
+            // Left & Right wall segments flanking doorway (labs get glass upper window!)
+            [-offset, offset].forEach(segPos => {
+              if (isLab && sideSeg > 0.65) {
+                // Lower wainscot wall + translucent lab glass partition window
+                const lowH = wallH * 0.44;
+                const lowGeo = isAlongX ? new THREE.BoxGeometry(sideSeg, lowH, wt) : new THREE.BoxGeometry(wt, lowH, sideSeg);
+                const lowWall = new THREE.Mesh(lowGeo, mat);
+                lowWall.position.set(isAlongX ? segPos : fixedCoord, baseY + lowH / 2 + 0.06, isAlongX ? fixedCoord : segPos);
+                lowWall.castShadow = true; lowWall.receiveShadow = true;
+
+                const glH = wallH - lowH - 0.14;
+                const glGeo = isAlongX ? new THREE.BoxGeometry(sideSeg - 0.06, glH, 0.06) : new THREE.BoxGeometry(0.06, glH, sideSeg - 0.06);
+                const glPane = new THREE.Mesh(glGeo, labGlassMat);
+                glPane.position.set(isAlongX ? segPos : fixedCoord, baseY + lowH + glH / 2 + 0.06, isAlongX ? fixedCoord : segPos);
+
+                const topCapGeo = isAlongX ? new THREE.BoxGeometry(sideSeg, 0.14, wt) : new THREE.BoxGeometry(wt, 0.14, sideSeg);
+                const topCap = new THREE.Mesh(topCapGeo, wallCapMat);
+                topCap.position.set(isAlongX ? segPos : fixedCoord, baseY + wallH - 0.01, isAlongX ? fixedCoord : segPos);
+                rMesh.add(lowWall, glPane, topCap);
+              } else {
+                const segW = isAlongX ? sideSeg : wt;
+                const segD = isAlongX ? wt : sideSeg;
+                addSolidWall(segW, segD, isAlongX ? segPos : fixedCoord, isAlongX ? fixedCoord : segPos, mat);
+              }
+            });
+
+            // Doorway top lintel
+            const lintelH = Math.max(0.18, wallH - doorH);
+            const lGeo = isAlongX ? new THREE.BoxGeometry(doorW + 0.08, lintelH, wt) : new THREE.BoxGeometry(wt, lintelH, doorW + 0.08);
+            const lintel = new THREE.Mesh(lGeo, wallCapMat);
+            lintel.position.set(isAlongX ? 0 : fixedCoord, baseY + doorH + lintelH / 2 + 0.06, isAlongX ? fixedCoord : 0);
+            rMesh.add(lintel);
+
+            // Real Photographed Door mounted cleanly in the doorway
+            const doorTexPath = isEastEnt
+              ? '/textures/f0_door_east_entrance.webp?v=24'
+              : isAud
+                ? '/textures/f0_door_auditorium.webp?v=24'
+                : isLab
+                  ? '/textures/f0_door_lab.webp?v=24'
+                  : '/textures/f0_door_office.webp?v=24';
+            const dMat = new THREE.MeshStandardMaterial({
+              map: getRealF0Texture(doorTexPath, 1, 1),
+              roughness: isAud ? 0.55 : 0.42,
+              metalness: isAud ? 0.05 : 0.15
+            });
+            const dGroup = new THREE.Group();
+            const dFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.12, doorH + 0.06, wt + 0.03), isAud ? doorFrameWoodMat : doorFrameAlumMat);
+            const dLeaf = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.04, doorH - 0.04, wt + 0.06), dMat);
+            dGroup.add(dFrame, dLeaf);
+            dGroup.position.set(isAlongX ? 0 : fixedCoord, baseY + doorH / 2 + 0.06, isAlongX ? fixedCoord : 0);
+            if (!isAlongX) dGroup.rotation.y = Math.PI / 2;
+            rMesh.add(dGroup);
+          }
+
+          // Build all 4 walls of the hollow cutaway room
+          if (doorSide === 'N') {
+            addCorridorWall(room.w, true, -hd + wt / 2);
+            addSolidWall(room.w, wt, 0, hd - wt / 2, wallMatX);
+            addSolidWall(wt, room.d - wt * 2, -hw + wt / 2, 0, wallMatZ);
+            addSolidWall(wt, room.d - wt * 2, hw - wt / 2, 0, wallMatZ);
+          } else if (doorSide === 'S') {
+            addSolidWall(room.w, wt, 0, -hd + wt / 2, wallMatX);
+            addCorridorWall(room.w, true, hd - wt / 2);
+            addSolidWall(wt, room.d - wt * 2, -hw + wt / 2, 0, wallMatZ);
+            addSolidWall(wt, room.d - wt * 2, hw - wt / 2, 0, wallMatZ);
+          } else if (doorSide === 'W') {
+            addSolidWall(room.w, wt, 0, -hd + wt / 2, wallMatX);
+            addSolidWall(room.w, wt, 0, hd - wt / 2, wallMatX);
+            addCorridorWall(room.d - wt * 2, false, -hw + wt / 2);
+            addSolidWall(wt, room.d - wt * 2, hw - wt / 2, 0, wallMatZ);
+          } else {
+            addSolidWall(room.w, wt, 0, -hd + wt / 2, wallMatX);
+            addSolidWall(room.w, wt, 0, hd - wt / 2, wallMatX);
+            addSolidWall(wt, room.d - wt * 2, -hw + wt / 2, 0, wallMatZ);
+            addCorridorWall(room.d - wt * 2, false, hw - wt / 2);
+          }
+
+          // 4. Populate Low-Poly Interior Furniture into InstancedMesh arrays (world-space relative to floor fg)
+          const innerW = Math.max(0.8, room.w - 1.1);
+          const innerD = Math.max(0.8, room.d - 1.1);
+          const rx = room.x, rz = room.z;
+
+          if (isLab) {
+            // Parallel Lab Workbenches with dark granite tops + glassware accents
+            const rows = Math.min(3, Math.max(1, Math.floor(innerD / 1.85)));
+            const bLen = Math.min(3.4, innerW * 0.82);
+            for (let ri = 0; ri < rows; ri++) {
+              const bz = rz - innerD / 2 + ((ri + 0.5) / rows) * innerD;
+              pushInst(instLabBenchBase, rx, 0.44, bz, bLen, 0.72, 0.78);
+              pushInst(instLabBenchTop, rx, 0.83, bz, bLen + 0.08, 0.08, 0.86);
+              // Subtle glassware flasks on bench
+              pushInst(instLabFlask, rx - bLen * 0.28, 0.99, bz, 0.14, 0.24, 0.14);
+              pushInst(instLabFlask, rx + bLen * 0.22, 0.97, bz + 0.12, 0.12, 0.20, 0.12);
+            }
+          } else if (isAud) {
+            // Tiered Burgundy/Maroon Auditorium Seating Rows (matching real photo 49331.jpg!) + Wood Podium
+            const tiers = Math.min(5, Math.max(2, Math.floor(innerD / 1.15)));
+            const rowW = Math.min(5.2, innerW * 0.84);
+            for (let ti = 0; ti < tiers; ti++) {
+              const tz = rz - innerD * 0.38 + (ti / Math.max(1, tiers - 1)) * (innerD * 0.65);
+              const ty = 0.28 + ti * 0.16;
+              pushInst(instAudSeat, rx, ty, tz, rowW, 0.42, 0.58);
+            }
+            pushInst(instDeskWood, rx, 0.50, rz + innerD * 0.42, 1.4, 0.86, 0.55);
+          } else if (room.category === 'classroom') {
+            // Neat wooden classroom / library tables
+            const rows = Math.min(3, Math.max(1, Math.floor(innerD / 1.65)));
+            const cols = Math.min(2, Math.max(1, Math.floor(innerW / 2.2)));
+            for (let ri = 0; ri < rows; ri++) {
+              for (let ci = 0; ci < cols; ci++) {
+                const dx = rx - innerW / 2 + ((ci + 0.5) / cols) * innerW;
+                const dz = rz - innerD / 2 + ((ri + 0.5) / rows) * innerD;
+                pushInst(instDeskWood, dx, 0.46, dz, Math.min(1.6, innerW / cols - 0.45), 0.72, 0.62);
+                pushInst(instChairDark, dx, 0.30, dz + 0.45, 0.42, 0.48, 0.42);
+              }
+            }
+          } else if (room.category === 'admin' || room.category === 'service') {
+            // Executive wooden office desk + swivel chair
+            const deskW = Math.min(1.55, innerW * 0.62);
+            pushInst(instDeskWood, rx, 0.46, rz - 0.15, deskW, 0.74, 0.72);
+            pushInst(instChairDark, rx, 0.38, rz - 0.72, 0.48, 0.64, 0.48);
+          }
+
+          // Floating 3D Arabic Label Sprite (sleek architectural pill, smart distance-decluttered)
+          const isLandmark = (room.category === 'entrance' || room.category === 'auditorium' || room.id === 'f0_student_affairs' || room.id === 'f0_one_window' || room.id === 'f0_exhibition');
           const labelSprite = createArabicLabelSprite(room.name, room.color);
-          labelSprite.position.set(0, room.h / 2 + 1.35, 0);
-          labelSprite.userData = { floor: f, roomId: room.id, category: room.category };
+          labelSprite.position.set(0, wallH - room.h / 2 + 1.05, 0);
+          labelSprite.userData = { floor: f, roomId: room.id, category: room.category, isLandmark };
           rMesh.add(labelSprite);
           labelSprites.push(labelSprite);
 
           fg.add(rMesh);
           roomMeshesMap[room.id] = rMesh;
         });
+
+        // Corridor Architectural Planter Pots (placed neatly at corridor junctions)
+        [[-8.9, -7.8], [-8.9, 11.2], [16.5, -7.8], [16.5, 11.2], [-13.6, -6.5], [-13.6, 8.8]].forEach(([px, pz]) => {
+          pushInst(instPlanterPot, px, 0.36, pz, 0.58, 0.54, 0.58);
+          pushInst(instPlanterLeaf, px, 0.88, pz, 0.68, 0.72, 0.68);
+        });
+
+        // Build high-performance InstancedMesh batches for this floor
+        function finalizeInstances(geo, mat, matrices, castSh = true) {
+          if (!matrices.length) return;
+          const im = new THREE.InstancedMesh(geo, mat, matrices.length);
+          matrices.forEach((m, idx) => im.setMatrixAt(idx, m));
+          im.instanceMatrix.needsUpdate = true;
+          im.castShadow = castSh;
+          im.receiveShadow = true;
+          fg.add(im);
+        }
+
+        const unitBox = new THREE.BoxGeometry(1, 1, 1);
+        const unitCyl = new THREE.CylinderGeometry(0.45, 0.5, 1, 8);
+        const unitBush = new THREE.DodecahedronGeometry(0.55, 0);
+
+        finalizeInstances(unitBox, new THREE.MeshStandardMaterial({ color: 0xe6e9ee, roughness: 0.55, metalness: 0.08 }), instLabBenchBase);
+        finalizeInstances(unitBox, new THREE.MeshStandardMaterial({ color: 0x263238, roughness: 0.28, metalness: 0.18 }), instLabBenchTop);
+        finalizeInstances(unitCyl, new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.18, metalness: 0.1 }), instLabFlask, false);
+        finalizeInstances(unitBox, new THREE.MeshStandardMaterial({ color: 0x6e1d30, roughness: 0.74, metalness: 0.04 }), instAudSeat);
+        finalizeInstances(unitBox, new THREE.MeshStandardMaterial({ color: 0x9c6b43, roughness: 0.58, metalness: 0.05 }), instDeskWood);
+        finalizeInstances(unitBox, new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, metalness: 0.15 }), instChairDark);
+        finalizeInstances(unitBox, new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.78 }), instPlanterPot);
+        finalizeInstances(unitBush, new THREE.MeshStandardMaterial({ color: 0x2e6f40, roughness: 0.82 }), instPlanterLeaf);
 
         scene.add(fg);
         floorGroups[f] = fg;
@@ -4667,14 +4943,16 @@
             }
             if (m) m.opacity = 1.0;
           });
-          mesh.scale.set(1.05, 1.18, 1.05);
+          if (!mesh.userData || !mesh.userData.isCutaway) {
+            mesh.scale.set(1.04, 1.12, 1.04);
+          }
         } else {
           mats.forEach(m => {
             if (m && m.emissive) {
               m.emissive.setHex(0x000000);
               m.emissiveIntensity = 0;
             }
-            if (m) m.opacity = matchCat ? (rObj && rObj.isFoyer ? 0.55 : 0.96) : 0.2;
+            if (m && !mesh.userData.isCutaway) m.opacity = matchCat ? (rObj && rObj.isFoyer ? 0.55 : 0.96) : 0.2;
           });
           mesh.scale.set(1, 1, 1);
         }
@@ -4695,7 +4973,7 @@
       // Emphasize selected room label scale
       labelSprites.forEach(sp => {
         const isSel = sp.userData && sp.userData.roomId === room.id;
-        sp.scale.set(isSel ? 6.8 : 5.6, isSel ? 1.7 : 1.4, 1);
+        sp.scale.set(isSel ? 4.9 : 4.1, isSel ? 1.1 : 0.92, 1);
         sp.renderOrder = isSel ? 999 : 1;
       });
 
@@ -5362,9 +5640,14 @@
       }
     }
 
+    let hoveredRoomId3D = null;
     function updateLabelVisibility() {
       if (!labelSprites || labelSprites.length === 0) return;
       const q = (appState.searchQuery || '').trim().toLowerCase();
+      const camR = (typeof camSpherical !== 'undefined') ? camSpherical.radius : 60;
+      const tX = (typeof camSpherical !== 'undefined') ? camSpherical.targetX : 0;
+      const tZ = (typeof camSpherical !== 'undefined') ? camSpherical.targetZ : 0;
+
       labelSprites.forEach(sp => {
         if (!appState.showLabels) {
           sp.visible = false;
@@ -5375,25 +5658,57 @@
           sp.visible = false;
           return;
         }
-        const isPriority = (ud.roomId === appState.selectedRoomId || ud.roomId === appState.originRoomId);
+        const isPriority = (
+          ud.roomId === appState.selectedRoomId ||
+          ud.roomId === appState.originRoomId ||
+          ud.roomId === hoveredRoomId3D
+        );
         const matchCat = appState.activeCategory === 'all' ||
           ud.category === appState.activeCategory ||
           (appState.activeCategory === 'lab' && ud.category === 'research') ||
           (appState.activeCategory === 'service' && ud.category === 'entrance');
-        sp.visible = true;
-        if (sp.material) {
-          if (isPriority) {
-            sp.material.opacity = 1.0;
-          } else if (appState.activeCategory !== 'all' && !matchCat) {
-            sp.material.opacity = 0.18;
-          } else if (q) {
-            const roomObj = ROOMS_DATA.find(r => r.id === ud.roomId);
-            const matchQ = roomObj && (roomObj.name.toLowerCase().includes(q) || roomObj.dept.toLowerCase().includes(q));
-            sp.material.opacity = matchQ ? 1.0 : 0.18;
+
+        const roomObj = ROOMS_DATA.find(r => r.id === ud.roomId);
+        const distToTarget = roomObj ? Math.hypot(roomObj.x - tX, roomObj.z - tZ) : 0;
+
+        if (isPriority) {
+          sp.visible = true;
+          if (sp.material) sp.material.opacity = 1.0;
+          sp.scale.set(4.9, 1.1, 1);
+          sp.renderOrder = 999;
+          return;
+        }
+
+        if (q) {
+          const matchQ = roomObj && (roomObj.name.toLowerCase().includes(q) || roomObj.dept.toLowerCase().includes(q));
+          sp.visible = !!matchQ;
+          if (sp.material) sp.material.opacity = matchQ ? 1.0 : 0.0;
+          sp.scale.set(4.1, 0.92, 1);
+          return;
+        }
+
+        if (appState.activeCategory !== 'all' && !matchCat) {
+          sp.visible = false;
+          return;
+        }
+
+        // Smart Distance Decluttering: hide distant minor labels so the 3D architecture stays clean!
+        const isZoomedOut = camR > 54;
+        if (isZoomedOut) {
+          sp.visible = !!ud.isLandmark;
+          if (sp.material) sp.material.opacity = 0.88;
+        } else {
+          const maxDist = Math.max(18, 42 - (54 - camR) * 0.45);
+          if (ud.isLandmark || distToTarget <= maxDist) {
+            sp.visible = true;
+            const fade = ud.isLandmark ? 0.95 : Math.max(0.35, 1.0 - (distToTarget / maxDist) * 0.55);
+            if (sp.material) sp.material.opacity = fade;
           } else {
-            sp.material.opacity = appState.activeFloor === 'all' ? 0.82 : 0.96;
+            sp.visible = false;
           }
         }
+        sp.scale.set(4.1, 0.92, 1);
+        sp.renderOrder = 1;
       });
     }
 
@@ -5548,6 +5863,9 @@
       camera.position.y = camSpherical.targetY + camSpherical.radius * Math.cos(camSpherical.phi);
       camera.position.z = camSpherical.targetZ + camSpherical.radius * sinPhi * Math.cos(camSpherical.theta);
       camera.lookAt(camSpherical.targetX, camSpherical.targetY, camSpherical.targetZ);
+      if (Math.floor(clockTime * 10) % 4 === 0 && !isExteriorModeActive) {
+        updateLabelVisibility();
+      }
 
       // Automatic Zoom-Based Architectural LOD:
       // Zoomed OUT (radius >= 72 in full-building mode) -> Unified Aleppo Stone Exterior Building
@@ -6478,6 +6796,6 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=25" defer></script>
+  <script src="/f0-photos.js?v=26" defer></script>
 </body>
 </html>
