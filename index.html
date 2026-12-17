@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=23" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=23" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=23" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=23" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=23" />
+  <link rel="manifest" href="/manifest.json?v=24" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=24" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=24" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=24" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=24" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=23" />
+  <meta property="og:image" content="/icon-512.png?v=24" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,7 +345,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=23" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=24" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -616,7 +616,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=23" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=24" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -879,6 +879,24 @@
                   ادخل من مدخل الكلية الرئيسي (أسفل يسار المخطط - بهو الأرضي)، ثم انعطف يميناً (شرقاً) في ممر قسم الصيدلانيات؛ يقع المخبر على يسارك في الجهة المطلة على حديقة النباتات الطبية بعد مخبر أبحاث الصيدلة الصناعية ومخبر تكنولوجيا الصيدلة.
                 </div>
               </div>
+            </div>
+
+            <!-- Real Interior Photo Preview (Photorealistic Ground Floor) -->
+            <div id="sel-room-photo-wrap" class="hidden mt-3 pt-3 border-t border-white/10">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-extrabold text-emerald-400 flex items-center gap-1.5">
+                  <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="13" r="4"/></svg></span>
+                  <span>صورة حقيقية من داخل الكلية</span>
+                </span>
+                <span class="text-[10px] font-bold text-slate-400">اضغط على الصورة للتكبير</span>
+              </div>
+              <button type="button" onclick="openRoomPhotoLightbox()" class="group relative w-full overflow-hidden rounded-xl border border-emerald-500/30 bg-slate-900/40 block text-right focus:outline-none">
+                <img id="sel-room-photo-img" src="" alt="صورة حقيقية للغرفة" loading="lazy" class="w-full h-44 sm:h-52 object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent px-3 py-2 flex items-center justify-between">
+                  <span id="sel-room-photo-caption" class="text-xs font-bold text-white"></span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/90 text-slate-950">تكبير ⤢</span>
+                </div>
+              </button>
             </div>
           </div>
         </div>
@@ -2633,7 +2651,7 @@
       const isDefaultEntrance = !originRoom || originRoom.id === 'f0_entrance';
 
       if (dirTitleEl) {
-        dirTitleEl.textContent = isDefaultEntrance
+        dirTitleEl.innerHTML = isDefaultEntrance
           ? '<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> كيف تصل إليه من مدخل الكلية (أنت هنا)؟'
           : `<span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> كيف تصل إليه من: ${originRoom.name}؟`;
       }
@@ -2657,6 +2675,40 @@
         const isFav = appState.favorites.includes(room.id);
         favLbl.textContent = isFav ? 'في المفضلة' : 'حفظ بالمفضلة';
       }
+
+      // Real interior room photo preview (lazy-loaded WebP for Ground Floor rooms)
+      const photoWrap = document.getElementById('sel-room-photo-wrap');
+      const photoImg = document.getElementById('sel-room-photo-img');
+      const photoCap = document.getElementById('sel-room-photo-caption');
+      const photoInfo = (typeof REAL_ROOM_PHOTOS !== 'undefined') ? REAL_ROOM_PHOTOS[room.id] : null;
+      if (photoWrap && photoImg && photoCap) {
+        if (photoInfo) {
+          photoImg.src = photoInfo.url;
+          photoImg.alt = photoInfo.caption || room.name;
+          photoCap.textContent = photoInfo.caption || room.name;
+          photoWrap.classList.remove('hidden');
+        } else {
+          photoWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function openRoomPhotoLightbox() {
+      const img = document.getElementById('sel-room-photo-img');
+      const cap = document.getElementById('sel-room-photo-caption');
+      const lb = document.getElementById('room-photo-lightbox');
+      const lbImg = document.getElementById('lightbox-photo-img');
+      const lbCap = document.getElementById('lightbox-photo-caption');
+      if (!lb || !img || !img.src) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lbCap.textContent = cap ? cap.textContent : '';
+      lb.classList.remove('hidden');
+    }
+
+    function closeRoomPhotoLightbox() {
+      const lb = document.getElementById('room-photo-lightbox');
+      if (lb) lb.classList.add('hidden');
     }
 
     // Render 6 Academic Departments Grid
@@ -2909,15 +2961,89 @@
       return { facade: loadedFacadeTex, realWall: loadedRealWallTex, garden: loadedGardenTex };
     }
 
-    // Build realistic multi-face material array (photorealistic POT Aleppo stone walls + colored roof cap)
+    // Real photographed Ground Floor room previews (lazy-loaded lightweight WebP)
+    const REAL_ROOM_PHOTOS = {
+      f0_entrance: { url: '/photos/f0_entrance.webp?v=24', caption: 'المدخل الرئيسي لكلية الصيدلة - الواجهة الحجرية الحلبية' },
+      f0_east_entrance: { url: '/photos/f0_east_entrance.webp?v=24', caption: 'المدخل الشرقي للكلية (جناح الإدارة)' },
+      f0_ground_foyer: { url: '/photos/f0_ground_foyer.webp?v=24', caption: 'بهو الطابق الأرضي والأعمدة الرخامية وبلاط الموزاييك' },
+      f0_exhibition: { url: '/photos/f0_exhibition.webp?v=24', caption: 'مدخل قاعة المعارض - البهو الرئيسي' },
+      f0_auditorium_2: { url: '/photos/f0_auditorium_2.webp?v=24', caption: 'داخل المدرج الثاني - الإكساء الخشبي والمقاعد الخمرية' },
+      f0_inst_phys_chem_lab: { url: '/photos/f0_inst_phys_chem_lab.webp?v=24', caption: 'مخبر الكيمياء الفيزيائية والتحليل الآلي' },
+      f0_analytical_chem_lab: { url: '/photos/f0_analytical_chem_lab.webp?v=24', caption: 'مخبر الكيمياء التحليلية' },
+      f0_food_chem_lab: { url: '/photos/f0_food_chem_lab.webp?v=24', caption: 'مخبر الكيمياء الغذائية والتغذية' },
+      f0_pharmaceutics_lab: { url: '/photos/f0_pharmaceutics_lab.webp?v=24', caption: 'مخبر الصيدلانيات' },
+      f0_tech_ind_lab: { url: '/photos/f0_tech_ind_lab.webp?v=24', caption: 'مخبر الصيدلة الصناعية وتكنولوجيا الصيدلة' },
+      f0_tech_annex: { url: '/photos/f0_tech_annex.webp?v=24', caption: 'مخبر أبحاث الصيدلة الصناعية' },
+      f0_student_affairs: { url: '/photos/f0_student_affairs.webp?v=24', caption: 'شعبة شؤون الطلاب' },
+      f0_one_window: { url: '/photos/f0_one_window.webp?v=24', caption: 'مكتب النافذة الواحدة ولوحة الإعلانات' },
+      f0_payroll: { url: '/photos/f0_payroll.webp?v=24', caption: 'مكتب معتمد الرواتب' },
+      f0_attendance_office: { url: '/photos/f0_attendance_office.webp?v=24', caption: 'مكتب مراقبة الدوام' },
+      f0_hr_office: { url: '/photos/f0_hr_office.webp?v=24', caption: 'شعبة الذاتية' },
+      f0_eng_office: { url: '/photos/f0_eng_office.webp?v=24', caption: 'غرفة المكتب الهندسي' },
+      f0_wc: { url: '/photos/f0_wc.webp?v=24', caption: 'دورات المياه (طلاب وطالبات)' },
+      f0_dept_head: { url: '/photos/f0_dept_head.webp?v=24', caption: 'مكتب رئيس قسم الصيدلانيات والتكنولوجيا الصيدلية' },
+      f0_admin_foyer: { url: '/photos/f0_admin_foyer.webp?v=24', caption: 'الممر الإداري الشرقي - الطابق الأرضي' },
+      f0_diwan_office: { url: '/photos/f0_diwan_office.webp?v=24', caption: 'مكتب مدير الدائرة والجناح الإداري' },
+      f0_security: { url: '/photos/f0_security.webp?v=24', caption: 'جناح الحرس والخدمات في البهو' }
+    };
+
+    // Photorealistic Ground Floor WebP Texture Cache (10 ultra-lightweight textures, ~155 KB total)
+    const realF0TexCache = {};
+    function getRealF0Texture(path, repX = 1, repY = 1) {
+      const key = `${path}_${repX}_${repY}`;
+      if (realF0TexCache[key]) return realF0TexCache[key];
+      const loader = new THREE.TextureLoader();
+      const tex = loader.load(path);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = repY > 1 ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+      tex.repeat.set(repX, repY);
+      tex.anisotropy = 8;
+      realF0TexCache[key] = tex;
+      return tex;
+    }
+
+    const F0_FOYER_CHARCOAL_ROOMS = new Set([
+      'f0_exhibition', 'f0_auditorium_1', 'f0_auditorium_2', 'f0_grand_auditorium', 'f0_security'
+    ]);
+
+    // Build realistic multi-face material array (Photorealistic Ground Floor real interior walls + Aleppo stone upper floors)
     function createPhotorealRoomMaterials(room, mode) {
       if (mode === 'color' || room.isGarden || room.isFoyer) {
+        if (room.isFoyer && room.floor === 0 && mode !== 'color') {
+          const terrTex = getRealF0Texture('/textures/f0_terrazzo.webp?v=24', 3, 5);
+          return new THREE.MeshPhongMaterial({
+            map: terrTex,
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.78,
+            shininess: 70
+          });
+        }
         return new THREE.MeshPhongMaterial({
           color: room.color,
           transparent: true,
           opacity: room.isFoyer ? 0.55 : 0.9,
           shininess: 65
         });
+      }
+
+      // Ground Floor: Use real photographed interior corridor walls (warm cream + marble wainscoting / charcoal foyer)
+      if (room.floor === 0) {
+        const wallPath = F0_FOYER_CHARCOAL_ROOMS.has(room.id)
+          ? '/textures/f0_foyer_wall.webp?v=24'
+          : '/textures/f0_wall_wainscot.webp?v=24';
+        const texX = getRealF0Texture(wallPath, Math.max(1, Math.round(room.w / 3.8)), 1);
+        const texZ = getRealF0Texture(wallPath, Math.max(1, Math.round(room.d / 3.8)), 1);
+        const sideMatX = new THREE.MeshPhongMaterial({ map: texX, shininess: 32, transparent: true, opacity: 0.99 });
+        const sideMatZ = new THREE.MeshPhongMaterial({ map: texZ, shininess: 32, transparent: true, opacity: 0.99 });
+        // Architectural light plaster ceiling cap instead of harsh solid neon color
+        const topMat = new THREE.MeshPhongMaterial({ color: 0xebe4d6, shininess: 22, transparent: true, opacity: 0.96 });
+        const bottomMat = new THREE.MeshPhongMaterial({ color: 0x5c534a, shininess: 20 });
+        if (room.isOctagon) {
+          const octSide = new THREE.MeshPhongMaterial({ map: getRealF0Texture(wallPath, 5, 1), shininess: 35, transparent: true, opacity: 0.99 });
+          return [octSide, topMat, bottomMat];
+        }
+        return [sideMatZ, sideMatZ, topMat, bottomMat, sideMatX, sideMatX];
       }
 
       const uri = mode === 'realPhoto' ? PHOTO_TEX_REAL_WALL_URI : PHOTO_TEX_FACADE_URI;
@@ -2935,7 +3061,6 @@
       }
       return [sideMatZ, sideMatZ, topMat, bottomMat, sideMatX, sideMatX];
     }
-
     // Create Procedural Aleppo Limestone + Glass Window Facade Texture
     function createAleppoStoneWallTexture(accentHex) {
       const canvas = document.createElement('canvas');
@@ -3903,32 +4028,95 @@
         }
 
         // 3. Corridor Ring around Central Courtyard + Western Foyer
-        const corrMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+        // Ground Floor uses REAL photographed glossy broken-marble Terrazzo tiles (49343.jpg)
+        const corrMatBase = new THREE.MeshLambertMaterial({ color: 0x334155 });
+        const makeCorrMat = (repX, repY) => {
+          if (f === 0) {
+            return new THREE.MeshPhongMaterial({
+              map: getRealF0Texture('/textures/f0_terrazzo.webp?v=24', repX, repY),
+              color: 0xffffff,
+              shininess: 72,
+              specular: 0x444444
+            });
+          }
+          return corrMatBase;
+        };
         // North Corridor (قسم التحليلية / الصيدلية / العقاقير)
-        const cNorth = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 2.8), corrMat);
+        const cNorth = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 2.8), makeCorrMat(13, 1.6));
         cNorth.position.set(4.5, 0.07, -8.8);
         fg.add(cNorth);
         // South Corridor (قسم الصيدلانيات / الحيوية / الفارماكولوجي)
-        const cSouth = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 2.8), corrMat);
+        const cSouth = new THREE.Mesh(new THREE.BoxGeometry(26, 0.14, 2.8), makeCorrMat(13, 1.6));
         cSouth.position.set(4.5, 0.07, 12.2);
         fg.add(cSouth);
         // West Foyer & Gallery (بهو الأرضي / بهو الطابق 1)
-        const cWest = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.14, 26), corrMat);
+        const cWest = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.14, 26), makeCorrMat(2.8, 13));
         cWest.position.set(-11.5, 0.07, 3.0);
         fg.add(cWest);
         // East Administrative Corridor
-        const cEast = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 26), corrMat);
+        const cEast = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 26), makeCorrMat(1.6, 13));
         cEast.position.set(17.8, 0.07, 1.5);
         fg.add(cEast);
 
+        // Ground Floor Foyer Authentic Architectural Details (Real Faculty Emblem Stand + Entrance Banner + Marble Column Plinths)
+        if (f === 0) {
+          // Real Entrance Facade Banner at Main Portico (49330.jpg)
+          const entPanelMat = new THREE.MeshPhongMaterial({
+            map: getRealF0Texture('/textures/f0_door_entrance.webp?v=24', 1, 1),
+            shininess: 35
+          });
+          const entPanel = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.2, 0.16), entPanelMat);
+          entPanel.position.set(-11.5, 1.85, 17.55);
+          fg.add(entPanel);
+
+          // Real Faculty of Pharmacy Emblem Stand in the West Foyer (49309.jpg / 49316.jpg)
+          const embFrameMat = new THREE.MeshPhongMaterial({ color: 0x5c3d24, shininess: 40 });
+          const embFaceMat = new THREE.MeshPhongMaterial({
+            map: getRealF0Texture('/textures/f0_foyer_emblem.webp?v=24', 1, 1),
+            shininess: 45
+          });
+          const embGroup = new THREE.Group();
+          const embBack = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.15, 1.55), embFrameMat);
+          const embArt = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 1.95), embFaceMat);
+          embArt.position.x = 0.1;
+          embArt.rotation.y = Math.PI / 2;
+          embGroup.add(embBack, embArt);
+          embGroup.position.set(-13.85, 1.45, 2.2);
+          fg.add(embGroup);
+
+          // Signature Ground Foyer Columns with Veined Brown Marble Plinths (49327.jpg)
+          const fColPlinthMat = new THREE.MeshPhongMaterial({
+            map: getRealF0Texture('/textures/f0_marble_stair.webp?v=24', 1, 1),
+            shininess: 65
+          });
+          const fColShaftMat = new THREE.MeshPhongMaterial({ color: 0xf4f0e8, shininess: 22 });
+          [[-9.5, -2.5], [-9.5, 5.5], [-13.4, -2.5], [-13.4, 5.5]].forEach(([cx, cz]) => {
+            const pBase = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.95, 0.56), fColPlinthMat);
+            pBase.position.set(cx, 0.52, cz);
+            const pShaft = new THREE.Mesh(new THREE.BoxGeometry(0.46, 2.45, 0.46), fColShaftMat);
+            pShaft.position.set(cx, 2.18, cz);
+            fg.add(pBase, pShaft);
+          });
+        }
+
         // 4. Exact Blueprint 3D Staircases:
-        //    - West Main: Imperial T-Split Grand Staircase (شاحط وسطي عريض شرقاً + بسطة + شاحطان متناظران شمالاً وجنوباً)
-        //    - NE & SE Corners: L-Shaped 90° Staircase with Quarter-Circle Curved Wall (درج زاوية L بجدار ربع دائري منحني)
-        const stepStoneMat = new THREE.MeshPhongMaterial({ color: 0xe6dfd3, shininess: 35 });
-        const stepTreadMat = new THREE.MeshPhongMaterial({ color: 0x334155, shininess: 55 });
-        const stepEdgeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
-        const railMat = new THREE.MeshPhongMaterial({ color: 0xcbd5e1, shininess: 100 });
-        const curvedWallMat = new THREE.MeshPhongMaterial({ color: 0xd9d2c5, shininess: 28, side: THREE.DoubleSide });
+        //    - Ground Floor uses REAL photographed veined brown/tan marble steps (49302.jpg / 49320.jpg) & dark iron railings
+        const f0MarbleTex = f === 0 ? getRealF0Texture('/textures/f0_marble_stair.webp?v=24', 2, 2) : null;
+        const stepStoneMat = f === 0
+          ? new THREE.MeshPhongMaterial({ map: f0MarbleTex, color: 0xf5efe6, shininess: 55 })
+          : new THREE.MeshPhongMaterial({ color: 0xe6dfd3, shininess: 35 });
+        const stepTreadMat = f === 0
+          ? new THREE.MeshPhongMaterial({ map: f0MarbleTex, color: 0xd8c8b6, shininess: 75 })
+          : new THREE.MeshPhongMaterial({ color: 0x334155, shininess: 55 });
+        const stepEdgeMat = f === 0
+          ? new THREE.MeshPhongMaterial({ color: 0x4b3b30, shininess: 60 })
+          : new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+        const railMat = f === 0
+          ? new THREE.MeshPhongMaterial({ color: 0x2a211c, shininess: 85 })
+          : new THREE.MeshPhongMaterial({ color: 0xcbd5e1, shininess: 100 });
+        const curvedWallMat = f === 0
+          ? new THREE.MeshPhongMaterial({ map: getRealF0Texture('/textures/f0_wall_wainscot.webp?v=24', 2, 1), shininess: 28, side: THREE.DoubleSide })
+          : new THREE.MeshPhongMaterial({ color: 0xd9d2c5, shininess: 28, side: THREE.DoubleSide });
 
         function addStraightFlight(parent, startX, startZ, endX, endZ, yStart, yEnd, width, stepsCount = 10) {
           const dx = endX - startX;
@@ -4130,13 +4318,41 @@
             plinth.position.set(0, -room.h / 2 + 0.11, 0);
             rMesh.add(trimMesh, innerRoof, plinth);
 
-            // Real Glass Entrance Door facing the room's corridor
-            const doorW = Math.min(1.25, Math.min(room.w, room.d) * 0.45);
-            const doorH = Math.min(1.95, room.h * 0.62);
+            // Real Photographed 3D Doors on Ground Floor (Lab double doors, Wood Auditorium doors, Grey Office doors, East Entrance)
+            const isF0Real = (f === 0);
+            const isF0Aud = isF0Real && (room.id === 'f0_exhibition' || room.id === 'f0_auditorium_1' || room.id === 'f0_auditorium_2');
+            const isF0Lab = isF0Real && (room.category === 'lab' || room.category === 'research');
+            const isF0East = isF0Real && room.id === 'f0_east_entrance';
+
+            const doorW = isF0East
+              ? Math.min(2.1, Math.min(room.w, room.d) * 0.62)
+              : (isF0Lab || isF0Aud)
+                ? Math.min(1.75, Math.min(room.w, room.d) * 0.52)
+                : Math.min(1.22, Math.min(room.w, room.d) * 0.44);
+            const doorH = isF0Real ? Math.min(2.12, room.h * 0.68) : Math.min(1.95, room.h * 0.62);
             const doorGroup = new THREE.Group();
-            const dFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.18, doorH + 0.12, 0.14), doorFrameMat);
-            const dGlass = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.18), doorGlassMat);
-            doorGroup.add(dFrame, dGlass);
+
+            if (isF0Real) {
+              const doorTexPath = isF0East
+                ? '/textures/f0_door_east_entrance.webp?v=24'
+                : isF0Aud
+                  ? '/textures/f0_door_auditorium.webp?v=24'
+                  : isF0Lab
+                    ? '/textures/f0_door_lab.webp?v=24'
+                    : '/textures/f0_door_office.webp?v=24';
+              const realDoorMat = new THREE.MeshPhongMaterial({
+                map: getRealF0Texture(doorTexPath, 1, 1),
+                shininess: 48
+              });
+              const realFrameMat = new THREE.MeshPhongMaterial({ color: isF0Aud ? 0x6b4f35 : 0x7c7874, shininess: 35 });
+              const dFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.16, doorH + 0.1, 0.14), realFrameMat);
+              const dLeaf = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.18), realDoorMat);
+              doorGroup.add(dFrame, dLeaf);
+            } else {
+              const dFrame = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.18, doorH + 0.12, 0.14), doorFrameMat);
+              const dGlass = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.18), doorGlassMat);
+              doorGroup.add(dFrame, dGlass);
+            }
 
             const doorY = -room.h / 2 + doorH / 2 + 0.14;
             if (room.z < -15) {
@@ -6273,5 +6489,17 @@
       });
     }
   </script>
+
+  <!-- Fullscreen Real Room Photo Lightbox -->
+  <div id="room-photo-lightbox" onclick="closeRoomPhotoLightbox()" class="fixed inset-0 z-[9999] hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full rounded-2xl overflow-hidden border border-white/20 bg-slate-900 shadow-2xl">
+      <button type="button" onclick="closeRoomPhotoLightbox()" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-slate-950/80 hover:bg-emerald-500 text-white hover:text-slate-950 font-black text-lg flex items-center justify-center border border-white/20 transition">✕</button>
+      <img id="lightbox-photo-img" src="" alt="" class="w-full max-h-[80vh] object-contain bg-black" />
+      <div class="px-4 py-3 bg-slate-900/95 border-t border-white/10 flex items-center justify-between gap-2">
+        <span id="lightbox-photo-caption" class="text-sm font-extrabold text-white"></span>
+        <span class="text-[11px] font-bold text-emerald-400">كلية الصيدلة • جامعة حلب</span>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -1,11 +1,21 @@
-const CACHE_NAME = 'kelzi-pharmacy-3d-v23';
+const CACHE_NAME = 'kelzi-pharmacy-3d-v24';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json?v=23',
-  '/favicon.ico?v=23',
-  '/icon-192.png?v=23',
-  '/icon-512.png?v=23'
+  '/manifest.json?v=24',
+  '/favicon.ico?v=24',
+  '/icon-192.png?v=24',
+  '/icon-512.png?v=24',
+  '/textures/f0_terrazzo.webp?v=24',
+  '/textures/f0_marble_stair.webp?v=24',
+  '/textures/f0_wall_wainscot.webp?v=24',
+  '/textures/f0_foyer_wall.webp?v=24',
+  '/textures/f0_door_lab.webp?v=24',
+  '/textures/f0_door_auditorium.webp?v=24',
+  '/textures/f0_door_office.webp?v=24',
+  '/textures/f0_door_entrance.webp?v=24',
+  '/textures/f0_door_east_entrance.webp?v=24',
+  '/textures/f0_foyer_emblem.webp?v=24'
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,7 +50,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with background refresh for static assets and CDN dependencies
+  // Cache-first with background refresh for static assets, WebP textures, and room photos
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
