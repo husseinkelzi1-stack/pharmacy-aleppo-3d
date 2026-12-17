@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=33" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=33" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=33" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=33" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=33" />
+  <link rel="manifest" href="/manifest.json?v=34" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=34" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=34" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=34" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=34" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=33" />
+  <meta property="og:image" content="/icon-512.png?v=34" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -391,7 +391,7 @@
         font-size: 11px !important;
       }
       #active-floor-badge {
-        max-width: 54vw !important;
+        max-width: calc(100vw - 152px) !important;
         font-size: 10.5px !important;
       }
     }
@@ -410,7 +410,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=33" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=34" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -682,7 +682,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=33" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=34" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -5962,64 +5962,62 @@
         updateLabelVisibility();
       }
 
-      // Smooth Zoom-Based Architectural Crossfade (Exterior Stone Shell <-> 3-Floor Cutaway Interior)
+      // Mutually-Exclusive Smooth 2-Phase Dissolve (Exterior Stone Shell <-> 3-Floor Cutaway Interior)
+      // Guarantees Exterior and Interior are NEVER simultaneously visible on the same frame (zero overlap!)
       if (exteriorBuildingGroup) {
         let targetExtBlend = 0.0;
         if (appState.activeFloor === 'all' && walkProgress < 0) {
           const rawT = (camSpherical.radius - EXTERIOR_FADE_START) / (EXTERIOR_FADE_END - EXTERIOR_FADE_START);
           const clampedT = Math.max(0.0, Math.min(1.0, rawT));
-          // Cubic smoothstep for organic cinema-grade dissolve
           targetExtBlend = clampedT * clampedT * (3.0 - 2.0 * clampedT);
         }
-        exteriorBlend += (targetExtBlend - exteriorBlend) * 0.15;
+        exteriorBlend += (targetExtBlend - exteriorBlend) * 0.16;
         if (Math.abs(targetExtBlend - exteriorBlend) < 0.004) exteriorBlend = targetExtBlend;
 
-        const extVisible = exteriorBlend > 0.015;
-        const intVisible = exteriorBlend < 0.985;
+        const showExteriorPhase = exteriorBlend >= 0.5;
         const prevExtVisible = exteriorBuildingGroup.visible;
 
-        exteriorBuildingGroup.visible = extVisible;
-        if (extVisible) {
-          applyExteriorBlendOpacity(exteriorBlend);
-          // Subtle architectural lift as shell dissolves
-          exteriorBuildingGroup.position.y = (1.0 - exteriorBlend) * 1.4;
-        }
-
-        // Show interior floors underneath during the dissolve for seamless transition
-        let interiorJustRevealed = false;
-        floorGroups.forEach((fg, idx) => {
-          if (!fg) return;
-          const wantVis = intVisible && (appState.activeFloor === 'all' || appState.activeFloor === idx);
-          if (wantVis && !fg.visible) interiorJustRevealed = true;
-          fg.visible = wantVis;
-        });
-
-        if (routeGroup) routeGroup.visible = intVisible;
-        if (selectionBeaconGroup) selectionBeaconGroup.visible = intVisible;
-
-        // Smoothly fade interior 3D labels in/out with the crossfade
-        if (intVisible && labelSprites && labelSprites.length > 0 && exteriorBlend > 0.01) {
-          const lblAlpha = Math.max(0.0, Math.min(1.0, 1.0 - exteriorBlend * 1.15));
-          for (let i = 0; i < labelSprites.length; i++) {
-            const sp = labelSprites[i];
-            if (sp.visible && sp.material) sp.material.opacity = lblAlpha;
+        if (showExteriorPhase) {
+          // Phase 2: Interior 100% hidden, Exterior dissolves smoothly 0 -> 1
+          const extAlpha = Math.max(0.05, Math.min(1.0, (exteriorBlend - 0.5) * 2.0));
+          exteriorBuildingGroup.visible = true;
+          applyExteriorBlendOpacity(extAlpha);
+          exteriorBuildingGroup.position.y = (1.0 - extAlpha) * 0.85;
+          floorGroups.forEach(fg => { if (fg) fg.visible = false; });
+          if (routeGroup) routeGroup.visible = false;
+          if (selectionBeaconGroup) selectionBeaconGroup.visible = false;
+        } else {
+          // Phase 1: Exterior 100% hidden, Interior + Labels smoothly appear
+          const intAlpha = Math.max(0.0, Math.min(1.0, 1.0 - exteriorBlend * 2.0));
+          exteriorBuildingGroup.visible = false;
+          exteriorBuildingGroup.position.y = 0;
+          floorGroups.forEach((fg, idx) => {
+            if (!fg) return;
+            fg.visible = (appState.activeFloor === 'all' || appState.activeFloor === idx);
+          });
+          if (routeGroup) routeGroup.visible = true;
+          if (selectionBeaconGroup) selectionBeaconGroup.visible = true;
+          if (labelSprites && labelSprites.length > 0 && exteriorBlend > 0.01) {
+            for (let i = 0; i < labelSprites.length; i++) {
+              const sp = labelSprites[i];
+              if (sp.visible && sp.material) sp.material.opacity = intAlpha;
+            }
           }
         }
 
-        const nowMostlyExterior = exteriorBlend >= 0.55;
-        if (nowMostlyExterior !== isExteriorModeActive || interiorJustRevealed || (extVisible !== prevExtVisible)) {
-          isExteriorModeActive = nowMostlyExterior;
+        if (showExteriorPhase !== isExteriorModeActive || (exteriorBuildingGroup.visible !== prevExtVisible)) {
+          isExteriorModeActive = showExteriorPhase;
           const badge = document.getElementById('active-floor-badge');
           const extLbl = document.getElementById('exterior-view-label');
           if (isExteriorModeActive) {
-            if (badge) badge.textContent = 'المجسم الحجري الكامل للكلية (قرّب للداخل)';
+            if (badge) badge.textContent = 'المجسم الحجري (قرّب للداخل)';
             if (extLbl) extLbl.textContent = 'دخول للطوابق الداخلية';
           } else {
             if (badge) badge.textContent = appState.activeFloor === 'all' ? 'عرض المبنى الكامل (3 طوابق)' : getFloorLabel(appState.activeFloor);
             if (extLbl) extLbl.textContent = 'المجسم الحجري الكامل';
             updateLabelVisibility();
           }
-          if (renderer && renderer.shadowMap && (exteriorBlend === 0 || exteriorBlend === 1)) {
+          if (renderer && renderer.shadowMap) {
             renderer.shadowMap.needsUpdate = true;
           }
         }
@@ -6955,8 +6953,10 @@
       stopWalkthroughAnimation();
       appState.autoRotate = false;
       updateAutoRotateButtonUI();
-      if (typeof selectFloor === 'function') {
-        selectFloor('all');
+      if (typeof setFloorView === 'function') {
+        setFloorView('all');
+      } else {
+        appState.activeFloor = 'all';
       }
       const isNarrow = window.innerWidth < 768;
       camTargetSpherical.targetX = 0;
@@ -6964,7 +6964,21 @@
       camTargetSpherical.targetZ = 0;
       camTargetSpherical.theta = 0.34;
       camTargetSpherical.phi = 0.92;
-      camTargetSpherical.radius = isNarrow ? 94 : 78;
+      camTargetSpherical.radius = isNarrow ? 94 : 80;
+      // Cleanly sync to full exterior stone shell with interior floors hidden (zero overlap)
+      exteriorBlend = 1.0;
+      lastExteriorAppliedBlend = -1;
+      isExteriorModeActive = true;
+      if (exteriorBuildingGroup) {
+        exteriorBuildingGroup.visible = true;
+        exteriorBuildingGroup.position.y = 0;
+        applyExteriorBlendOpacity(1.0);
+      }
+      floorGroups.forEach(fg => { if (fg) fg.visible = false; });
+      if (routeGroup) routeGroup.visible = false;
+      if (selectionBeaconGroup) selectionBeaconGroup.visible = false;
+      const badge = document.getElementById('active-floor-badge');
+      if (badge) badge.textContent = 'المجسم الحجري (قرّب للداخل)';
       if (renderer && renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
       showToast('تمت إعادة ضبط المنظور الافتراضي');
     }
@@ -7142,7 +7156,7 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=33" defer></script>
+  <script src="/f0-photos.js?v=34" defer></script>
 
   <!-- Offline / Online Connectivity Banner -->
   <div id="offline-status-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[9998] px-4 py-2 rounded-full border shadow-2xl text-white text-xs font-extrabold flex items-center gap-2 max-w-[92vw] text-center">
@@ -7194,7 +7208,7 @@
       <div class="settings-tile rounded-2xl p-3.5 bg-slate-800/60 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-xs font-extrabold">
           <span>دليل كلية الصيدلة 3D — جامعة حلب</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v33</span>
+          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v34</span>
         </div>
         <div class="settings-sub text-[11px] text-slate-400">تطوير وتصميم: حسين كلزي (Kelzi 3D Labs)</div>
         <div id="settings-network-status" class="text-[11px] font-bold text-sky-400 pt-0.5">متصل بالإنترنت • جاهز للعمل دون إنترنت</div>
