@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=35" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=35" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=35" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=35" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=35" />
+  <link rel="manifest" href="/manifest.json?v=36" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=36" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=36" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=36" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=36" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="/icon-512.png?v=35" />
+  <meta property="og:image" content="/icon-512.png?v=36" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +410,7 @@
     <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=35" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+        <img src="/icon-192.png?v=36" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
@@ -448,54 +448,6 @@
 
   <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pb-16 pt-2 space-y-6">
-
-    <!-- Quick Hero Stats Banner -->
-    <section class="liquid-glass rounded-2xl p-4 sm:p-5">
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-300 font-black text-sm">1992</div>
-          <div>
-            <div class="text-[11px] text-slate-400">تأسيس الكلية</div>
-            <div class="text-xs sm:text-sm font-bold text-white">افتتاح المبنى: أيار 2025</div>
-          </div>
-        </div>
-        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="switchMainTab('depts')">
-          <div class="w-9 h-9 rounded-lg bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-300 font-black text-base">6</div>
-          <div>
-            <div class="text-[11px] text-slate-400">الأقسام الأكاديمية</div>
-            <div class="text-xs sm:text-sm font-bold text-white">+ 7 برامج ماجستير</div>
-          </div>
-        </div>
-        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('lab')">
-          <div id="hero-count-labs" class="w-9 h-9 rounded-lg bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-300 font-black text-base">26</div>
-          <div>
-            <div class="text-[11px] text-slate-400">المخابر العلمية والبحثية</div>
-            <div id="hero-sub-labs" class="text-xs sm:text-sm font-bold text-orange-200">17 تدريسية + 9 أبحاث</div>
-          </div>
-        </div>
-        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('auditorium')">
-          <div id="hero-count-aud" class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-300 font-black text-base">6</div>
-          <div>
-            <div class="text-[11px] text-slate-400">المسرح والمدرجات</div>
-            <div class="text-xs sm:text-sm font-bold text-red-200">المسرح الكبير + 4 مدرجات</div>
-          </div>
-        </div>
-        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('classroom')">
-          <div id="hero-count-class" class="w-9 h-9 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-300 font-black text-base">7</div>
-          <div>
-            <div class="text-[11px] text-slate-400">القاعات والتدريب</div>
-            <div class="text-xs sm:text-sm font-bold text-blue-200">قاعات 1، 5، 6 + صيدلية افتراضية + مكتبة</div>
-          </div>
-        </div>
-        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('admin')">
-          <div id="hero-count-total" class="w-9 h-9 rounded-lg bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 font-black text-base">80</div>
-          <div>
-            <div class="text-[11px] text-slate-400">إجمالي المرافق الموثقة</div>
-            <div class="text-xs sm:text-sm font-bold text-purple-200">مطابقة للمخطط الهندسي</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ========================================== -->
     <!-- TAB 1: INTERACTIVE 3D MAP & WAYFINDER      -->
@@ -682,7 +634,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=35" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=36" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -1048,6 +1000,54 @@
     <!-- TAB 4: ARCHITECTURAL BLUEPRINTS & ABOUT    -->
     <!-- ========================================== -->
     <section id="section-schematics" class="hidden space-y-6">
+      <!-- Quick Hero Stats Banner (About Faculty Tab Only) -->
+      <div class="liquid-glass rounded-2xl p-4 sm:p-5">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-300 font-black text-sm">1992</div>
+          <div>
+            <div class="text-[11px] text-slate-400">تأسيس الكلية</div>
+            <div class="text-xs sm:text-sm font-bold text-white">افتتاح المبنى: أيار 2025</div>
+          </div>
+        </div>
+        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="switchMainTab('depts')">
+          <div class="w-9 h-9 rounded-lg bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-teal-300 font-black text-base">6</div>
+          <div>
+            <div class="text-[11px] text-slate-400">الأقسام الأكاديمية</div>
+            <div class="text-xs sm:text-sm font-bold text-white">+ 7 برامج ماجستير</div>
+          </div>
+        </div>
+        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('lab')">
+          <div id="hero-count-labs" class="w-9 h-9 rounded-lg bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-300 font-black text-base">26</div>
+          <div>
+            <div class="text-[11px] text-slate-400">المخابر العلمية والبحثية</div>
+            <div id="hero-sub-labs" class="text-xs sm:text-sm font-bold text-orange-200">17 تدريسية + 9 أبحاث</div>
+          </div>
+        </div>
+        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('auditorium')">
+          <div id="hero-count-aud" class="w-9 h-9 rounded-lg bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-300 font-black text-base">6</div>
+          <div>
+            <div class="text-[11px] text-slate-400">المسرح والمدرجات</div>
+            <div class="text-xs sm:text-sm font-bold text-red-200">المسرح الكبير + 4 مدرجات</div>
+          </div>
+        </div>
+        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('classroom')">
+          <div id="hero-count-class" class="w-9 h-9 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-300 font-black text-base">7</div>
+          <div>
+            <div class="text-[11px] text-slate-400">القاعات والتدريب</div>
+            <div class="text-xs sm:text-sm font-bold text-blue-200">قاعات 1، 5، 6 + صيدلية افتراضية + مكتبة</div>
+          </div>
+        </div>
+        <div class="liquid-glass-subtle rounded-xl p-3 flex items-center gap-3 cursor-pointer" onclick="filterByCategory('admin')">
+          <div id="hero-count-total" class="w-9 h-9 rounded-lg bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 font-black text-base">80</div>
+          <div>
+            <div class="text-[11px] text-slate-400">إجمالي المرافق الموثقة</div>
+            <div class="text-xs sm:text-sm font-bold text-purple-200">مطابقة للمخطط الهندسي</div>
+          </div>
+        </div>
+      </div>
+      </div>
+
       <!-- 3D Floors & Official Architectural Blueprints Overview -->
       <div class="liquid-glass rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -7180,7 +7180,7 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=35" defer></script>
+  <script src="/f0-photos.js?v=36" defer></script>
 
   <!-- Offline / Online Connectivity Banner -->
   <div id="offline-status-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[9998] px-4 py-2 rounded-full border shadow-2xl text-white text-xs font-extrabold flex items-center gap-2 max-w-[92vw] text-center">
@@ -7232,7 +7232,7 @@
       <div class="settings-tile rounded-2xl p-3.5 bg-slate-800/60 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-xs font-extrabold">
           <span>دليل كلية الصيدلة 3D — جامعة حلب</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v35</span>
+          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v36</span>
         </div>
         <div class="settings-sub text-[11px] text-slate-400">تطوير وتصميم: حسين كلزي (Kelzi 3D Labs)</div>
         <div id="settings-network-status" class="text-[11px] font-bold text-sky-400 pt-0.5">متصل بالإنترنت • جاهز للعمل دون إنترنت</div>
