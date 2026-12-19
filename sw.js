@@ -1,12 +1,12 @@
-const CACHE_NAME = 'kelzi-pharmacy-3d-v50';
+const CACHE_NAME = 'kelzi-pharmacy-3d-v51';
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/f0-photos.js?v=50',
-  '/manifest.json?v=50',
-  '/favicon.ico?v=50',
-  '/icon-192.png?v=50',
-  '/icon-512.png?v=50'
+  '/f0-photos.js?v=51',
+  '/manifest.json?v=51',
+  '/favicon.ico?v=51',
+  '/icon-192.png?v=51',
+  '/icon-512.png?v=51'
 ];
 const OPTIONAL_CDN_ASSETS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'

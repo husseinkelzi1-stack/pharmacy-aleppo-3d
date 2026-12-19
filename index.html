@@ -11,16 +11,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="صيدلة حلب 3D" />
-  <link rel="manifest" href="/manifest.json?v=50" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=50" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=50" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=50" />
-  <link rel="apple-touch-icon" href="/icon-192.png?v=50" />
+  <link rel="manifest" href="/manifest.json?v=51" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=51" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=51" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=51" />
+  <link rel="apple-touch-icon" href="/icon-192.png?v=51" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_SY" />
   <meta property="og:title" content="دليل ومخطط كلية الصيدلة ثلاثي الأبعاد | جامعة حلب" />
   <meta property="og:description" content="استكشف مبنى كلية الصيدلة الجديد في جامعة حلب بتقنية ثلاثية الأبعاد 3D مع محاكاة المشي، البحث الذكي، ودليل المعاملات والجدول الأسبوعي." />
-  <meta property="og:image" content="https://pharmacy-aleppo-3d.husseinkelzi1.workers.dev/icon-512.png?v=50" />
+  <meta property="og:image" content="https://pharmacy-aleppo-3d.husseinkelzi1.workers.dev/icon-512.png?v=51" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,8 +54,11 @@
       --glass-day-subtle: rgba(250, 248, 243, 0.94);
       --border-day: rgba(120, 113, 108, 0.18);
     }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     html, body {
-      overflow-x: clip;
+      overflow-x: hidden;
       max-width: 100%;
       -webkit-tap-highlight-color: transparent;
     }
@@ -240,7 +243,7 @@
     #canvas3d-container {
       position: relative;
       width: 100%;
-      height: clamp(500px, 66vh, 660px);
+      height: clamp(420px, 62dvh, 720px);
       border-radius: 1.25rem;
       overflow: hidden;
       background: radial-gradient(circle at 50% 30%, #101b30 0%, #060a14 100%);
@@ -255,21 +258,204 @@
       border: 1px solid rgba(120, 113, 108, 0.22);
       box-shadow: inset 0 0 36px rgba(14, 165, 233, 0.12);
     }
-    @media (min-width: 640px) and (max-width: 1024px) and (orientation: portrait) {
-      #canvas3d-container { height: clamp(450px, 55dvh, 580px); }
+
+    /* Unified 3D Canvas Top HUD Overlay (Zero Overlap Across 320px–2560px) */
+    #canvas-top-hud {
+      position: absolute;
+      top: 10px;
+      inset-inline: 10px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: calc(100% - 20px);
     }
-    @media (min-width: 768px) and (max-width: 1279px) and (orientation: landscape) {
-      #canvas3d-container { height: clamp(420px, 64dvh, 560px); }
+    #canvas-top-hud > * {
+      pointer-events: none;
     }
-    @media (max-width: 639px) and (orientation: portrait) {
-      #canvas3d-container { height: clamp(360px, 52dvh, 470px); border-radius: 1rem; }
+    #canvas-floor-dock {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+      padding: 4px;
+      border-radius: 999px;
+    }
+    #canvas-floor-dock::-webkit-scrollbar {
+      display: none;
+    }
+    #canvas-floor-dock > button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border-radius: 999px;
+    }
+    #canvas-actions-row {
+      pointer-events: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      max-width: 100%;
+    }
+    #canvas-actions-row > button {
+      pointer-events: auto;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Bottom-Left Vertical Utility Icon Dock (Home + Settings) */
+    #canvas-utility-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 12px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: auto;
+      transition: bottom 0.25s var(--ease-ios), left 0.25s var(--ease-ios);
+    }
+    #canvas3d-container.has-walkthrough-hud #canvas-utility-dock {
+      bottom: 186px;
+    }
+    #canvas3d-container.has-photo-tour #canvas-utility-dock {
+      bottom: 274px;
+    }
+
+    /* Centered Walkthrough HUD (Never Collides with Bottom-Left Utility Icons) */
+    #walkthrough-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 420px;
+      z-index: 25;
+      pointer-events: auto;
+    }
+
+    /* Compact Mobile Breakpoint (320px–640px) */
+    @media (max-width: 640px) {
+      header.sticky {
+        padding-top: 0.375rem !important;
+        padding-bottom: 0.375rem !important;
+      }
+      header .header-shell {
+        padding: 0.5rem 0.625rem !important;
+        gap: 0.5rem !important;
+        border-radius: 1rem !important;
+      }
+      header .header-brand-row {
+        width: 100%;
+        justify-content: space-between;
+      }
+      header .header-brand-logo {
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+        border-radius: 0.65rem !important;
+      }
+      header .header-brand-title {
+        font-size: 0.92rem !important;
+        line-height: 1.2 !important;
+      }
+      header .header-brand-subbadge {
+        display: none !important;
+      }
+      #btn-header-settings {
+        width: auto !important;
+        min-height: 36px !important;
+        min-width: 36px !important;
+        padding: 0.375rem 0.65rem !important;
+        border-radius: 999px !important;
+        font-size: 0.72rem !important;
+      }
+      #canvas3d-container {
+        height: clamp(420px, 62dvh, 720px);
+        border-radius: 1rem;
+      }
+      #canvas-top-hud {
+        top: 8px;
+        inset-inline: 8px;
+        max-width: calc(100% - 16px);
+        gap: 6px;
+      }
+      #canvas-floor-dock > button {
+        font-size: 11.5px !important;
+        padding: 6px 10px !important;
+      }
+      #canvas-actions-row > button {
+        font-size: 12px !important;
+        padding: 6px 10px !important;
+        border-radius: 999px !important;
+        white-space: nowrap !important;
+      }
+      #canvas-utility-dock {
+        bottom: 44px;
+        left: 10px;
+        gap: 6px;
+      }
+      #canvas3d-container.has-walkthrough-hud #canvas-utility-dock {
+        bottom: 196px;
+      }
+      #canvas3d-container.has-photo-tour #canvas-utility-dock {
+        bottom: 268px;
+      }
+      #canvas-watermark-bar {
+        bottom: 8px !important;
+      }
       #controls-hub-menu { width: min(17rem, calc(100vw - 2.5rem)) !important; max-height: calc(100% - 4.5rem) !important; }
     }
+
+    /* Ultra-narrow phones (320px–374px) */
+    @media (max-width: 374px) {
+      #canvas-actions-row > button {
+        font-size: 11px !important;
+        padding: 5px 9px !important;
+      }
+      #canvas-floor-dock > button {
+        font-size: 11px !important;
+        padding: 5px 8px !important;
+      }
+    }
+
+    /* Tablet & Desktop Clean Horizontal Spacing */
+    @media (min-width: 768px) {
+      #canvas-top-hud {
+        top: 12px;
+        inset-inline: 12px;
+        max-width: calc(100% - 24px);
+        gap: 8px;
+      }
+      #canvas-actions-row {
+        gap: 8px;
+      }
+      #canvas-utility-dock {
+        bottom: 14px;
+        left: 14px;
+        gap: 8px;
+      }
+    }
+
+    /* Short Landscape Phones */
     @media (max-height: 540px) and (orientation: landscape) {
       header.sticky { position: relative !important; }
-      #canvas3d-container { height: clamp(270px, 76dvh, 390px); border-radius: 1rem; }
+      #canvas3d-container { height: clamp(300px, 76dvh, 420px); border-radius: 1rem; }
+      #canvas-utility-dock { bottom: 12px; left: 10px; }
+      #canvas3d-container.has-walkthrough-hud #canvas-utility-dock { bottom: 150px; }
       #controls-hub-menu { width: min(18rem, calc(100vw - 3rem)) !important; max-height: 220px !important; }
     }
+
+    /* Fullscreen Mode with Safe-Area Insets for Android/iOS Notches & Bars */
     #canvas3d-container.canvas-fullscreen-mode {
       position: fixed !important;
       inset: 0 !important;
@@ -280,6 +466,31 @@
       z-index: 9999 !important;
       border: none !important;
       margin: 0 !important;
+    }
+    #canvas3d-container.canvas-fullscreen-mode #canvas-top-hud {
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      inset-inline-start: calc(10px + env(safe-area-inset-right, 0px));
+      inset-inline-end: calc(10px + env(safe-area-inset-left, 0px));
+      max-width: calc(100% - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    }
+    #canvas3d-container.canvas-fullscreen-mode #canvas-utility-dock {
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: calc(12px + env(safe-area-inset-left, 0px));
+    }
+    #canvas3d-container.canvas-fullscreen-mode.has-walkthrough-hud #canvas-utility-dock {
+      bottom: calc(188px + env(safe-area-inset-bottom, 0px));
+    }
+    #canvas3d-container.canvas-fullscreen-mode.has-photo-tour #canvas-utility-dock {
+      bottom: calc(276px + env(safe-area-inset-bottom, 0px));
+    }
+    #canvas3d-container.canvas-fullscreen-mode #walkthrough-hud {
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    #canvas3d-container.canvas-fullscreen-mode #photo-tour-overlay {
+      bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+    }
+    #canvas3d-container.canvas-fullscreen-mode #canvas-watermark-bar {
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     }
     body.fs-locked { overflow: hidden !important; }
     #smart-search-suggestions { box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.65); }
@@ -517,39 +728,47 @@
 <body class="day-mode antialiased selection:bg-emerald-500 selection:text-white">
 
   <!-- Top Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 px-2 sm:px-4 lg:px-6 py-2 sm:py-3">
-    <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
-        <img src="/icon-192.png?v=50" alt="كلية الصيدلة - جامعة حلب" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">كلية الصيدلة - جامعة حلب</h1>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">كلية الصيدلة • جامعة حلب</span>
+  <header class="sticky top-0 z-40 px-2 sm:px-4 lg:px-6 py-1.5 sm:py-3">
+    <div class="header-shell max-w-7xl mx-auto liquid-glass rounded-2xl px-2.5 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Identity + Mobile Inline Settings Pill -->
+      <div class="header-brand-row flex items-center justify-between gap-2.5 w-full lg:w-auto">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <img src="/icon-192.png?v=51" alt="كلية الصيدلة - جامعة حلب" class="header-brand-logo w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-cover shadow-lg border border-amber-400/50 shrink-0 bg-[#070c16]" />
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 class="header-brand-title text-sm sm:text-lg font-extrabold tracking-tight text-white truncate">كلية الصيدلة - جامعة حلب</h1>
+              <span class="header-brand-subbadge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">كلية الصيدلة • جامعة حلب</span>
+            </div>
+            <p class="text-xs text-slate-300 hidden sm:block">الدليل والمخطط التفاعلي ثلاثي الأبعاد للأقسام العلمية والمخابر التدريسية والبحثية والمدرجات</p>
           </div>
-          <p class="text-xs text-slate-300 hidden sm:block">الدليل والمخطط التفاعلي ثلاثي الأبعاد للأقسام العلمية والمخابر التدريسية والبحثية والمدرجات</p>
         </div>
+
+        <!-- Unified Settings Button (Inline Pill Beside Brand on Mobile/Tablet, Right-Aligned on Desktop via order) -->
+        <button id="btn-header-settings" onclick="openSettingsModal()" class="ios-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full sm:rounded-xl text-xs font-extrabold bg-slate-800/70 hover:bg-emerald-500/20 text-slate-200 border border-white/15 flex items-center justify-center gap-1.5 shadow-sm shrink-0 lg:hidden" title="الإعدادات (جودة العرض، الوضع الليلي، ومعلومات التطبيق)" aria-label="فتح الإعدادات">
+          <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span>الإعدادات</span>
+        </button>
       </div>
 
-      <!-- Main Section Switcher Tabs + Day/Night Mode Toggle -->
-      <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto">
+      <!-- Main Section Switcher Tabs + Desktop Settings Button -->
+      <div class="flex flex-row flex-wrap items-center gap-2 w-full lg:w-auto">
         <nav class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1 sm:gap-1.5 bg-slate-950/60 p-1 sm:p-1.5 rounded-xl border border-white/10 w-full sm:w-auto" aria-label="أقسام الموقع">
-          <button id="tab-btn-3d" onclick="switchMainTab('3d')" class="ios-btn px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-bold text-center leading-tight bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25">
+          <button id="tab-btn-3d" onclick="switchMainTab('3d')" class="ios-btn px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-bold text-center leading-tight bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/25">
             المخطط ثلاثي الأبعاد 3D
           </button>
-          <button id="tab-btn-depts" onclick="switchMainTab('depts')" class="ios-btn px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold text-center leading-tight text-slate-300 hover:text-white hover:bg-white/5">
+          <button id="tab-btn-depts" onclick="switchMainTab('depts')" class="ios-btn px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold text-center leading-tight text-slate-300 hover:text-white hover:bg-white/5">
             الأقسام العلمية (6)
           </button>
-          <button id="tab-btn-curriculum" onclick="switchMainTab('curriculum')" class="ios-btn px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold text-center leading-tight text-slate-300 hover:text-white hover:bg-white/5">
+          <button id="tab-btn-curriculum" onclick="switchMainTab('curriculum')" class="ios-btn px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold text-center leading-tight text-slate-300 hover:text-white hover:bg-white/5">
             الخطة الدراسية والمخابر
           </button>
-          <button id="tab-btn-schematics" onclick="switchMainTab('schematics')" class="ios-btn px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold text-center leading-tight text-slate-300 hover:text-white hover:bg-white/5">
+          <button id="tab-btn-schematics" onclick="switchMainTab('schematics')" class="ios-btn px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold text-center leading-tight text-slate-300 hover:text-white hover:bg-white/5">
             عن الكلية والمبنى الجديد
           </button>
         </nav>
 
-        <!-- Unified Settings Button (Quality, Theme, Speed & App Info) -->
-        <button id="btn-header-settings" onclick="openSettingsModal()" class="ios-btn touch-target-44 w-full sm:w-auto px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800/70 hover:bg-emerald-500/20 text-slate-200 border border-white/15 flex items-center justify-center gap-1.5 shadow-sm shrink-0" title="الإعدادات (جودة العرض، الوضع الليلي، ومعلومات التطبيق)" aria-label="فتح الإعدادات">
+        <!-- Desktop Settings Button -->
+        <button id="btn-header-settings-desktop" onclick="openSettingsModal()" class="hidden lg:flex ios-btn touch-target-44 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800/70 hover:bg-emerald-500/20 text-slate-200 border border-white/15 items-center justify-center gap-1.5 shadow-sm shrink-0" title="الإعدادات (جودة العرض، الوضع الليلي، ومعلومات التطبيق)" aria-label="فتح الإعدادات">
           <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
           <span>الإعدادات</span>
         </button>
@@ -766,7 +985,7 @@
             <div id="canvas3d-loader" role="status" aria-live="polite">
               <div class="relative w-20 h-20 flex items-center justify-center">
                 <div class="absolute inset-0 rounded-2xl border-[3px] border-emerald-500/20 border-t-emerald-500 border-r-amber-400 loader-ring-spin"></div>
-                <img src="/icon-192.png?v=50" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
+                <img src="/icon-192.png?v=51" alt="جاري التحميل" class="w-14 h-14 rounded-xl object-cover shadow-lg border border-amber-400/40" />
               </div>
               <div class="text-center space-y-1">
                 <div class="text-sm sm:text-base font-extrabold text-white">جاري التحميل...</div>
@@ -828,87 +1047,59 @@
               <button type="button" onclick="window.location.reload()" class="ios-btn touch-target-44 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg">إعادة تحميل المشهد الآن</button>
             </div>
 
-            <!-- Unified Responsive Top 3D Controls (Zero Overlap on Mobile & Desktop) -->
-            <div class="absolute top-2.5 inset-x-2.5 sm:top-3 sm:inset-x-3 z-20 flex flex-col gap-1.5 sm:gap-2 pointer-events-none">
+            <!-- Unified Responsive Top 3D Controls (Zero Overlap on 320px–2560px) -->
+            <div id="canvas-top-hud">
               <span id="active-floor-badge" class="hidden">عرض المبنى الكامل (3 طوابق)</span>
 
-              <!-- Row 1: Floor Switcher Dock (Single 5-Column Row on Phone, Compact Right-Aligned on Desktop) -->
-              <div class="flex items-center justify-start w-full">
-                <div id="canvas-floor-dock" class="pointer-events-auto ios-pill p-1 rounded-2xl border border-white/15 shadow-xl grid grid-cols-5 sm:flex sm:items-center gap-1 w-full sm:w-auto">
-                  <button id="floor-btn-ext" onclick="resetCameraHome()" class="ios-btn whitespace-nowrap px-1 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-extrabold text-center bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20">
-                    الخارجي
-                  </button>
-                  <button id="floor-btn-all" onclick="setFloorView('all')" class="ios-btn whitespace-nowrap px-1 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
-                    كل الطوابق
-                  </button>
-                  <button id="floor-btn-0" onclick="setFloorView(0)" class="ios-btn whitespace-nowrap px-1 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
-                    الأرضي
-                  </button>
-                  <button id="floor-btn-1" onclick="setFloorView(1)" class="ios-btn whitespace-nowrap px-1 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
-                    الأول
-                  </button>
-                  <button id="floor-btn-2" onclick="setFloorView(2)" class="ios-btn whitespace-nowrap px-1 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
-                    الثاني
-                  </button>
-                </div>
+              <!-- Row 1: Floor Switcher Bar (Single Horizontally Scrollable Pill Container) -->
+              <div id="canvas-floor-dock" class="ios-pill border border-white/15 shadow-xl">
+                <button id="floor-btn-ext" onclick="resetCameraHome()" class="ios-btn px-3 py-1.5 text-xs font-extrabold text-center bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20">
+                  الخارجي
+                </button>
+                <button id="floor-btn-all" onclick="setFloorView('all')" class="ios-btn px-3 py-1.5 text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
+                  كل الطوابق
+                </button>
+                <button id="floor-btn-0" onclick="setFloorView(0)" class="ios-btn px-3 py-1.5 text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
+                  الأرضي
+                </button>
+                <button id="floor-btn-1" onclick="setFloorView(1)" class="ios-btn px-3 py-1.5 text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
+                  الأول
+                </button>
+                <button id="floor-btn-2" onclick="setFloorView(2)" class="ios-btn px-3 py-1.5 text-xs font-bold text-center bg-slate-800/80 text-slate-200 border border-white/10 hover:border-emerald-400/50">
+                  الثاني
+                </button>
               </div>
 
-              <!-- Row 2: Walkthrough & Fullscreen (Right) + Home & Settings (Left) -->
-              <div class="flex items-center justify-between gap-1.5 w-full">
-                <div class="flex items-center gap-1.5 pointer-events-auto min-w-0">
-                  <button
-                    id="btn-walk-route-overlay"
-                    onclick="startWalkthroughAnimation()"
-                    class="ios-pill ios-btn whitespace-nowrap px-2.5 sm:px-3.5 py-2 rounded-2xl text-[11px] sm:text-sm font-extrabold bg-emerald-500/90 hover:bg-emerald-400 text-slate-950 border border-emerald-300/60 shadow-xl flex items-center gap-1.5"
-                    title="تشغيل محاكاة مشي طالب الصيدلة داخل المخطط ثلاثي الأبعاد"
-                  >
-                    <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span><span>محاكاة المشي 3D</span>
-                  </button>
-                  <button
-                    id="btn-photo-tour"
-                    onclick="toggleRealPhotoTour()"
-                    class="ios-pill ios-btn whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-2xl text-[11px] sm:text-xs font-extrabold bg-teal-900/85 hover:bg-emerald-500 text-emerald-200 hover:text-slate-950 border border-emerald-400/50 shadow-xl flex items-center gap-1.5"
-                    title="جولة بالصور الحقيقية للطابق الأرضي متزامنة مع المجسم ثلاثي الأبعاد"
-                  >
-                    <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span>جولة بالصور الحقيقية</span>
-                  </button>
-                  <button
-                    id="btn-fullscreen-3d"
-                    onclick="toggle3DFullscreen()"
-                    class="ios-pill ios-btn whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-2xl text-[11px] sm:text-xs font-extrabold text-sky-300 border border-sky-400/45 hover:bg-sky-500 hover:text-slate-950 shadow-xl flex items-center gap-1"
-                    title="عرض المخطط ثلاثي الأبعاد بوضع ملء الشاشة"
-                  >
-                    <span id="fullscreen-btn-label" class="inline-flex items-center gap-1 whitespace-nowrap"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>ملء الشاشة</span></span>
-                  </button>
-                </div>
-
-                <!-- Compact Utility Controls (Reset Home + Settings) -->
-                <div class="flex items-center gap-1.5 pointer-events-auto shrink-0">
-                  <button
-                    id="btn-reset-view"
-                    type="button"
-                    onclick="resetCameraHome()"
-                    class="ios-pill ios-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl text-emerald-300 border border-emerald-400/35 hover:bg-emerald-500 hover:text-slate-950 shadow-xl flex items-center justify-center"
-                    title="إعادة ضبط المنظور الافتراضي (العودة للبداية)"
-                    aria-label="إعادة ضبط الكاميرا"
-                  >
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-                  </button>
-                  <button
-                    id="btn-canvas-settings"
-                    type="button"
-                    onclick="openSettingsModal()"
-                    class="ios-pill ios-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl text-slate-200 border border-white/20 hover:bg-white/15 shadow-xl flex items-center justify-center"
-                    title="الإعدادات والجودة"
-                    aria-label="إعدادات العرض"
-                  >
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                  </button>
-                </div>
+              <!-- Row 2: 3D Action Controls (Wraps Cleanly, Never Clips Off-Screen) -->
+              <div id="canvas-actions-row">
+                <button
+                  id="btn-walk-route-overlay"
+                  onclick="startWalkthroughAnimation()"
+                  class="ios-pill ios-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-500/90 hover:bg-emerald-400 text-slate-950 border border-emerald-300/60 shadow-xl flex items-center gap-1.5"
+                  title="تشغيل محاكاة مشي طالب الصيدلة داخل المخطط ثلاثي الأبعاد"
+                >
+                  <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span><span>محاكاة المشي 3D</span>
+                </button>
+                <button
+                  id="btn-photo-tour"
+                  onclick="toggleRealPhotoTour()"
+                  class="ios-pill ios-btn px-3 py-2 rounded-full text-xs font-extrabold bg-teal-900/85 hover:bg-emerald-500 text-emerald-200 hover:text-slate-950 border border-emerald-400/50 shadow-xl flex items-center gap-1.5"
+                  title="جولة بالصور الحقيقية للطابق الأرضي متزامنة مع المجسم ثلاثي الأبعاد"
+                >
+                  <span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span>جولة بالصور الحقيقية</span>
+                </button>
+                <button
+                  id="btn-fullscreen-3d"
+                  onclick="toggle3DFullscreen()"
+                  class="ios-pill ios-btn px-3 py-2 rounded-full text-xs font-extrabold text-sky-300 border border-sky-400/45 hover:bg-sky-500 hover:text-slate-950 shadow-xl flex items-center gap-1"
+                  title="عرض المخطط ثلاثي الأبعاد بوضع ملء الشاشة"
+                >
+                  <span id="fullscreen-btn-label" class="inline-flex items-center gap-1 whitespace-nowrap"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>ملء الشاشة</span></span>
+                </button>
               </div>
 
               <!-- Row 3: Active Destination Pill with X Reset Button -->
-              <div id="active-selection-pill" class="hidden self-start pointer-events-auto ios-pill px-3 py-1.5 rounded-2xl border border-emerald-400/50 shadow-xl flex items-center gap-2 max-w-[85vw] sm:max-w-xs">
+              <div id="active-selection-pill" class="hidden self-start pointer-events-auto ios-pill px-3 py-1.5 rounded-full border border-emerald-400/50 shadow-xl flex items-center gap-2 max-w-[85vw] sm:max-w-xs">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
                 <span id="active-selection-name" class="text-xs font-extrabold text-white truncate"></span>
                 <button
@@ -920,8 +1111,32 @@
               </div>
             </div>
 
+            <!-- Bottom-Left Vertical Utility Icon Dock (Home Reset + 3D Options) -->
+            <div id="canvas-utility-dock">
+              <button
+                id="btn-reset-view"
+                type="button"
+                onclick="resetCameraHome()"
+                class="ios-pill ios-btn w-10 h-10 rounded-full text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500 hover:text-slate-950 shadow-xl flex items-center justify-center"
+                title="إعادة ضبط المنظور الافتراضي (العودة للبداية)"
+                aria-label="إعادة ضبط الكاميرا"
+              >
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+              </button>
+              <button
+                id="btn-canvas-settings"
+                type="button"
+                onclick="openSettingsModal()"
+                class="ios-pill ios-btn w-10 h-10 rounded-full text-slate-200 border border-white/20 hover:bg-white/15 shadow-xl flex items-center justify-center"
+                title="الإعدادات والجودة"
+                aria-label="إعدادات العرض"
+              >
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+            </div>
+
             <!-- Minimal Bottom-Right Watermark Badge only -->
-            <div class="absolute bottom-2.5 inset-x-2.5 sm:inset-x-auto sm:bottom-3 sm:right-3 z-10 pointer-events-none flex justify-center sm:justify-end">
+            <div id="canvas-watermark-bar" class="absolute bottom-2.5 inset-x-2.5 sm:inset-x-auto sm:bottom-3 sm:right-3 z-10 pointer-events-none flex justify-center sm:justify-end">
               <div class="ios-pill px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] text-slate-300 flex items-center gap-1.5 sm:gap-2">
                 <span>قرّب للداخل • أبعد للمبنى الحجري</span>
                 <span class="text-emerald-300 font-extrabold border-r border-white/15 pr-1.5 sm:pr-2">حسين كلزي • Kelzi</span>
@@ -940,7 +1155,7 @@
             </div>
 
             <!-- Live Walkthrough Interactive Timeline & Zoom HUD -->
-            <div id="walkthrough-hud" class="hidden absolute bottom-3 left-3 z-20 ios-pill rounded-2xl p-3.5 sm:p-4 border border-emerald-400/55 shadow-2xl w-[min(24rem,calc(100%-1.5rem))] space-y-3">
+            <div id="walkthrough-hud" class="hidden ios-pill rounded-2xl p-3.5 sm:p-4 border border-emerald-400/55 shadow-2xl space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span id="walk-hud-step" class="text-xs sm:text-sm font-extrabold text-emerald-300 truncate"><span class="k-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8" fill="currentColor"/><path d="m10 21 2.2-6.5 2.8 2.5V21M9 12l2.5-3.5L15 10l2.5 1.5"/></svg></span> جاري المشي نحو الوجهة...</span>
                 <span id="walk-hud-pct" class="text-xs sm:text-sm font-mono font-black px-2 py-0.5 rounded-lg bg-emerald-500/20 text-white shrink-0">0%</span>
@@ -5957,6 +6172,11 @@
         setTimeout(onWindowResize, 180);
         setTimeout(onWindowResize, 420);
       });
+      document.addEventListener('fullscreenchange', () => setTimeout(onWindowResize, 80));
+      document.addEventListener('webkitfullscreenchange', () => setTimeout(onWindowResize, 80));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', onWindowResize);
+      }
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(() => onWindowResize());
         ro.observe(container);
@@ -6240,6 +6460,8 @@
 
       const ov = document.getElementById('photo-tour-overlay');
       if (ov) ov.classList.remove('hidden');
+      const c3dPt = document.getElementById('canvas3d-container');
+      if (c3dPt) c3dPt.classList.add('has-photo-tour');
       const btn = document.getElementById('btn-photo-tour');
       if (btn) btn.classList.add('ring-2', 'ring-emerald-300');
       setFloorView(0);
@@ -6250,6 +6472,8 @@
       window.__realPhotoTourActive = false;
       const ov = document.getElementById('photo-tour-overlay');
       if (ov) ov.classList.add('hidden');
+      const c3dPt = document.getElementById('canvas3d-container');
+      if (c3dPt) c3dPt.classList.remove('has-photo-tour');
       const btn = document.getElementById('btn-photo-tour');
       if (btn) btn.classList.remove('ring-2', 'ring-emerald-300');
     }
@@ -6807,6 +7031,8 @@
       const fDock = document.getElementById('canvas-floor-dock');
       if (hud) hud.classList.remove('hidden');
       if (fDock) fDock.classList.add('hidden');
+      const c3dWk = document.getElementById('canvas3d-container');
+      if (c3dWk) c3dWk.classList.add('has-walkthrough-hud');
       if (pauseBtn) pauseBtn.innerHTML = '<span class="k-icon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg></span> إيقاف مؤقت';
       camTargetSpherical.radius = 18.5;
       camTargetSpherical.phi = 0.64;
@@ -6953,6 +7179,8 @@
       const fDock = document.getElementById('canvas-floor-dock');
       if (hud) hud.classList.add('hidden');
       if (fDock) fDock.classList.remove('hidden');
+      const c3dWk = document.getElementById('canvas3d-container');
+      if (c3dWk) c3dWk.classList.remove('has-walkthrough-hud');
       if (studentLimbs.leftLeg) studentLimbs.leftLeg.rotation.x = 0;
       if (studentLimbs.rightLeg) studentLimbs.rightLeg.rotation.x = 0;
       if (studentLimbs.leftKnee) studentLimbs.leftKnee.rotation.x = 0;
@@ -9011,7 +9239,7 @@
       </div>
     </div>
   </div>
-  <script src="/f0-photos.js?v=50" defer></script>
+  <script src="/f0-photos.js?v=51" defer></script>
 
   <!-- Offline / Online Connectivity Banner -->
   <div id="offline-status-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-[9998] px-4 py-2 rounded-full border shadow-2xl text-white text-xs font-extrabold flex items-center gap-2 max-w-[92vw] text-center">
@@ -9063,7 +9291,7 @@
       <div class="settings-tile rounded-2xl p-3.5 bg-slate-800/60 border border-white/10 space-y-1">
         <div class="flex items-center justify-between text-xs font-extrabold">
           <span>دليل كلية الصيدلة 3D — جامعة حلب</span>
-          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v50</span>
+          <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-[10px]">v51</span>
         </div>
         <div class="settings-sub text-[11px] text-slate-400">تطوير وتصميم: حسين كلزي (Kelzi 3D Labs)</div>
         <div id="settings-network-status" class="text-[11px] font-bold text-sky-400 pt-0.5">متصل بالإنترنت • جاهز للعمل دون إنترنت</div>
