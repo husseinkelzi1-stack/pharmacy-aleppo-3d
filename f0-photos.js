@@ -3,3 +3,4 @@ if (typeof updateSelectedRoomCard === 'function' && typeof ROOMS_DATA !== 'undef
   const _cur = ROOMS_DATA.find(r => r.id === appState.selectedRoomId);
   if (_cur) updateSelectedRoomCard(_cur);
 }
+if (typeof initF0RealPhoto3DIntegration === 'function') initF0RealPhoto3DIntegration();
